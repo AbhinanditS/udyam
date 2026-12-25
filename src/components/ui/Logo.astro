@@ -8,13 +8,12 @@ import { pageContext } from '@/utils/locale';
 
 interface Props {
   tone?: 'light' | 'dark';
-  showTagline?: boolean;
   class?: string;
   /** Renders the lockup without a link, for example in the footer heading. */
   asLink?: boolean;
 }
 
-const { tone = 'light', showTagline = true, class: className, asLink = true } = Astro.props;
+const { tone = 'light', class: className, asLink = true } = Astro.props;
 const { t, href } = pageContext(Astro.url);
 const nameColor = tone === 'dark' ? 'text-on-dark' : 'text-navy-900';
 const subColor = tone === 'dark' ? 'text-on-dark-3' : 'text-ink-3';
@@ -27,16 +26,8 @@ const Tag = asLink ? 'a' : 'div';
   class:list={['logo-lockup group inline-flex items-center gap-3 rounded-sm', className]}
 >
   <Emblem size={38} tone={tone} class="shrink-0" />
-  <span class="flex flex-col">
-    <span lang="en" class:list={['text-[1.1875rem] leading-none font-black tracking-[-0.01em]', nameColor]}>
-      UdyamSetu<span class:list={['ml-1.5 text-[0.8125rem] font-bold tracking-normal', subColor]}>Pvt. Ltd.</span>
-    </span>
-    {
-      showTagline && (
-        <span class:list={['logo-tagline mt-1.5 hidden leading-none sm:block', subColor]}>
-          {t.brand.tagline.replace(/[.।]$/, '')}
-        </span>
-      )
-    }
+  <span class="flex flex-col" lang="en">
+    <span class:list={['text-[1.1875rem] leading-none font-black tracking-[-0.005em]', nameColor]}>{t.brand.name}</span>
+    <span class:list={['logo-suffix mt-1.5 leading-none', subColor]}>{t.brand.suffix}</span>
   </span>
 </Tag>

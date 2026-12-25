@@ -118,10 +118,11 @@ const sections = [
           <figure class="mt-8 max-w-4xl">
             <span class="block h-0.5 w-10 bg-gold-400" aria-hidden="true" />
             <LangText
-              value={philosophy}
+              value={philosophy.text}
               as="blockquote"
-              class="mt-8 text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] leading-[1.2] font-normal tracking-[-0.01em] text-on-dark"
+              class="mt-8 text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] leading-[1.2] font-normal tracking-[-0.01em] text-balance text-on-dark"
             />
+            {philosophy.attribution && <LangText value={philosophy.attribution} as="figcaption" class="meta mt-6" />}
           </figure>
         </div>
       </section>

@@ -14,6 +14,7 @@ import EditorialNote from '@/components/ui/EditorialNote.astro';
 import Icon from '@/components/ui/Icon.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import { siteConfig } from '@/data/site-config';
+import { headlineStats, isPublished } from '@/data/statistics';
 import { localeStaticPaths } from '@/i18n';
 import { getApprovedTestimonials } from '@/utils/content';
 import { pageContext } from '@/utils/locale';
@@ -24,12 +25,14 @@ export function getStaticPaths() {
 
 const { t, href } = pageContext(Astro.url);
 const testimonials = await getApprovedTestimonials();
+const hasStats = headlineStats.some(isPublished);
 ---
 
 <BaseLayout title={t.home.seoTitle} description={t.home.seoDescription} isHome>
   <AnnouncementStrip />
   <Hero />
-  <QuickAccess />
+  {/* The statistics band adds the space below the cards. Without it, the cards need their own. */}
+  <QuickAccess class={hasStats ? undefined : 'pb-12 lg:pb-16'} />
   <StatsBand />
   <Overview />
 
@@ -76,7 +79,7 @@ const testimonials = await getApprovedTestimonials();
       siteConfig.showEditorialNotes && (
       <div class="container-site py-8">
         <EditorialNote file="src/content/testimonials/">
-          The impact stories section appears here once a testimonial has status: approved, consent: true and an
+          The success stories section appears here once a testimonial has status: approved, consent: true and an
           approved quotation.
         </EditorialNote>
       </div>

@@ -66,6 +66,15 @@ const sections = [
           </dl>
         )
       }
+      {
+        stats.length === 0 && (
+          <EmptyState class="mt-10" icon="map" title={copy.presence.emptyTitle} text={copy.presence.emptyText} />
+        )
+      }
+      <EditorialNote class="mt-6" file="src/data/statistics.ts → headlineStats">
+        The figures from the earlier UdyamSetu brief are hidden. Confirm the figures of the foundation, then set status:
+        'published'.
+      </EditorialNote>
     </div>
   </section>
 

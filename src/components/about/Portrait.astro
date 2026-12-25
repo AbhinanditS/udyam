@@ -9,9 +9,11 @@ interface Props {
   alt?: string;
   class?: string;
   width?: number;
+  /** Size of the initials when there is no photograph. */
+  initialsClass?: string;
 }
 
-const { name, photo, alt = '', class: className, width = 640 } = Astro.props;
+const { name, photo, alt = '', class: className, width = 640, initialsClass = 'text-3xl' } = Astro.props;
 const initials = name
   .replace(/^(dr|mr|ms|mrs|shri|smt)\.?\s+/i, '')
   .split(/\s+/)
@@ -29,7 +31,7 @@ const initials = name
       class:list={['flex items-center justify-center border border-navy-100 bg-navy-50 text-navy-700', className]}
       aria-hidden="true"
     >
-      <span class="text-3xl font-black tracking-tight">{initials}</span>
+      <span class:list={['font-black tracking-tight', initialsClass]}>{initials}</span>
     </div>
   )
 }

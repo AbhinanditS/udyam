@@ -1,7 +1,7 @@
 import type { LocalizedText } from '@/i18n';
 
 /**
- * States and union territories of India, with UdyamSetu programme data for each.
+ * States and union territories of India, with MEANT4SKILL programme data for each.
  *
  * No state-level figures have been supplied yet, so every entry has status 'pending'.
  * To publish data for a state:

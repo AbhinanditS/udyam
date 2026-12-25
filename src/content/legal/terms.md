@@ -1,22 +1,22 @@
 ---
 title: Terms and Conditions
 locale: en
-lastUpdated: 2026-11-05
+lastUpdated: 2026-12-26
 ---
 
-These terms apply to your use of the UdyamSetu Pvt. Ltd. website ("the website"). When you use the website, you accept these terms.
+These terms apply to your use of the MEANT4SKILL Development Foundation website ("the website"). When you use the website, you accept these terms.
 
 ## Information on the website
 
-We publish information about our programmes, services and activities for general information. We work to keep it accurate and up to date, but we do not guarantee that it is complete or current. Programme details, fees, eligibility and dates are confirmed only in official communication from UdyamSetu.
+We publish information about our programmes, services and activities for general information. We work to keep it accurate and up to date, but we do not guarantee that it is complete or current. Programme details, fees, eligibility and dates are confirmed only in official communication from MEANT4SKILL.
 
-## Credit, loans and employment
+## Training, certification and employment
 
-Information about loans, credit and financial products is for guidance only. UdyamSetu does not approve loans and does not guarantee any loan or financial result. Lending decisions are made by the lending institution. Information about careers is not an offer of employment.
+Information about training, assessment and certification is for guidance only. MEANT4SKILL does not guarantee a job or an income to any trainee. Information about careers is not an offer of employment.
 
 ## Intellectual property
 
-Unless we state otherwise, the text, design, graphics and logos on the website belong to UdyamSetu Pvt. Ltd. You can view, download and print pages for personal and non-commercial use. Do not copy, change or republish the content for commercial purposes without our written permission. The names and logos of partners belong to their owners and are shown with their permission.
+Unless we state otherwise, the text, design, graphics and logos on the website belong to MEANT4SKILL Development Foundation. You can view, download and print pages for personal and non-commercial use. Do not copy, change or republish the content for commercial purposes without our written permission. The names and logos of partners belong to their owners and are shown with their permission.
 
 ## Links to other websites
 
@@ -28,7 +28,7 @@ Do not use the website in a way that breaks the law, harms the website or its us
 
 ## Liability
 
-We provide the website "as is". To the extent that the law allows, UdyamSetu is not liable for any loss that results from the use of the website or from reliance on its content.
+We provide the website "as is". To the extent that the law allows, MEANT4SKILL is not liable for any loss that results from the use of the website or from reliance on its content.
 
 ## Changes to these terms
 

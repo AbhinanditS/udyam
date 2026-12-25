@@ -1,10 +1,10 @@
 ---
 title: Privacy Policy
 locale: en
-lastUpdated: 2026-11-05
+lastUpdated: 2026-12-26
 ---
 
-This policy explains what information the UdyamSetu Pvt. Ltd. website ("the website") collects, why we collect it and how we use it. It applies to this website only.
+This policy explains what information the MEANT4SKILL Development Foundation website ("the website") collects, why we collect it and how we use it. It applies to this website only.
 
 ## Information we collect
 

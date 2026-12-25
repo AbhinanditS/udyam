@@ -1,0 +1,44 @@
+# The file name is the page address: /what-we-do/content-learning-management/
+status: published
+order: 4
+icon: book-open
+title:
+  en: Content and learning management
+  hi: अध्ययन सामग्री और लर्निंग मैनेजमेंट
+summary:
+  en: Development of learning content and of learning management solutions.
+  hi: अध्ययन सामग्री और लर्निंग मैनेजमेंट समाधानों का विकास।
+overview:
+  en: >-
+    Good training needs good material and a simple way to deliver it. We develop learning content for trainers and
+    trainees, and the learning management solutions that deliver it.
+  hi: >-
+    अच्छे प्रशिक्षण के लिए अच्छी सामग्री और उसे पहुँचाने का सरल तरीका चाहिए। हम प्रशिक्षकों और प्रशिक्षुओं के लिए अध्ययन सामग्री और उसे पहुँचाने
+    वाले लर्निंग मैनेजमेंट समाधान विकसित करते हैं।
+focus:
+  - id: content-development
+    title:
+      en: Content development
+      hi: सामग्री विकास
+    description:
+      en: Learning content for trainers and trainees.
+      hi: प्रशिक्षकों और प्रशिक्षुओं के लिए अध्ययन सामग्री।
+  - id: learning-management
+    title:
+      en: Learning management solutions
+      hi: लर्निंग मैनेजमेंट समाधान
+    description:
+      en: Systems that deliver courses and record the progress of learners.
+      hi: ऐसे सिस्टम, जो कोर्स उपलब्ध कराते हैं और सीखने वालों की प्रगति दर्ज करते हैं।
+audiences:
+  - en: Training institutions
+    hi: प्रशिक्षण संस्थान
+  - en: Government and CSR programmes
+    hi: सरकारी और सीएसआर कार्यक्रम
+  - en: Trainers
+    hi: प्रशिक्षक
+cta:
+  label:
+    en: Discuss a content project
+    hi: सामग्री परियोजना पर चर्चा करें
+  target: contact

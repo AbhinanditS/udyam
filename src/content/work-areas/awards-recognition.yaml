@@ -1,4 +1,7 @@
-order: 7
+# Hidden. This area comes from the earlier UdyamSetu brief and is not in the MEANT4SKILL document.
+# Set status: published only after the foundation confirms that it does this work.
+status: draft
+order: 12
 icon: award
 title:
   en: Awards & Recognition

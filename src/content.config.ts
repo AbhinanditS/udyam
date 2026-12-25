@@ -65,6 +65,8 @@ const youtubeId = z.string().regex(/^[A-Za-z0-9_-]{11}$/, 'Use the 11-character 
 const workAreas = defineCollection({
   loader: yamlEntries('work-areas'),
   schema: z.object({
+    /** Only published areas appear on the website. The numbers shown follow their order. */
+    status: z.enum(['draft', 'published']).default('draft'),
     order: z.number().int().min(1),
     icon: z.enum(iconNames),
     title: localized,
@@ -96,7 +98,7 @@ const leadership = defineCollection({
     z
       .object({
         status: z.enum(['draft', 'published']).default('draft'),
-        tier: z.enum(['managing-director', 'board', 'executive']),
+        tier: z.enum(['managing-director', 'board', 'advisory']),
         order: z.number().int().default(100),
         name: z.string().trim().min(1),
         designation: localized,
@@ -105,7 +107,6 @@ const leadership = defineCollection({
         message: localized.optional(),
         bio: localized.optional(),
         background: localized.optional(),
-        expertise: localized.optional(),
         linkedin: z.url().optional(),
       })
       .superRefine((entry, ctx) => {
@@ -376,6 +377,8 @@ const aboutStatements = defineCollection({
   loader: file('src/content/about/statements.yaml'),
   schema: z.object({
     text: localized,
+    /** Name of the person quoted, when the text is a quotation. */
+    attribution: localized.optional(),
   }),
 });
 

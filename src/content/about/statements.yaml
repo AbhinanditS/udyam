@@ -1,13 +1,19 @@
-# Vision, mission and philosophy, as supplied by UdyamSetu.
+# Vision, mission and philosophy, from the content document of MEANT4SKILL Development Foundation.
+# The mission has a language edit only. The meaning is unchanged.
 vision:
   text:
-    en: To emerge as a premier institution catalyzing entrepreneurship, skill enhancement, and livelihood opportunities across rural India.
-    hi: ग्रामीण भारत में उद्यमिता, कौशल संवर्धन और आजीविका के अवसरों को गति देने वाली एक अग्रणी संस्था के रूप में उभरना।
+    en: “Learning to Earning”. We translate skills into employable skills.
+    hi: “सीखने से कमाने तक”। हम कौशल को रोज़गार योग्य कौशल में बदलते हैं।
 mission:
   text:
-    en: To empower trainers and trainees through structured programs, technology integration, and impactful partnerships.
-    hi: संरचित कार्यक्रमों, प्रौद्योगिकी के एकीकरण और प्रभावी साझेदारियों के माध्यम से प्रशिक्षकों और प्रशिक्षुओं को सशक्त बनाना।
+    en: To meet the needs of the entire value chain for appropriately trained people, in quantity and quality, on a sustained and evolving basis.
+    hi: संपूर्ण मूल्य शृंखला के लिए उपयुक्त प्रशिक्षित लोगों की आवश्यकता को संख्या और गुणवत्ता, दोनों में, निरंतर और बदलती ज़रूरतों के अनुसार पूरा करना।
+# The foundation supplied this quotation as "is not merely to teach an occupation". The published
+# versions of the quotation do not have the word "merely", so this file uses the published wording.
 philosophy:
   text:
-    en: We believe in inclusive growth, where rural talent meets opportunity through structured mentorship, learning, and innovation.
-    hi: हम समावेशी विकास में विश्वास करते हैं, जहाँ संरचित मार्गदर्शन, सीखने और नवाचार के माध्यम से ग्रामीण प्रतिभा को अवसर मिलते हैं।
+    en: The function of Nayee Talim is not to teach an occupation, but through it to develop the whole man.
+    hi: नई तालीम का काम कोई पेशा सिखाना नहीं, बल्कि पेशे के माध्यम से संपूर्ण मनुष्य का विकास करना है।
+  attribution:
+    en: Mahatma Gandhi
+    hi: महात्मा गांधी

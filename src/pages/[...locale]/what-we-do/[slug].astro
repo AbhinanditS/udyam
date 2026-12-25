@@ -6,6 +6,7 @@ import Icon from '@/components/ui/Icon.astro';
 import LangText from '@/components/ui/LangText.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { workAreaPath } from '@/data/navigation';
+import { siteConfig } from '@/data/site-config';
 import { fill, locales, pickText, type Locale } from '@/i18n';
 import { getWorkAreas } from '@/utils/content';
 import { pageContext } from '@/utils/locale';
@@ -33,18 +34,20 @@ const previous = index > 0 ? areas[index - 1] : undefined;
 const next = index < areas.length - 1 ? areas[index + 1] : undefined;
 const data = area.data;
 const title = pickText(data.title, locale);
+// Without an app link there is no apps page, so that call to action goes to the contact page.
+const ctaTarget = data.cta.target === 'apps' && !siteConfig.apps.enabled ? 'contact' : data.cta.target;
 const ctaHref = {
   partner: href('collaborations', 'partner-with-us'),
   contact: href('contact'),
   apps: href('apps'),
   'research-proposal': href('research', 'submit-proposal'),
-}[data.cta.target];
+}[ctaTarget];
 const ctaButton = {
   partner: t.whatWeDo.cta.partner,
   contact: t.whatWeDo.cta.contact,
   apps: t.nav.apps,
   'research-proposal': t.research.proposal.title,
-}[data.cta.target];
+}[ctaTarget];
 ---
 
 <BaseLayout
@@ -57,7 +60,7 @@ const ctaButton = {
   ]}
 >
   <PageHeader
-    eyebrow={fill(copy.areaNumber, { number: data.order })}
+    eyebrow={fill(copy.areaNumber, { number: index + 1, total: areas.length })}
     title={title}
     lead={pickText(data.summary, locale)}
     crumbs={[{ label: t.nav.whatWeDo, href: href('whatWeDo') }, { label: title }]}
@@ -75,14 +78,14 @@ const ctaButton = {
             </summary>
             <ul class="border-t border-line p-2">
               {
-                areas.map((entry) => (
+                areas.map((entry, i) => (
                   <li>
                     <a
                       href={path(workAreaPath(entry.id))}
                       class="flex gap-3 rounded-sm px-3 py-2.5 text-sm text-ink-2 hover:bg-navy-50 hover:text-ink aria-[current=page]:bg-navy-50 aria-[current=page]:font-bold aria-[current=page]:text-ink"
                       aria-current={entry.id === area.id ? 'page' : undefined}
                     >
-                      <span class="meta tabular">{String(entry.data.order).padStart(2, '0')}</span>
+                      <span class="meta tabular">{String(i + 1).padStart(2, '0')}</span>
                       <LangText value={entry.data.title} />
                     </a>
                   </li>
@@ -94,14 +97,14 @@ const ctaButton = {
             <p class="meta" aria-hidden="true">{copy.navTitle}</p>
             <ul class="mt-4 border-l border-line">
               {
-                areas.map((entry) => (
+                areas.map((entry, i) => (
                   <li>
                     <a
                       href={path(workAreaPath(entry.id))}
                       class="-ml-px flex gap-3 border-l-2 border-transparent py-2 pr-2 pl-4 text-sm text-ink-2 transition-colors duration-[80ms] hover:border-line-strong hover:text-ink aria-[current=page]:border-navy-800 aria-[current=page]:font-bold aria-[current=page]:text-ink"
                       aria-current={entry.id === area.id ? 'page' : undefined}
                     >
-                      <span class="meta tabular pt-0.5">{String(entry.data.order).padStart(2, '0')}</span>
+                      <span class="meta tabular pt-0.5">{String(i + 1).padStart(2, '0')}</span>
                       <LangText value={entry.data.title} />
                     </a>
                   </li>
@@ -123,7 +126,7 @@ const ctaButton = {
           <ul class="mt-8 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2" data-reveal>
             {
               data.focus.map((item, i) => (
-                <li id={item.id} class="scroll-mt-28 bg-surface p-6">
+                <li id={item.id} class="scroll-mt-28 bg-surface p-6 sm:last:odd:col-span-2">
                   <span class="meta tabular">{String(i + 1).padStart(2, '0')}</span>
                   <LangText value={item.title} as="h3" class="h4 mt-3" />
                   <LangText value={item.description} as="p" class="mt-2 text-ink-2" />

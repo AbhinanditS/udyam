@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  UdyamSetu design tokens.
+  MEANT4SKILL design tokens.
   Surfaces follow elevation logic: the canvas is the furthest surface and cards are the closest.
   Navy carries the structure. Gold is reserved for impact figures, the emblem and the main call
   to action on dark surfaces. Green marks verified status only.
@@ -1023,19 +1023,14 @@
     display: none;
   }
 
-  .logo-tagline {
+  /* Second line of the logo. The name is in English on every page. */
+  .logo-suffix {
     font-family: var(--font-plex-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.1em;
+    font-size: 0.5625rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-  }
-
-  :lang(hi) .logo-tagline {
-    font-family: var(--font-devanagari), var(--font-lato);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0;
-    text-transform: none;
+    white-space: nowrap;
   }
 
   .sr-only-focusable:not(:focus):not(:focus-within) {

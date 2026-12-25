@@ -10,8 +10,8 @@ const fileEnv = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '')
 const readEnv = (/** @type {string} */ name) => process.env[name] ?? fileEnv[name] ?? '';
 
 // The production address of the site. Set SITE_URL in Cloudflare Pages once the project
-// name is known, for example https://udyamsetu.pages.dev
-const SITE_URL = (readEnv('SITE_URL') || 'https://udyamsetu.pages.dev').replace(/\/+$/, '');
+// name is known, for example https://meant4skill.pages.dev
+const SITE_URL = (readEnv('SITE_URL') || 'https://meant4skill.pages.dev').replace(/\/+$/, '');
 
 // Cloudflare Pages sets CF_PAGES and CF_PAGES_BRANCH during every build.
 // Builds of other branches are preview deployments and are kept out of search engines.
@@ -46,7 +46,7 @@ const latoFile = (/** @type {number} */ weight, /** @type {'normal' | 'italic'} 
  * "page not found" page as hi/404/index.html, so it is moved to hi/404.html after the build.
  */
 const localizedNotFound = {
-  name: 'udyamsetu-localized-404',
+  name: 'meant4skill-localized-404',
   hooks: {
     'astro:build:done': async (/** @type {{ dir: URL }} */ { dir }) => {
       await copyFile(new URL('hi/404/index.html', dir), new URL('hi/404.html', dir));
