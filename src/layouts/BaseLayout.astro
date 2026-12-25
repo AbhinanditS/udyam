@@ -6,6 +6,7 @@ import '@/styles/global.css';
 import { Font } from 'astro:assets';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
+import { organisation } from '@/data/organisation';
 import { siteConfig } from '@/data/site-config';
 import { activeSocialLinks } from '@/data/social-links';
 import { localeMeta, localizePath, locales, stripLocale, useTranslations, type Locale } from '@/i18n';
@@ -30,7 +31,7 @@ interface Props {
 const {
   title,
   description,
-  ogImage = '/og/udyamsetu-og.png',
+  ogImage = '/og/meant4skill-og.png',
   noindex = false,
   isHome = false,
   alternatePaths,
@@ -38,7 +39,7 @@ const {
 } = Astro.props;
 
 const { locale, t } = pageContext(Astro.url);
-const site = Astro.site ?? new URL('https://udyamsetu.pages.dev');
+const site = Astro.site ?? new URL(organisation.defaultSiteUrl);
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, site).toString();
 const basePath = stripLocale(pathname);
@@ -56,20 +57,22 @@ const otherLocales = locales.filter((code) => code !== locale);
 
 const en = useTranslations('en');
 const { email, phone, address } = siteConfig.contact;
+// A Section 8 company is a not-for-profit company, so the type is NGO, a kind of Organization.
 const organization = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'NGO',
   '@id': new URL('/#organization', site).toString(),
-  name: en.brand.fullName,
-  alternateName: en.brand.name,
+  name: organisation.fullName,
+  alternateName: [organisation.shortName, organisation.abbreviation],
+  foundingDate: organisation.foundingYear,
   url: new URL('/', site).toString(),
-  logo: new URL('/brand/udyamsetu-emblem-512.png', site).toString(),
+  logo: new URL('/brand/meant4skill-emblem-512.png', site).toString(),
   slogan: en.brand.tagline,
   description: en.meta.defaultDescription,
   areaServed: { '@type': 'Country', name: 'India' },
   ...(email ? { email } : {}),
   ...(phone ? { telephone: phone } : {}),
-  ...(address.en ? { address: address.en } : {}),
+  ...(address.en ? { address: address.en.replace(/\s*\n\s*/g, ' ') } : {}),
   ...(activeSocialLinks.length ? { sameAs: activeSocialLinks.map((link) => link.url) } : {}),
 };
 const website = {

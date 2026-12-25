@@ -1,0 +1,13 @@
+# Example entry for a member of the Advisory Board. Copy, rename, fill in and set status: published.
+status: draft
+tier: advisory
+order: 1
+name: '[Replace with full name]'
+designation:
+  en: Advisor
+  hi: सलाहकार
+bio:
+  en: '[Replace with a short, verified biography.]'
+# photo: ./full-name.jpg
+# photoAlt:
+#   en: Portrait of the advisor

@@ -13,7 +13,7 @@ const startOfToday = () => {
 const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
 
 export async function getWorkAreas() {
-  return (await getCollection('workAreas')).sort(byOrder);
+  return (await getCollection('workAreas', ({ data }) => data.status === 'published')).sort(byOrder);
 }
 
 export async function getPublishedLeaders() {
@@ -21,7 +21,7 @@ export async function getPublishedLeaders() {
   return {
     managingDirector: leaders.find((entry) => entry.data.tier === 'managing-director'),
     board: leaders.filter((entry) => entry.data.tier === 'board'),
-    executive: leaders.filter((entry) => entry.data.tier === 'executive'),
+    advisory: leaders.filter((entry) => entry.data.tier === 'advisory'),
     total: leaders.length,
   };
 }
@@ -101,8 +101,8 @@ export async function getActiveAnnouncements() {
 
 export async function getStatements() {
   const entries = await getCollection('aboutStatements');
-  const find = (id: string) => entries.find((entry) => entry.id === id)?.data.text;
-  return { vision: find('vision'), mission: find('mission'), philosophy: find('philosophy') };
+  const find = (id: string) => entries.find((entry) => entry.id === id)?.data;
+  return { vision: find('vision')?.text, mission: find('mission')?.text, philosophy: find('philosophy') };
 }
 
 export async function getStorySections() {

@@ -20,6 +20,9 @@ const { t, href, path } = pageContext(Astro.url);
 const currentPath = stripLocale(Astro.url.pathname);
 const workAreas = await getWorkAreas();
 const loginUrl = siteConfig.apps.login;
+// The mobile menu lists every item. The desktop bar moves some items to the top bar.
+const barNav = primaryNav.filter((item) => !item.inUtilityBar);
+const utilityNav = primaryNav.filter((item) => item.inUtilityBar);
 
 const isCurrent = (route: RouteKey) => routes[route] === currentPath;
 const inSection = (route: RouteKey) =>
@@ -38,21 +41,26 @@ const inSection = (route: RouteKey) =>
       )
     }
     <nav aria-label={t.header.utilityNav} class="ml-auto flex items-center gap-1">
+      {
+        utilityNav.map((item) => (
+          <a
+            href={href(item.route)}
+            class="utility-link hidden xl:inline-flex"
+            aria-current={isCurrent(item.route) ? 'page' : undefined}
+          >
+            {t.nav[item.shortLabel ?? item.label]}
+          </a>
+        ))
+      }
       <a href={href('contact')} class="utility-link">
         {t.header.contact}
       </a>
       {
-        loginUrl ? (
+        loginUrl && (
           <a href={loginUrl} class="utility-link" target="_blank" rel="noopener noreferrer">
             <Icon name="log-in" size={15} />
             {t.header.login}
             <span class="sr-only">{t.common.opensInNewTab}</span>
-          </a>
-        ) : (
-          <a href={href('apps', 'login')} class="utility-link" aria-label={t.header.loginSoonLabel}>
-            <Icon name="log-in" size={15} />
-            {t.header.login}
-            <span class="badge min-h-0 py-0 text-[0.625rem]">{t.header.loginSoonBadge}</span>
           </a>
         )
       }
@@ -71,7 +79,7 @@ const inSection = (route: RouteKey) =>
     <nav aria-label={t.header.primaryNav} class="ml-auto hidden xl:block">
       <ul class="flex items-center gap-0.5">
         {
-          primaryNav.map((item) => (
+          barNav.map((item) => (
             <li>
               {item.hasWorkAreasMenu ? (
                 <div class="flex items-center">
@@ -167,7 +175,7 @@ const inSection = (route: RouteKey) =>
 <dialog id="mobile-nav" class="drawer" aria-label={t.header.menu} data-drawer>
   <div class="flex h-full flex-col">
     <div class="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
-      <Logo showTagline={false} />
+      <Logo />
       <button type="button" class="icon-btn" data-drawer-close>
         <Icon name="x" />
         <span class="sr-only">{t.header.closeMenu}</span>
@@ -227,17 +235,11 @@ const inSection = (route: RouteKey) =>
 
     <div class="space-y-4 border-t border-line px-4 py-4">
       {
-        loginUrl ? (
+        loginUrl && (
           <a href={loginUrl} class="btn btn-primary w-full" target="_blank" rel="noopener noreferrer">
             <Icon name="log-in" size={18} />
             <span>{t.header.login}</span>
             <span class="sr-only">{t.common.opensInNewTab}</span>
-          </a>
-        ) : (
-          <a href={href('apps', 'login')} class="btn btn-secondary w-full" aria-label={t.header.loginSoonLabel}>
-            <Icon name="log-in" size={18} />
-            <span>{t.header.login}</span>
-            <span class="badge">{t.header.loginSoonBadge}</span>
           </a>
         )
       }

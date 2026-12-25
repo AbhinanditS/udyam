@@ -10,7 +10,7 @@ export const routes = {
   gallery: '/media-events/gallery/',
   collaborations: '/collaborations/',
   research: '/research/',
-  testimonials: '/testimonials/',
+  testimonials: '/success-stories/',
   careers: '/careers/',
   contact: '/contact/',
   apps: '/apps/',
@@ -31,6 +31,8 @@ export type NavItem = {
   shortLabel?: NavLabel;
   /** Shows the work-areas menu next to this item. */
   hasWorkAreasMenu?: boolean;
+  /** On desktop, shows this item in the thin top bar instead of the main bar, which has no more room. */
+  inUtilityBar?: boolean;
 };
 
 /** Primary navigation, in order. */
@@ -39,10 +41,11 @@ export const primaryNav: NavItem[] = [
   { route: 'about', label: 'about' },
   { route: 'whatWeDo', label: 'whatWeDo', hasWorkAreasMenu: true },
   { route: 'impact', label: 'impact' },
+  { route: 'testimonials', label: 'testimonials' },
   { route: 'media', label: 'media' },
   { route: 'collaborations', label: 'collaborations' },
   { route: 'research', label: 'research', shortLabel: 'researchShort' },
-  { route: 'careers', label: 'careers' },
+  { route: 'careers', label: 'careers', inUtilityBar: true },
   { route: 'contact', label: 'contact' },
 ];
 

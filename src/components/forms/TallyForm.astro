@@ -8,6 +8,7 @@ import Icon from '@/components/ui/Icon.astro';
 import EditorialNote from '@/components/ui/EditorialNote.astro';
 import { siteConfig, type FormKey } from '@/data/site-config';
 import { pageContext } from '@/utils/locale';
+import { telHref } from '@/utils/urls';
 import { parseTallyUrl } from '@/utils/tally';
 
 interface Props {
@@ -21,9 +22,14 @@ const { form, height = 520, class: className } = Astro.props;
 const { locale, t, href } = pageContext(Astro.url);
 const parsed = parseTallyUrl(siteConfig.forms[form]);
 const title = t.forms.titles[form];
-const email = siteConfig.contact.email;
+const { email, phone } = siteConfig.contact;
+/** How to reach us while the form is not configured: by email if there is one, otherwise by phone. */
+const fallback = email
+  ? { text: t.forms.unavailableWithEmail.split('{email}'), href: `mailto:${email}`, label: email }
+  : phone
+    ? { text: t.forms.unavailableWithPhone.split('{phone}'), href: telHref(phone), label: phone }
+    : null;
 const envName = `PUBLIC_TALLY_${form.toUpperCase()}_URL`;
-const [emailBefore = '', emailAfter = ''] = t.forms.unavailableWithEmail.split('{email}');
 
 const query = new URLSearchParams({
   alignLeft: '1',
@@ -110,13 +116,10 @@ const embedSrc = parsed?.embedUrl ? `${parsed.embedUrl}?${query.toString()}` : n
         <div>
           <p class="font-bold">{t.forms.unavailableTitle}</p>
           <p class="mt-1 text-ink-2">
-            {email ? (
+            {fallback ? (
               <>
-                {emailBefore}
-                <a href={`mailto:${email}`} class="link font-bold">
-                  {email}
-                </a>
-                {emailAfter}
+                {fallback.text[0]}
+                <a href={fallback.href} class="link font-bold whitespace-nowrap">{fallback.label}</a>{fallback.text[1]}
               </>
             ) : (
               t.forms.unavailableNoEmail

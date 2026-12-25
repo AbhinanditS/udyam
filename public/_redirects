@@ -3,3 +3,5 @@
 /en/* /:splat 301
 /home / 301
 /favicon.ico /favicon-32.png 301
+/testimonials/* /success-stories/ 301
+/hi/testimonials/* /hi/success-stories/ 301

@@ -9,9 +9,11 @@ import { pageContext } from '@/utils/locale';
 interface Props {
   area: CollectionEntry<'workAreas'>;
   headingLevel?: 'h2' | 'h3';
+  /** Position in the list, starting at 1. */
+  number: number;
 }
 
-const { area, headingLevel: Heading = 'h3' } = Astro.props;
+const { area, headingLevel: Heading = 'h3', number } = Astro.props;
 const { locale, t, path } = pageContext(Astro.url);
 const fallback = pick(area.data.title, locale).isFallback;
 ---
@@ -21,7 +23,7 @@ const fallback = pick(area.data.title, locale).isFallback;
     <span class="icon-tile h-11 w-11">
       <Icon name={area.data.icon} size={22} />
     </span>
-    <span class="meta tabular">{String(area.data.order).padStart(2, '0')}</span>
+    <span class="meta tabular">{String(number).padStart(2, '0')}</span>
   </div>
   <Heading class="h3 mt-6">
     <a href={path(workAreaPath(area.id))} class="stretched-link">

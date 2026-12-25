@@ -1,4 +1,7 @@
-order: 3
+# Hidden. This area comes from the earlier UdyamSetu brief and is not in the MEANT4SKILL document.
+# Set status: published only after the foundation confirms that it does this work.
+status: draft
+order: 9
 icon: smartphone
 title:
   en: Digital Tools for Trainees
@@ -65,8 +68,8 @@ focus:
       en: Information about credit and loan products that entrepreneurs can apply for.
       hi: उन ऋण उत्पादों की जानकारी, जिनके लिए उद्यमी आवेदन कर सकते हैं।
 note:
-  en: UdyamSetu does not approve loans. The lending institution makes every loan decision.
-  hi: UdyamSetu ऋण स्वीकृत नहीं करता। ऋण संबंधी हर निर्णय ऋण देने वाली संस्था लेती है।
+  en: MEANT4SKILL does not approve loans. The lending institution makes every loan decision.
+  hi: MEANT4SKILL ऋण स्वीकृत नहीं करता। ऋण संबंधी हर निर्णय ऋण देने वाली संस्था लेती है।
 audiences:
   - en: Rural entrepreneurs
     hi: ग्रामीण उद्यमी

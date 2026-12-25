@@ -1,6 +1,7 @@
-# UdyamSetu Pvt. Ltd. website
+# MEANT4SKILL Development Foundation website
 
-The corporate and institutional website of UdyamSetu Pvt. Ltd., in English and Hindi.
+The website of MEANT4SKILL Development Foundation (MSDF), in English and Hindi. MSDF is a Section 8 company
+for skill development, established in 2014.
 
 - Static site built with Astro 7, TypeScript and Tailwind CSS 4.
 - Hosted on Cloudflare Pages (free `pages.dev` address). No server, database, CMS or login system.
@@ -20,6 +21,7 @@ build fails if unverified content is marked as public. See [Publication rules](#
 - [Environment variables](#environment-variables)
 - [Deploy to Cloudflare Pages](#deploy-to-cloudflare-pages)
 - [Brand, photography and design](#brand-photography-and-design)
+- [Content from the earlier brief](#content-from-the-earlier-brief)
 - [Content still needed](#content-still-needed)
 - [Known limitations](#known-limitations)
 
@@ -59,7 +61,7 @@ src/
   components/            Reusable components (layout, ui, home, about, impact, media, forms ...)
   content/               Content collections (YAML and Markdown), one folder per type
   content.config.ts      Content schemas and publication rules
-  data/                  Site configuration, navigation, statistics, states, social links
+  data/                  Organisation name, site configuration, navigation, statistics, states, social links
   i18n/                  English (en.ts) and Hindi (hi.ts) interface and page text
   layouts/               Page shell with metadata and structured data
   pages/[...locale]/     Every page, generated once in English (/) and once in Hindi (/hi/)
@@ -76,6 +78,7 @@ These rules are enforced in `src/content.config.ts`. A build fails with a clear 
 
 | Content | Shown on the website only when |
 | --- | --- |
+| Work area | `status: published` |
 | Leadership profile | `status: published` |
 | Event | `status: published`, `confirmed: true` and a `startDate` |
 | Testimonial | `status: approved`, `consent: true`, `illustrative: false` and an approved quote |
@@ -86,6 +89,7 @@ These rules are enforced in `src/content.config.ts`. A build fails with a clear 
 | Announcement | `status: published` and within its publish and expiry dates |
 | Story section (About) | `status: published` |
 | Statistic | `status: 'published'` with a number (in `src/data/statistics.ts`) |
+| Apps page and app links | At least one app or login link is set |
 
 Example files contain text in square brackets such as `[Replace with full name]`. A public entry that
 still contains `[Replace` fails the build, so placeholder text can never be published by mistake.
@@ -112,24 +116,31 @@ correct language and an "Available in English only" label, so languages are neve
 Images go in the same folder as the YAML file and are referenced with `./file-name.jpg`.
 Astro resizes and compresses them at build time. Always add alt text.
 
+### Organisation name
+
+File: `src/data/organisation.ts`. The interface text, logo, footer, contact page and structured data read
+the name from this file. Content files, the legal pages and `public/site.webmanifest` write the name in full,
+so search for the old name in `src/content/` and `public/` if it changes.
+
 ### Leadership profiles
 
-Folder: `src/content/leadership/`. There are three example drafts, one per tier.
+Folder: `src/content/leadership/`. The Board of Directors and the Advisory Board are published. There are also
+three example drafts, one per tier.
 
-1. Copy `example-managing-director.yaml`, `example-board-member.yaml` or `example-executive.yaml`.
+1. Copy `example-board-member.yaml`, `example-advisor.yaml` or `example-managing-director.yaml`.
 2. Rename the copy, for example `full-name.yaml`.
-3. Set `tier` to `managing-director`, `board` or `executive`. Use `order` to sort within a tier.
-4. Fill in `name`, `designation`, `bio`, and `message` (Managing Director), `background` (Board) or
-   `expertise` (Executive Board).
-5. Put the photograph next to the file, then add `photo: ./full-name.jpg` and `photoAlt`.
+3. Set `tier` to `board`, `advisory` or `managing-director`. Use `order` to sort within a tier.
+4. Fill in `name`, `designation` and `bio`. You can also add `background`, or a `message` for a Managing Director.
+5. Put the photograph next to the file, then add `photo: ./full-name.jpg` and `photoAlt`. Use a square photograph
+   of at least 400 x 400 pixels.
 6. Set `status: published`.
 
-Executive Board members appear in a carousel. Board members appear in a grid.
+A profile without a photograph shows the initials of the person.
 
 ### Events
 
-Folder: `src/content/events/`. The three events named in the brief (Bengaluru, Delhi, Jaipur) are
-drafts because their dates are not confirmed.
+Folder: `src/content/events/`. The three events there (Bengaluru, Delhi, Jaipur) come from the earlier brief.
+They are drafts because they are not confirmed.
 
 1. Add `startDate: YYYY-MM-DD` and, for multi-day events, `endDate`.
 2. Replace the description. Optionally add `image`, `imageAlt` and `registrationUrl`.
@@ -180,18 +191,18 @@ Folder: `src/content/gallery/`. Copy `example-photo.yaml`.
 The Media & Events page shows the six newest items. "View all media" appears when there are more,
 and leads to `/media-events/gallery/` with category filters and a full-screen viewer.
 
-### Testimonials
+### Success stories
 
 Folder: `src/content/testimonials/`.
 
-- `rita-devi-illustrative.yaml` is the illustrative example from the brief. It has `illustrative: true`,
+- `rita-devi-illustrative.yaml` is an illustrative example. It has `illustrative: true`,
   so it can never be published. Do not edit it into a real testimonial; copy it instead.
 - For a real testimonial: set `name`, `role` (`trainer`, `trainee`, `entrepreneur` or `institution`),
   `location`, `sector`, the approved quote in `quote.en` and/or `quote.hi`, an optional photo or
   `youtubeId`, then `consent: true`, `illustrative: false` and `status: approved`.
 - `featured: true` puts a testimonial first.
 
-Approved testimonials appear on the home page, the Impact page (Beneficiary Speak) and `/testimonials/`.
+Approved stories appear on the home page, the Impact page (Beneficiary Speak) and `/success-stories/`.
 A quote is shown in its original language when a translation has not been approved.
 
 ### State-level impact data
@@ -209,10 +220,10 @@ ISO 3166-2 codes. Every record starts as `status: 'pending'`. To publish a state
     status: 'published',
     trainers: 1200,
     beneficiaries: 15000,
-    programmes: [{ en: 'Training the Trainers', hi: 'प्रशिक्षकों का प्रशिक्षण' }],
+    programmes: [{ en: 'Train the Trainers', hi: 'प्रशिक्षकों का प्रशिक्षण' }],
     activity: { en: 'Short verified description.', hi: '...' },
     asOf: '2026-10-31',
-    source: { en: 'UdyamSetu programme records' },
+    source: { en: 'MEANT4SKILL programme records' },
   },
 },
 ```
@@ -223,9 +234,10 @@ Leave out any field that is not verified. Never estimate figures.
 
 File: `src/data/statistics.ts`.
 
-- `headlineStats` holds the three figures from the brief (10,000+ trainers, 1,00,000+ beneficiaries,
-  28 states). They appear on the home page and the Impact page.
-- `impactIndicators` holds the dashboard: trainers certified, trainees onboarded, CSR projects
+- `headlineStats` holds three figures from the earlier brief (10,000+ trainers, 1,00,000+ beneficiaries,
+  28 states). They are hidden, because MSDF has not confirmed them. After you publish them, they appear on
+  the home page and the Impact page.
+- `impactIndicators` holds the dashboard: trainers trained, trainees certified, CSR projects
   implemented and partnerships formed. They show "verified figure pending" until you add a `value`
   and set `status: 'published'`.
 - Add `asOf` and `source` so readers know how current a figure is.
@@ -246,10 +258,10 @@ then set `status: published`. The strip appears above the home page hero only wh
 
 ### About page: vision, mission, story and philosophy
 
-- `src/content/about/statements.yaml` holds the vision, mission and philosophy.
-- `src/content/about/story.yaml` holds the "Our story" sections. "The problem we address" and
-  "Our approach" were written from the brief and are published. "Why UdyamSetu was established" and
-  "Institutional development and growth" are drafts waiting for verified history.
+- `src/content/about/statements.yaml` holds the vision, the mission and the quotation from Mahatma Gandhi.
+  Add `attribution` when a statement is a quotation.
+- `src/content/about/story.yaml` holds the "Our story" sections. "Why the foundation was established" and
+  "How we work" are published. "Institutional development and growth" is a draft that needs verified milestones.
 
 ### Work areas
 
@@ -258,10 +270,14 @@ example `training-the-trainers.yaml` becomes `/what-we-do/training-the-trainers/
 title, summary, overview, focus items, audiences, an optional note and the call to action.
 `icon` must be a name from `src/data/icon-names.ts`.
 
+Only areas with `status: published` appear. `order` sorts them, and the website numbers and counts them
+automatically. The home page links to `skill-development-programmes`, `assessment-certification` and
+`surveys-impact-assessment`, so keep those three published.
+
 ### Contact information
 
-File: `src/data/site-config.ts`, section `contact`. Add the postal `address` (English and Hindi),
-`email` and `phone`. For the office map, add `map.latitude` and `map.longitude`. The map uses
+File: `src/data/site-config.ts`, section `contact`. It holds the postal `address` (English and Hindi),
+`email` and `phone`. The email is not supplied yet. For the office map, add `map.latitude` and `map.longitude`. The map uses
 OpenStreetMap and needs no API key. Missing values are simply not shown.
 
 ### Social media accounts
@@ -276,14 +292,15 @@ Set these environment variables (see [Environment variables](#environment-variab
 - `PUBLIC_TRAINER_APP_URL` and `PUBLIC_TRAINEE_APP_URL`: the Google Play listings.
 - `PUBLIC_APP_LOGIN_URL`: the web login of the existing Trainer or Trainee application.
 
-Until they are set, the hero buttons, the Login link and the `/apps/` page show "Coming soon".
+Each button appears only when its link is set. The `/apps/` page is built only when at least one of the three
+links is set. An app without a link then shows "Coming soon" on that page.
 
 ### Hindi translations
 
 - Interface text and page copy: `src/i18n/en.ts` and `src/i18n/hi.ts`. Both files must have the same
   keys; `npm run check` reports any key missing in Hindi.
 - Content entries: add the `hi` value next to each `en` value.
-- Organisation names (UdyamSetu Pvt. Ltd., Tally, Google Play) stay in English.
+- Organisation names (MEANT4SKILL Development Foundation, Tally, Google Play) stay in English.
 - Legal pages are in English. To add a Hindi version, create `src/content/legal/hi/privacy.md` or
   `src/content/legal/hi/terms.md` with `locale: hi` in the front matter.
 
@@ -301,13 +318,13 @@ Have them reviewed by legal counsel and add the grievance contact before launch.
 The design works without photographs. To add them:
 
 - Hero: put one photograph (at least 2400 px wide) in `src/assets/images/hero/` and write its alt text
-  in `site-config.ts` under `photos.hero.alt`. It replaces the bridge diagram.
+  in `site-config.ts` under `photos.hero.alt`. It replaces the steps diagram.
 - Introduction: put one photograph in `src/assets/images/overview/` and set `photos.overview.alt`.
 
 ### CSR Proposal Deck
 
 Put the PDF in `public/documents/` and set `documents.csrProposalDeck` in `site-config.ts`, for example
-`'/documents/udyamsetu-csr-proposal-deck.pdf'`. The download button appears only when the file exists.
+`'/documents/meant4skill-csr-proposal-deck.pdf'`. The download button appears only when the file exists.
 
 ## Forms (Tally)
 
@@ -329,8 +346,8 @@ The website listens for Tally's own events: it shows a loading state, a notice w
 form loads slowly, and a confirmation when Tally reports a submission. Two optional hidden fields,
 `language` and `page`, are passed to every form. Add hidden fields with those names in Tally to record them.
 
-When a variable is not set, the page says the form is not available yet (with the contact email, once
-configured). The website never pretends to send a message.
+When a variable is not set, the page says the form is not available yet and gives the contact email. If there is
+no email, it gives the phone number. The website never pretends to send a message.
 
 ## Environment variables
 
@@ -340,7 +357,7 @@ none is secret, because they are built into public pages.
 
 | Variable | Purpose |
 | --- | --- |
-| `SITE_URL` | Production address, for example `https://udyamsetu.pages.dev`. Used for canonical URLs, the sitemap and social previews. |
+| `SITE_URL` | Production address, for example `https://meant4skill.pages.dev`. Used for canonical URLs, the sitemap and social previews. |
 | `PUBLIC_TALLY_CONTACT_URL` | Contact form share link. |
 | `PUBLIC_TALLY_PARTNERSHIP_URL` | Collaboration enquiry form share link. |
 | `PUBLIC_TALLY_RESEARCH_URL` | Research proposal form share link. |
@@ -375,7 +392,7 @@ which is the production branch.
 
 | Setting | Value |
 | --- | --- |
-| Project name | `udyamsetu` (this becomes `udyamsetu.pages.dev` if the name is free) |
+| Project name | `meant4skill` (this becomes `meant4skill.pages.dev` if the name is free) |
 | Production branch | `main` |
 | Framework preset | Astro |
 | Build command | `npm run build` |
@@ -410,26 +427,27 @@ on a schedule, for example from a scheduled GitHub Action or a Cloudflare Worker
 ### Headers and redirects
 
 - `public/_headers` adds security headers and long-term caching for fingerprinted assets.
-- `public/_redirects` sends `/en/...` to the English pages and `/favicon.ico` to the PNG icon.
+- `public/_redirects` sends `/en/...` to the English pages, `/testimonials/` to `/success-stories/` and
+  `/favicon.ico` to the PNG icon.
 - `dist/404.html` and `dist/hi/404.html` are the English and Hindi "page not found" pages.
 
 ## Brand, photography and design
 
 ### Temporary logo
 
-The emblem (a tied-arch bridge, "setu", over a gold deck) and the wordmark are a temporary identity
+The emblem (the "4" of MEANT4SKILL with a gold crossbar) and the wordmark are a temporary identity
 created for this website. They are not the registered brand identity. To replace them:
 
 - Edit `src/components/ui/Emblem.astro` and `src/components/ui/Logo.astro`.
 - Replace `public/favicon.svg`, `public/favicon-32.png`, `public/apple-touch-icon.png`,
-  `public/icon-192.png`, `public/icon-512.png` and `public/brand/udyamsetu-emblem-512.png`.
-- Replace the social preview image `public/og/udyamsetu-og.png` (1200 x 630).
+  `public/icon-192.png`, `public/icon-512.png` and `public/brand/meant4skill-emblem-512.png`.
+- Replace the social preview image `public/og/meant4skill-og.png` (1200 x 630).
 
 ### Photography direction
 
-Use licensed photographs of real UdyamSetu programmes, with recorded consent of the people shown:
+Use licensed photographs of real MSDF programmes, with recorded consent of the people shown:
 natural light, eye level, people shown as skilled participants at work, in training or running their
-enterprises. Avoid staged poverty imagery, heavy filters and stock photographs presented as UdyamSetu programmes.
+enterprises. Avoid staged poverty imagery, heavy filters and stock photographs presented as MSDF programmes.
 
 ### Design system
 
@@ -439,21 +457,33 @@ verified states. Text uses Lato with Noto Sans Devanagari for Hindi and IBM Plex
 Fonts are self-hosted from npm packages. Motion is limited to short, one-time reveals and counters,
 and is switched off for visitors who prefer reduced motion.
 
+## Content from the earlier brief
+
+This website was first made for UdyamSetu Pvt. Ltd. The parts below come from that brief and are not in the
+MSDF document, so they are hidden. Publish them only after MSDF confirms them. Delete them if they do not apply.
+
+| Hidden content | Where it is |
+| --- | --- |
+| Six work areas: trainee onboarding and mentorship, digital tools, business mentoring, SHG capacity building, awards, competitive projects | `src/content/work-areas/` |
+| Headline figures: trainers, beneficiaries and states | `src/data/statistics.ts` |
+| Trainer App, Trainee App and Login | `src/pages/[...locale]/apps.astro`, environment variables |
+| Three events | `src/content/events/` |
+
 ## Content still needed
 
 | Item | Where it goes |
 | --- | --- |
 | Official logo | `Emblem.astro`, `Logo.astro`, icons in `public/` |
-| Corporate office address, email, phone, map coordinates | `src/data/site-config.ts` |
+| Office email address and map coordinates | `src/data/site-config.ts` |
 | Official social media accounts | `src/data/social-links.ts` |
 | Tally forms (five) | Environment variables |
-| Play Store links and app login address | Environment variables |
-| Managing Director, Board and Executive Board profiles and photographs | `src/content/leadership/` |
-| Founding history and institutional milestones | `src/content/about/story.yaml` |
-| Confirmation that the headline figures are current and achieved | `src/data/statistics.ts` |
+| Photographs of the two directors and three advisors (one supplied photograph is only 234 x 175 pixels) | `src/content/leadership/` |
+| Check of the focus items in each work area, which are short descriptions written from the MSDF list of activities | `src/content/work-areas/` |
+| Institutional milestones | `src/content/about/story.yaml` |
+| Confirmed headline figures | `src/data/statistics.ts` |
 | Verified dashboard indicators and state-level data | `src/data/statistics.ts`, `src/data/india-states.ts` |
 | Event dates and confirmations | `src/content/events/` |
-| Approved testimonials with consent | `src/content/testimonials/` |
+| Approved success stories with consent | `src/content/testimonials/` |
 | Verified partners and logo permissions | `src/content/partners/` |
 | Publications, reports and the CSR Proposal Deck (PDF) | `public/documents/`, `src/content/publications/` |
 | Photographs with consent | `src/assets/images/`, gallery |

@@ -1,0 +1,42 @@
+# The file name is the page address: /what-we-do/skill-development-programmes/
+status: published
+order: 1
+icon: graduation-cap
+title:
+  en: Skill development programmes
+  hi: कौशल विकास कार्यक्रम
+summary:
+  en: Skill training funded by the Central Government and State Governments, in all sectors across India.
+  hi: केंद्र सरकार और राज्य सरकारों द्वारा वित्तपोषित कौशल प्रशिक्षण, पूरे भारत में और सभी क्षेत्रों में।
+overview:
+  en: >-
+    We carry out skill development programmes that the Central Government and State Governments fund. The aim is to
+    give people skills that employers need, so that what they learn can earn them a livelihood.
+  hi: >-
+    हम केंद्र सरकार और राज्य सरकारों द्वारा वित्तपोषित कौशल विकास कार्यक्रम चलाते हैं। इनका उद्देश्य लोगों को ऐसे कौशल देना है, जिनकी
+    नियोक्ताओं को ज़रूरत है, ताकि उनकी सीख से आजीविका कमाई जा सके।
+focus:
+  - id: central-government
+    title:
+      en: Central Government programmes
+      hi: केंद्र सरकार के कार्यक्रम
+    description:
+      en: Skill training under programmes that the Central Government funds.
+      hi: केंद्र सरकार द्वारा वित्तपोषित कार्यक्रमों के तहत कौशल प्रशिक्षण।
+  - id: state-government
+    title:
+      en: State Government programmes
+      hi: राज्य सरकारों के कार्यक्रम
+    description:
+      en: Skill training under programmes that State Governments fund.
+      hi: राज्य सरकारों द्वारा वित्तपोषित कार्यक्रमों के तहत कौशल प्रशिक्षण।
+audiences:
+  - en: Young people who are looking for work
+    hi: काम की तलाश कर रहे युवा
+  - en: Central and State Government departments
+    hi: केंद्र और राज्य सरकारों के विभाग
+cta:
+  label:
+    en: Plan a skill development programme
+    hi: कौशल विकास कार्यक्रम की योजना बनाएँ
+  target: partner

@@ -5,6 +5,7 @@ import EditorialNote from '@/components/ui/EditorialNote.astro';
 import Icon from '@/components/ui/Icon.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import SocialLinks from '@/components/ui/SocialLinks.astro';
+import { organisation } from '@/data/organisation';
 import { siteConfig } from '@/data/site-config';
 import { activeSocialLinks } from '@/data/social-links';
 import { localeStaticPaths, pick } from '@/i18n';
@@ -19,7 +20,7 @@ const { locale, t, href } = pageContext(Astro.url);
 const copy = t.contact;
 const { address, email, phone, map } = siteConfig.contact;
 const addressText = address.en ? pick(address, locale) : null;
-const siteUrl = (Astro.site ?? new URL('https://udyamsetu.pages.dev')).toString();
+const siteUrl = (Astro.site ?? new URL(organisation.defaultSiteUrl)).toString();
 const siteLabel = siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const hasDetails = Boolean(addressText || email || phone);
 const hasMap = typeof map.latitude === 'number' && typeof map.longitude === 'number' && Boolean(addressText);
@@ -47,7 +48,7 @@ const mapLink = hasMap
       <div class="space-y-6 lg:col-span-5">
         <div class="card p-6 sm:p-8">
           <h2 class="h3">{copy.details.title}</h2>
-          <p class="mt-4 text-lg font-black text-navy-900" lang="en">UdyamSetu Pvt. Ltd.</p>
+          <p class="mt-4 text-lg font-black text-navy-900" lang="en">{organisation.fullName}</p>
           <div class="mt-6 space-y-5">
             {
               addressText && (
@@ -112,8 +113,8 @@ const mapLink = hasMap
             )
           }
           <EditorialNote class="mt-6" file="src/data/site-config.ts → contact">
-            Add the verified corporate office address, email and phone. The map appears when the address and the office
-            latitude and longitude are set.
+            The email address was blank in the supplied document. Add it here. The map appears when the office latitude and
+            longitude are set.
           </EditorialNote>
         </div>
 

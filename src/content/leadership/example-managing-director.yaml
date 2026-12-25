@@ -1,6 +1,5 @@
 # Example entry. Copy it for each leader, rename the copy (for example full-name.yaml), replace every
 # "[Replace ...]" value and set status: published. Put the photograph next to the file.
-# Suggested message direction from the brief: "Building rural excellence through skilling and innovation."
 status: draft
 tier: managing-director
 order: 1

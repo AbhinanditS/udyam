@@ -1,6 +1,6 @@
 {
-  "name": "udyamsetu-website",
-  "description": "Corporate and institutional website for UdyamSetu Pvt. Ltd. Static Astro site deployed on Cloudflare Pages.",
+  "name": "meant4skill-website",
+  "description": "Corporate and institutional website for MEANT4SKILL Development Foundation Static Astro site deployed on Cloudflare Pages.",
   "version": "1.0.0",
   "private": true,
   "type": "module",

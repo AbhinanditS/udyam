@@ -1,0 +1,25 @@
+status: published
+tier: advisory
+order: 1
+name: Dr Mahesh Pavan Sathavalli
+designation:
+  en: Advisor
+  hi: सलाहकार
+# The supplied photograph is small (234 x 175 pixels). Replace it with a larger one when it is available.
+photo: ./mahesh-pavan-sathavalli.png
+photoAlt:
+  en: Portrait of Dr Mahesh Pavan Sathavalli
+  hi: डॉ. महेश पवन सातवल्ली का चित्र
+bio:
+  en: >-
+    Dr Mahesh Pavan Sathavalli has over 18 years of experience. This includes 14 years in IT business operations,
+    business development, sales and account management. He has an MBA in Marketing with Systems, an FDP from IIM
+    Ahmedabad, an M.Phil. in Management and a Ph.D. in Rural Marketing and Social Networking. His doctoral research
+    brought him closer to rural development and skilling. He believes that social media, when it is used well, is a
+    valuable way to reach primary producers, farmers and the wider rural community, and that MSDF can help to make this
+    possible.
+  hi: >-
+    डॉ. महेश पवन सातवल्ली को 18 वर्षों से अधिक का अनुभव है। इसमें आईटी बिज़नेस संचालन, व्यवसाय विकास, बिक्री और अकाउंट मैनेजमेंट के 14 वर्ष
+    शामिल हैं। उनके पास मार्केटिंग और सिस्टम्स में एमबीए, आईआईएम अहमदाबाद से एफडीपी, मैनेजमेंट में एमफिल, और ग्रामीण मार्केटिंग एवं सोशल
+    नेटवर्किंग में पीएचडी है। पीएचडी के शोध के दौरान वे ग्रामीण विकास और कौशल विकास के करीब आए। उनका विश्वास है कि सही तरीके से उपयोग करने पर
+    सोशल मीडिया प्राथमिक उत्पादकों, किसानों और व्यापक ग्रामीण समुदाय तक पहुँचने का एक उपयोगी माध्यम है, और MSDF इसे संभव बनाने में मदद कर सकता है।

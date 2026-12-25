@@ -20,27 +20,31 @@ export type Statistic = {
   source?: LocalizedText;
 };
 
-/** Headline figures for the home page and the Impact page. Supplied by UdyamSetu in the website brief. */
+/**
+ * Headline figures for the home page and the Impact page.
+ * These values come from the earlier UdyamSetu brief and are hidden. Publish a figure only after
+ * MEANT4SKILL Development Foundation confirms it.
+ */
 export const headlineStats: Statistic[] = [
   {
     id: 'trainers',
     value: 10000,
     suffix: '+',
     label: { en: 'Trainers', hi: 'प्रशिक्षक' },
-    status: 'published',
+    status: 'pending',
   },
   {
     id: 'beneficiaries',
     value: 100000,
     suffix: '+',
     label: { en: 'Beneficiaries', hi: 'लाभार्थी' },
-    status: 'published',
+    status: 'pending',
   },
   {
     id: 'states',
     value: 28,
     label: { en: 'States reached', hi: 'राज्यों तक पहुँच' },
-    status: 'published',
+    status: 'pending',
   },
 ];
 
@@ -52,25 +56,25 @@ export type ImpactIndicator = Statistic & {
 /** Impact dashboard indicators. Values stay null until verified figures are supplied. */
 export const impactIndicators: ImpactIndicator[] = [
   {
-    id: 'trainers-certified',
-    icon: 'badge-check',
+    id: 'trainers-trained',
+    icon: 'presentation',
     value: null,
     status: 'pending',
-    label: { en: 'Trainers certified', hi: 'प्रमाणित प्रशिक्षक' },
+    label: { en: 'Trainers trained', hi: 'प्रशिक्षित प्रशिक्षक' },
     description: {
-      en: 'Domain skill trainers who have completed certification.',
-      hi: 'डोमेन कौशल प्रशिक्षक, जिन्होंने प्रमाणन पूरा किया है।',
+      en: 'Trainers who completed a Train the Trainers programme.',
+      hi: 'प्रशिक्षक, जिन्होंने प्रशिक्षकों का प्रशिक्षण कार्यक्रम पूरा किया है।',
     },
   },
   {
-    id: 'trainees-onboarded',
-    icon: 'user-check',
+    id: 'trainees-certified',
+    icon: 'badge-check',
     value: null,
     status: 'pending',
-    label: { en: 'Trainees onboarded', hi: 'ऑनबोर्ड किए गए प्रशिक्षु' },
+    label: { en: 'Trainees certified', hi: 'प्रमाणित प्रशिक्षु' },
     description: {
-      en: 'Trainees registered through app-based onboarding.',
-      hi: 'ऐप आधारित ऑनबोर्डिंग से पंजीकृत प्रशिक्षु।',
+      en: 'Trainees who completed assessment and certification.',
+      hi: 'प्रशिक्षु, जिन्होंने मूल्यांकन और प्रमाणन पूरा किया है।',
     },
   },
   {

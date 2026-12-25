@@ -1,0 +1,51 @@
+# The file name is the page address: /what-we-do/surveys-impact-assessment/
+status: published
+order: 3
+icon: chart-column
+title:
+  en: Needs analysis, surveys and impact assessment
+  hi: आवश्यकता विश्लेषण, सर्वेक्षण और प्रभाव आकलन
+summary:
+  en: Training Need Analysis, labour market surveys and impact assessment.
+  hi: प्रशिक्षण आवश्यकता विश्लेषण, श्रम बाज़ार सर्वेक्षण और प्रभाव आकलन।
+overview:
+  en: >-
+    A good programme starts with facts. We study which skills people have and which skills employers need. After a
+    programme, we assess what it changed.
+  hi: >-
+    अच्छे कार्यक्रम की शुरुआत तथ्यों से होती है। हम यह अध्ययन करते हैं कि लोगों के पास कौन से कौशल हैं और नियोक्ताओं को कौन से कौशल चाहिए।
+    कार्यक्रम के बाद हम आकलन करते हैं कि उससे क्या बदलाव आया।
+focus:
+  - id: training-need-analysis
+    title:
+      en: Training Need Analysis (TNA)
+      hi: प्रशिक्षण आवश्यकता विश्लेषण (टीएनए)
+    description:
+      en: Study of the gap between the skills that people have and the skills that a job needs.
+      hi: लोगों के मौजूदा कौशल और किसी काम के लिए ज़रूरी कौशल के बीच के अंतर का अध्ययन।
+  - id: labour-market-survey
+    title:
+      en: Labour market survey
+      hi: श्रम बाज़ार सर्वेक्षण
+    description:
+      en: Survey of the jobs and skills that a region or sector needs.
+      hi: किसी क्षेत्र या उद्योग में ज़रूरी नौकरियों और कौशल का सर्वेक्षण।
+  - id: impact-assessment
+    title:
+      en: Impact assessment
+      hi: प्रभाव आकलन
+    description:
+      en: Assessment of what a programme changed for the people it served.
+      hi: इस बात का आकलन कि किसी कार्यक्रम से उसमें शामिल लोगों के जीवन में क्या बदलाव आया।
+audiences:
+  - en: Government departments
+    hi: सरकारी विभाग
+  - en: CSR departments
+    hi: सीएसआर विभाग
+  - en: Training institutions
+    hi: प्रशिक्षण संस्थान
+cta:
+  label:
+    en: Ask for a survey or an assessment
+    hi: सर्वेक्षण या आकलन का अनुरोध करें
+  target: research-proposal

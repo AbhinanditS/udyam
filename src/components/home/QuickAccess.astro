@@ -1,30 +1,26 @@
 ---
 import Icon, { type AnyIconName } from '@/components/ui/Icon.astro';
 import { workAreaPath } from '@/data/navigation';
-import { siteConfig } from '@/data/site-config';
 import { pageContext } from '@/utils/locale';
 import { isExternal } from '@/utils/urls';
 
+interface Props {
+  class?: string | undefined;
+}
+
+const { class: className } = Astro.props;
 const { t, href, path } = pageContext(Astro.url);
 const copy = t.home.quickAccess.items;
 
 const items: { title: string; text: string; href: string; icon: AnyIconName }[] = [
-  {
-    ...copy.trainerOnboarding,
-    href: path(`${workAreaPath('training-the-trainers')}#onboarding`),
-    icon: 'route',
-  },
-  {
-    ...copy.traineeApp,
-    href: siteConfig.apps.traineePlayStore || href('apps', 'trainee-app'),
-    icon: 'smartphone',
-  },
+  { ...copy.skillDevelopment, href: path(workAreaPath('skill-development-programmes')), icon: 'graduation-cap' },
+  { ...copy.certification, href: path(workAreaPath('assessment-certification')), icon: 'badge-check' },
   { ...copy.csr, href: href('collaborations', 'partner-with-us'), icon: 'heart-handshake' },
-  { ...copy.research, href: href('research'), icon: 'file-search' },
+  { ...copy.research, href: path(workAreaPath('surveys-impact-assessment')), icon: 'chart-column' },
 ];
 ---
 
-<section aria-labelledby="quick-access-title" class="relative z-10 -mt-16 lg:-mt-20">
+<section aria-labelledby="quick-access-title" class:list={['relative z-10 -mt-16 lg:-mt-20', className]}>
   <h2 id="quick-access-title" class="sr-only">{t.home.quickAccess.heading}</h2>
   <div class="container-site">
     <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

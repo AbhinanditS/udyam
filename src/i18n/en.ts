@@ -1,23 +1,26 @@
+import { organisation } from '@/data/organisation';
+
+const { shortName, suffix, fullName, abbreviation } = organisation;
+
 /**
  * English interface and page copy. This file is the reference for every translation.
  * hi.ts must provide the same keys; TypeScript reports any key that is missing.
- * Organisation names stay in English in every language.
+ * The organisation name comes from src/data/organisation.ts and stays in English in every language.
  */
 export const en = {
   meta: {
-    siteName: 'UdyamSetu Pvt. Ltd.',
+    siteName: fullName,
     titleSeparator: ' | ',
     defaultDescription:
-      'UdyamSetu Pvt. Ltd. works on rural skilling, entrepreneurship, trainer development, mentorship, livelihood development, research and institutional partnerships across India.',
+      `${fullName} works on skill development, assessment and certification, content development, trainer development, CSR projects and research across India.`,
   },
 
   brand: {
-    name: 'UdyamSetu',
-    suffix: 'Pvt. Ltd.',
-    fullName: 'UdyamSetu Pvt. Ltd.',
-    tagline: 'Bridging Skills, Empowering Lives.',
-    coreMessage: 'Creating a nation of capable trainers, skilled entrepreneurs, and empowered communities.',
-    homeLink: 'UdyamSetu Pvt. Ltd. home page',
+    name: shortName as string,
+    suffix: suffix as string,
+    fullName,
+    tagline: 'Learning to Earning.',
+    homeLink: `${fullName} home page`,
   },
 
   common: {
@@ -56,7 +59,7 @@ export const en = {
     researchShort: 'Research',
     careers: 'Careers',
     contact: 'Contact Us',
-    testimonials: 'Testimonials',
+    testimonials: 'Success Stories',
     apps: 'Trainer and Trainee Apps',
     gallery: 'Media Gallery',
     terms: 'Terms and Conditions',
@@ -69,8 +72,6 @@ export const en = {
     utilityNav: 'Secondary',
     contact: 'Contact',
     login: 'Login',
-    loginSoonBadge: 'Soon',
-    loginSoonLabel: 'Login. App access is coming soon.',
     language: 'Choose language',
     workAreasToggle: 'Show work areas',
     workAreasMenu: 'Work areas',
@@ -78,12 +79,12 @@ export const en = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     menu: 'Menu',
-    social: 'UdyamSetu on social media',
+    social: `${shortName} on social media`,
   },
 
   footer: {
     description:
-      'Rural skilling, entrepreneurship, trainer development, mentorship and livelihood programmes across India.',
+      'Skill development, assessment and certification, content development, trainer development and research across India.',
     quickLinks: 'Quick links',
     workAreas: 'Work areas',
     legal: 'Legal',
@@ -106,6 +107,7 @@ export const en = {
     successText: 'Your submission has been received.',
     unavailableTitle: 'The online form is not available yet',
     unavailableWithEmail: 'Please write to us at {email}.',
+    unavailableWithPhone: 'Please call us on {phone}.',
     unavailableNoEmail: 'Please check this page again soon.',
     noscript: 'This form needs JavaScript. You can open it in a new tab instead.',
     privacyNote: 'This form is provided by Tally. Our privacy policy explains how we use the information you send.',
@@ -124,41 +126,39 @@ export const en = {
   },
 
   home: {
-    seoTitle: 'Bridging Skills, Empowering Lives',
+    seoTitle: 'Learning to Earning',
     seoDescription:
-      'UdyamSetu Pvt. Ltd. builds the capacity of trainers, supports trainees and rural entrepreneurs, and partners with institutions on skilling and livelihood programmes across India.',
+      `${fullName} runs skill development, assessment and certification, content, trainer development and research programmes for governments and CSR partners across India.`,
     hero: {
-      eyebrow: 'UdyamSetu Pvt. Ltd.',
-      title: 'Bridging Skills, Empowering Lives.',
-      lead: 'Creating a nation of capable trainers, skilled entrepreneurs, and empowered communities.',
+      eyebrow: fullName,
+      title: 'Learning to Earning.',
+      lead: 'Since 2014, we have worked to turn what people learn into skills that earn a livelihood.',
       trainerApp: 'Trainer App',
       traineeApp: 'Trainee App',
       partner: 'Partner With Us',
       scroll: 'Scroll',
       scrollLabel: 'Scroll to the introduction',
-      diagramLabel: 'Diagram: a bridge that connects trainers, entrepreneurs and communities.',
-      diagramNodes: ['Trainers', 'Entrepreneurs', 'Communities'],
-      diagramFrom: 'Skills',
-      diagramTo: 'Livelihoods',
+      diagramLabel: 'Diagram: five steps that rise from learning, through training, assessment and certification, to earning.',
+      diagramSteps: ['Learning', 'Training', 'Assessment', 'Certification', 'Earning'],
     },
     quickAccess: {
       heading: 'Quick access',
       items: {
-        trainerOnboarding: {
-          title: 'Trainer Onboarding',
-          text: 'Development pathways and certification for domain skill trainers.',
+        skillDevelopment: {
+          title: 'Skill Development',
+          text: 'Programmes funded by Central and State Governments.',
         },
-        traineeApp: {
-          title: 'Trainee App',
-          text: 'Onboarding, reporting and mentorship that continue after training.',
+        certification: {
+          title: 'Assessment and Certification',
+          text: 'Assessment and certification of skilled young people.',
         },
         csr: {
           title: 'CSR Partnership',
-          text: 'Plan and implement skilling and livelihood programmes with us.',
+          text: 'Plan and carry out a CSR-funded skill programme with us.',
         },
         research: {
           title: 'Research Desk',
-          text: 'Field research, SOP development and impact assessment.',
+          text: 'Needs analysis, labour market surveys and impact assessment.',
         },
       },
     },
@@ -168,51 +168,51 @@ export const en = {
       link: 'See impact and reach',
     },
     overview: {
-      eyebrow: 'About UdyamSetu',
-      title: 'Skills, mentorship and enterprise for rural India',
+      eyebrow: `About ${shortName}`,
+      title: 'From learning to a livelihood',
       paragraphs: [
-        'UdyamSetu Pvt. Ltd. works across rural skilling, entrepreneurship, trainer development, mentorship, livelihood development, research and institutional partnerships in India.',
-        'Our work connects three groups: the trainers who teach domain skills, the trainees who go on to start and run enterprises, and the institutions that fund and host skilling programmes. We support each of them with structured programmes, digital tools and guidance that continues after training.',
+        `${fullName} (${abbreviation}) was established in 2014 to implement, aid and assist skill development, educational development and economic co-operation in all sectors across India. It is a Section 8 company under the Companies Act, 2013.`,
+        'Our work contributes to the Skill India Mission. We run programmes that Central and State Governments fund, and projects that companies fund through corporate social responsibility (CSR).',
       ],
       link: 'More about us',
       pillarsTitle: 'What we work towards',
       pillars: [
         {
-          title: 'Capable trainers',
-          text: 'Capacity building, certification and a master trainer network for domain skill trainers.',
+          title: 'Employable skills',
+          text: 'Skill development, assessment and certification that prepare young people for work.',
         },
         {
-          title: 'Skilled entrepreneurs',
-          text: 'Onboarding, mentorship and digital tools that support trainees after their training.',
+          title: 'Prepared trainers',
+          text: 'Trainer development, learning content and learning management solutions.',
         },
         {
-          title: 'Empowered communities',
-          text: 'Programmes for self-help groups and rural enterprises, delivered with institutional partners.',
+          title: 'Decisions based on evidence',
+          text: 'Training need analysis, labour market surveys, impact assessment and research.',
         },
       ],
     },
     workAreas: {
       eyebrow: 'What we do',
-      title: 'Nine areas of work',
-      lead: 'Our work covers the path from learning a skill to running a sustainable enterprise.',
+      title: 'Our areas of work',
+      lead: 'Our work covers the path from a training need to a certified skill.',
       link: 'View all work areas',
     },
     stories: {
-      eyebrow: 'Impact stories',
+      eyebrow: 'Success stories',
       title: 'Voices from the field',
-      lead: 'Experiences of trainers and entrepreneurs, published with their consent.',
-      link: 'All testimonials',
+      lead: 'Experiences of trainees and trainers, published with their consent.',
+      link: 'All success stories',
     },
     collaborations: {
       eyebrow: 'Collaborations',
       title: 'Partnership categories',
-      lead: 'We build programmes with institutions in the public, private and social sectors.',
+      lead: 'We welcome partners from the public, private and social sectors.',
       link: 'Explore collaborations',
       logosTitle: 'Partners',
     },
     finalCta: {
-      title: 'Work with UdyamSetu',
-      text: 'Partner with us on trainer development, CSR programmes, research or support for rural enterprises.',
+      title: `Work with ${shortName}`,
+      text: 'Partner with us on skill development, CSR projects, assessment, learning content or research.',
       partner: 'Partner With Us',
       contact: 'Contact us',
     },
@@ -228,11 +228,11 @@ export const en = {
   about: {
     seoTitle: 'About Us',
     seoDescription:
-      'The vision, mission, leadership and organisational structure of UdyamSetu Pvt. Ltd., an organisation for rural skilling and entrepreneurship.',
+      `The vision, mission, history and leadership of ${fullName}, a Section 8 company for skill development established in 2014.`,
     header: {
       eyebrow: 'About Us',
-      title: 'About UdyamSetu',
-      lead: 'UdyamSetu Pvt. Ltd. works on rural skilling, entrepreneurship, trainer development, mentorship and livelihood development across India.',
+      title: `About ${shortName}`,
+      lead: `${fullName} is a Section 8 company, established in 2014 to support skill development, educational development and economic co-operation across India.`,
     },
     sections: {
       visionMission: 'Vision and mission',
@@ -245,37 +245,27 @@ export const en = {
     mission: 'Mission',
     story: {
       eyebrow: 'Our story',
-      title: 'Why our work matters',
+      title: 'How we began',
     },
     leadership: {
       eyebrow: 'Leadership',
       title: 'Leadership',
-      lead: 'UdyamSetu is led by a Managing Director, a Board of Directors and an Executive Board of industry veterans.',
+      lead: 'A Board of Directors leads the foundation, and an Advisory Board guides it.',
       md: 'Managing Director',
       board: 'Board of Directors',
-      executive: 'Executive Board and Industry Veterans',
+      advisory: 'Advisory Board',
       message: 'Message from the Managing Director',
-      biography: 'Biography',
       background: 'Professional background',
-      expertise: 'Sector expertise',
       profileOn: 'Profile on LinkedIn',
-      previous: 'Previous profile',
-      next: 'Next profile',
       emptyTitle: 'Leadership profiles will be published soon',
-      emptyText:
-        'Profiles of the Managing Director, the Board of Directors and the Executive Board are being prepared for publication.',
+      emptyText: 'Profiles of the Board of Directors and the Advisory Board are being prepared for publication.',
     },
     structure: {
       eyebrow: 'Structure',
       title: 'Organisational structure',
-      lead: 'A clear line of responsibility, from leadership to the teams that deliver our programmes.',
-      tiers: [
-        'Managing Director',
-        'Board of Directors',
-        'Executive Board / Industry Veterans',
-        'Operational and Programme Teams',
-      ],
-      diagramLabel: 'Organisational structure, from the Managing Director to the operational and programme teams.',
+      lead: 'The Board of Directors leads the foundation, the Advisory Board guides it, and each area of work has its own wing.',
+      tiers: ['Board of Directors', 'Advisory Board', 'Wings for each area of work'],
+      diagramLabel: 'Organisational structure, from the Board of Directors to the wings for each area of work.',
     },
     philosophy: {
       eyebrow: 'Our philosophy',
@@ -285,11 +275,11 @@ export const en = {
   whatWeDo: {
     seoTitle: 'What We Do',
     seoDescription:
-      'Nine areas of work: trainer development, trainee mentorship, digital tools, learning materials, business mentoring, research, awards, SHG capacity building and competitive projects.',
+      'Skill development programmes, assessment and certification, needs analysis and surveys, learning content, CSR projects, trainer development, research and advocacy.',
     header: {
       eyebrow: 'What We Do',
       title: 'Our areas of work',
-      lead: 'Nine connected areas of work support trainers, trainees, entrepreneurs and institutions.',
+      lead: 'Each area has its own wing. Together, they cover the path from a training need to a certified skill.',
     },
     gridLabel: 'Work areas',
     detail: {
@@ -300,7 +290,7 @@ export const en = {
       navTitle: 'All work areas',
       previous: 'Previous area',
       next: 'Next area',
-      areaNumber: 'Area {number} of 9',
+      areaNumber: 'Area {number} of {total}',
       relatedTitle: 'Related areas',
     },
     cta: {
@@ -314,11 +304,11 @@ export const en = {
   impact: {
     seoTitle: 'Impact & Reach',
     seoDescription:
-      'The national presence of UdyamSetu Pvt. Ltd. across Indian states, and the impact indicators we report after verification.',
+      `The reach of ${fullName} across India, and the impact indicators we report after verification.`,
     header: {
       eyebrow: 'Impact & Reach',
       title: 'Impact and reach',
-      lead: 'Our presence across India, and how we report the results of our programmes.',
+      lead: 'Where our programmes work in India, and how we report their results.',
     },
     sections: {
       presence: 'National presence',
@@ -330,6 +320,8 @@ export const en = {
       eyebrow: 'National presence',
       title: 'Present across 28 states',
       text: 'Our programmes have reached trainers and beneficiaries in 28 states of India.',
+      emptyTitle: 'Reach figures will be published after verification',
+      emptyText: 'We publish the number of trainers, beneficiaries and states only after the figures are confirmed.',
     },
     states: {
       eyebrow: 'State-wise data',
@@ -382,11 +374,11 @@ export const en = {
 
   media: {
     seoTitle: 'Media & Events',
-    seoDescription: 'Upcoming events, the media gallery, press releases, media coverage and publications of UdyamSetu Pvt. Ltd.',
+    seoDescription: `Upcoming events, the media gallery, press releases, media coverage and publications of ${fullName}.`,
     header: {
       eyebrow: 'Media & Events',
       title: 'Media and events',
-      lead: 'Events, photographs, press coverage and publications from UdyamSetu.',
+      lead: `Events, photographs, press coverage and publications from ${shortName}.`,
     },
     sections: {
       events: 'Upcoming events',
@@ -425,7 +417,7 @@ export const en = {
     },
     galleryPage: {
       seoTitle: 'Media Gallery',
-      seoDescription: 'Photographs and videos from UdyamSetu training programmes, workshops, field visits and events.',
+      seoDescription: `Photographs and videos from ${shortName} training programmes, workshops, field visits and events.`,
       eyebrow: 'Media & Events',
       title: 'Media gallery',
       lead: 'Photographs and videos from our programmes, workshops, field visits and events.',
@@ -455,37 +447,37 @@ export const en = {
   collaborations: {
     seoTitle: 'Collaborations',
     seoDescription:
-      'Partner with UdyamSetu Pvt. Ltd. on CSR programmes, government collaboration, MoUs and programme implementation for rural skilling and livelihoods.',
+      `Partner with ${fullName} on CSR projects, government programmes, MoUs and programme implementation for skill development.`,
     header: {
       eyebrow: 'Collaborations',
       title: 'Collaborations and partnerships',
-      lead: 'We work with institutions to design, fund and deliver skilling and livelihood programmes.',
+      lead: 'We work with institutions to design, fund and deliver skill development programmes.',
     },
     sections: {
-      categories: 'Who we work with',
+      categories: 'Who can partner with us',
       models: 'Partnership models',
       partners: 'Partners',
       partner: 'Partner with us',
     },
     categories: {
-      eyebrow: 'Who we work with',
+      eyebrow: 'Who can partner with us',
       title: 'Institutional collaboration',
       items: {
         rsetis: {
           title: 'RSETIs',
-          text: 'Trainer development, curriculum support and post-training mentorship for Rural Self Employment Training Institutes.',
+          text: 'Trainer development, learning content and assessment for Rural Self Employment Training Institutes.',
         },
         banks: {
           title: 'Banks',
-          text: 'Entrepreneurship programmes, and help for trainees preparing to apply for credit. Lending decisions stay with the bank.',
+          text: 'Skill development programmes supported by banks and their foundations.',
         },
         csr: {
           title: 'CSR partners',
-          text: 'Design and implementation of CSR-funded skilling, livelihood and self-help group programmes.',
+          text: 'Planning, implementation and reporting of CSR-funded skill development projects.',
         },
         government: {
           title: 'Government bodies',
-          text: 'Programme delivery, research and consultancy for government skilling and livelihood initiatives.',
+          text: 'Skill development programmes, surveys and assessments for Central and State Governments.',
         },
         ngos: {
           title: 'NGOs',
@@ -493,11 +485,11 @@ export const en = {
         },
         education: {
           title: 'Educational and training institutions',
-          text: 'Curriculum, learning materials and trainer development.',
+          text: 'Learning content, learning management solutions and trainer development.',
         },
         other: {
           title: 'Other institutional linkages',
-          text: 'Industry bodies, research institutions and other organisations in rural development.',
+          text: 'Industry bodies, research institutions and other organisations in skill development.',
         },
       },
     },
@@ -516,15 +508,15 @@ export const en = {
         },
         government: {
           title: 'Government collaboration',
-          text: 'Delivery and support for skilling and livelihood initiatives of government departments and agencies.',
+          text: 'Delivery and support for skill development programmes of government departments and agencies.',
         },
         linkages: {
           title: 'Institutional linkages',
-          text: 'Working relationships with training institutions, banks and research organisations that connect trainees to further support.',
+          text: 'Working relationships with training institutions, employers and research organisations.',
         },
         implementation: {
           title: 'Programme implementation partnerships',
-          text: 'Joint delivery of programmes on the ground, with clear roles for training, mentoring and monitoring.',
+          text: 'Joint delivery of programmes on the ground, with clear roles for training, assessment and monitoring.',
         },
       },
     },
@@ -553,7 +545,7 @@ export const en = {
   research: {
     seoTitle: 'Research & Knowledge Hub',
     seoDescription:
-      'Case studies, standard operating procedures, policy papers, research reports and impact assessments from UdyamSetu Pvt. Ltd.',
+      `Case studies, standard operating procedures, policy papers, research reports and impact assessments from ${fullName}.`,
     header: {
       eyebrow: 'Research & Knowledge Hub',
       title: 'Research and knowledge hub',
@@ -570,9 +562,9 @@ export const en = {
       count: '{count} published',
       none: 'None published yet',
       items: {
-        'case-study': { title: 'Case Studies', text: 'Documented examples of programmes and enterprises.' },
-        sop: { title: 'Standard Operating Procedures', text: 'Procedures for training, onboarding and programme operations.' },
-        'policy-paper': { title: 'Policy Papers', text: 'Analysis and recommendations on skilling and livelihood policy.' },
+        'case-study': { title: 'Case Studies', text: 'Documented examples of programmes.' },
+        sop: { title: 'Standard Operating Procedures', text: 'Procedures for training, assessment and programme operations.' },
+        'policy-paper': { title: 'Policy Papers', text: 'Analysis and recommendations on skill development policy.' },
         'research-report': { title: 'Research Reports', text: 'Findings from field research and surveys.' },
         'impact-assessment': { title: 'Impact Assessments', text: 'Assessments of the outcomes of programmes.' },
         publication: { title: 'Publications', text: 'Handbooks, briefs and other publications.' },
@@ -598,33 +590,33 @@ export const en = {
   },
 
   testimonials: {
-    seoTitle: 'Testimonials',
-    seoDescription: 'Experiences shared by trainers, trainees, entrepreneurs and institutional collaborators of UdyamSetu Pvt. Ltd.',
+    seoTitle: 'Success Stories',
+    seoDescription: `Experiences shared by trainees, trainers, entrepreneurs and institutional partners of ${fullName}.`,
     header: {
-      eyebrow: 'Testimonials',
-      title: 'Testimonials',
-      lead: 'Experiences shared by trainers, trainees, entrepreneurs and institutional collaborators.',
+      eyebrow: 'Success Stories',
+      title: 'Success stories',
+      lead: 'Experiences shared by trainees, trainers, entrepreneurs and institutional partners.',
     },
     types: {
       trainer: 'Trainer',
       trainee: 'Trainee',
       entrepreneur: 'Entrepreneur',
-      institution: 'Institutional collaborator',
+      institution: 'Institutional partner',
     },
-    carouselLabel: 'Testimonials',
-    previous: 'Previous testimonial',
-    next: 'Next testimonial',
-    slide: 'Testimonial {current} of {total}',
-    emptyTitle: 'Testimonials will be published with consent',
-    emptyText: 'We publish a testimonial only after the person has approved their words, name and photograph.',
+    carouselLabel: 'Success stories',
+    previous: 'Previous story',
+    next: 'Next story',
+    slide: 'Story {current} of {total}',
+    emptyTitle: 'Success stories will be published with consent',
+    emptyText: 'We publish a story only after the person has approved their words, name and photograph.',
     emptyAction: 'Share your experience',
-    allTitle: 'All testimonials',
+    allTitle: 'All success stories',
   },
 
   careers: {
     seoTitle: 'Careers',
     seoDescription:
-      'Careers and opportunities at UdyamSetu Pvt. Ltd. for trainers, researchers, consultants, interns, fellows and programme staff.',
+      `Careers and opportunities at ${fullName} for trainers, researchers, consultants, interns, fellows and programme staff.`,
     header: {
       eyebrow: 'Careers',
       title: 'Careers and opportunities',
@@ -641,9 +633,9 @@ export const en = {
       items: {
         trainers: { title: 'Trainers', text: 'Domain skill trainers and master trainers for our programmes.' },
         researchers: { title: 'Researchers', text: 'Field research, surveys and impact assessment.' },
-        consultants: { title: 'Consultants', text: 'Subject experts for curriculum, mentoring and institutional projects.' },
+        consultants: { title: 'Consultants', text: 'Subject experts for curriculum, assessment and institutional projects.' },
         internships: { title: 'Internships', text: 'Short placements for students and recent graduates.' },
-        fellowships: { title: 'Fellowships', text: 'Fixed-term fellowships in rural skilling and entrepreneurship.' },
+        fellowships: { title: 'Fellowships', text: 'Fixed-term fellowships in skill development.' },
         'programme-operations': {
           title: 'Programme and operational roles',
           text: 'Programme management, coordination and operations.',
@@ -680,15 +672,15 @@ export const en = {
 
   contact: {
     seoTitle: 'Contact Us',
-    seoDescription: 'Contact UdyamSetu Pvt. Ltd. about programmes, partnerships, research and careers.',
+    seoDescription: `Contact ${fullName} about programmes, partnerships, research and careers.`,
     header: {
       eyebrow: 'Contact Us',
       title: 'Contact us',
-      lead: 'Write to us about programmes, partnerships, research or careers.',
+      lead: 'Contact us about programmes, partnerships, research or careers.',
     },
     details: {
       title: 'Organisation details',
-      address: 'Corporate office',
+      address: 'Office',
       email: 'Email',
       phone: 'Phone',
       website: 'Website',
@@ -696,20 +688,20 @@ export const en = {
     },
     map: {
       title: 'Office location',
-      iframeTitle: 'Map of the UdyamSetu corporate office',
+      iframeTitle: `Map of the ${shortName} office`,
       larger: 'View a larger map on OpenStreetMap',
     },
     form: {
       title: 'Send us a message',
       text: 'Tell us your name, your email address and your message.',
     },
-    social: 'Follow UdyamSetu',
+    social: `Follow ${shortName}`,
   },
 
   apps: {
     seoTitle: 'Trainer and Trainee Apps',
     seoDescription:
-      'The UdyamSetu Trainer App and Trainee App support trainer onboarding, trainee onboarding, reporting and mentorship.',
+      `The ${shortName} Trainer App and Trainee App support trainer onboarding, trainee onboarding, reporting and mentorship.`,
     header: {
       eyebrow: 'Apps',
       title: 'Trainer and Trainee apps',
@@ -746,19 +738,19 @@ export const en = {
     lastUpdated: 'Last updated {date}',
     terms: {
       seoTitle: 'Terms and Conditions',
-      seoDescription: 'Terms and conditions for using the UdyamSetu Pvt. Ltd. website.',
+      seoDescription: `Terms and conditions for using the ${fullName} website.`,
       title: 'Terms and Conditions',
     },
     privacy: {
       seoTitle: 'Privacy Policy',
-      seoDescription: 'How the UdyamSetu Pvt. Ltd. website collects and uses information.',
+      seoDescription: `How the ${fullName} website collects and uses information.`,
       title: 'Privacy Policy',
     },
   },
 
   sitemap: {
     seoTitle: 'Sitemap',
-    seoDescription: 'All pages on the UdyamSetu Pvt. Ltd. website.',
+    seoDescription: `All pages on the ${fullName} website.`,
     title: 'Sitemap',
     lead: 'All pages on this website.',
     main: 'Main pages',

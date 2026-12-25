@@ -9,13 +9,15 @@ interface Props {
 
 const { headingLevel = 'h3', label } = Astro.props;
 const areas = await getWorkAreas();
+// When one card would be alone in the last row, the first card takes the full first row instead.
+const firstSpan = [areas.length % 2 === 1 && 'sm:col-span-2', areas.length % 3 === 1 ? 'lg:col-span-3' : 'lg:col-span-1'];
 ---
 
 <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={label} data-reveal>
   {
-    areas.map((area) => (
-      <li>
-        <WorkAreaCard area={area} headingLevel={headingLevel} />
+    areas.map((area, i) => (
+      <li class:list={i === 0 ? firstSpan : undefined}>
+        <WorkAreaCard area={area} headingLevel={headingLevel} number={i + 1} />
       </li>
     ))
   }

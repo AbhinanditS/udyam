@@ -37,19 +37,25 @@ const fallbacks = {
   },
 };
 
-export const siteConfig = {
-  organisation: {
-    name: 'UdyamSetu Pvt. Ltd.',
-    shortName: 'UdyamSetu',
-  },
+const apps = {
+  trainerPlayStore: httpsUrl(PUBLIC_TRAINER_APP_URL) || fallbacks.apps.trainerPlayStore,
+  traineePlayStore: httpsUrl(PUBLIC_TRAINEE_APP_URL) || fallbacks.apps.traineePlayStore,
+  login: httpsUrl(PUBLIC_APP_LOGIN_URL) || fallbacks.apps.login,
+};
 
+/** The organisation name is in src/data/organisation.ts. */
+export const siteConfig = {
   /** Contact details shown on the Contact page, in the footer and in structured data. */
   contact: {
-    /** Full postal address of the corporate office. Add the Hindi version when it is approved. */
-    address: { en: '', hi: '' } satisfies LocalizedText,
+    /** Full postal address of the office. A line break starts a new line on the Contact page. */
+    address: {
+      en: 'KA-442, Sector 12,\nPratap Vihar, Ghaziabad,\nUttar Pradesh 201009',
+      hi: 'केए-442, सेक्टर 12,\nप्रताप विहार, ग़ाज़ियाबाद,\nउत्तर प्रदेश 201009',
+    } satisfies LocalizedText,
+    /** Not supplied yet. */
     email: '',
     /** International format, for example +91 11 1234 5678 */
-    phone: '',
+    phone: '+91 93132 63766',
     /** Office coordinates for the OpenStreetMap embed. The map shows only when both are set. */
     map: {
       latitude: undefined as number | undefined,
@@ -67,16 +73,15 @@ export const siteConfig = {
     newsletter: httpsUrl(PUBLIC_TALLY_NEWSLETTER_URL) || fallbacks.forms.newsletter,
   },
 
-  /** Google Play listings and the web login of the existing Trainer and Trainee application. */
-  apps: {
-    trainerPlayStore: httpsUrl(PUBLIC_TRAINER_APP_URL) || fallbacks.apps.trainerPlayStore,
-    traineePlayStore: httpsUrl(PUBLIC_TRAINEE_APP_URL) || fallbacks.apps.traineePlayStore,
-    login: httpsUrl(PUBLIC_APP_LOGIN_URL) || fallbacks.apps.login,
-  },
+  /**
+   * Google Play listings and the web login of a Trainer and Trainee application.
+   * The apps page and every link to it exist only when at least one of these links is set.
+   */
+  apps: { ...apps, enabled: Boolean(apps.trainerPlayStore || apps.traineePlayStore || apps.login) },
 
   /**
    * Downloadable documents. Put the PDF in public/documents/ and write its path here,
-   * for example '/documents/udyamsetu-csr-proposal-deck.pdf'. The download button appears
+   * for example '/documents/meant4skill-csr-proposal-deck.pdf'. The download button appears
    * only when the file exists.
    */
   documents: {

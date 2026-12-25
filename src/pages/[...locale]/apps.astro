@@ -8,8 +8,9 @@ import { siteConfig } from '@/data/site-config';
 import { localeStaticPaths } from '@/i18n';
 import { pageContext } from '@/utils/locale';
 
+/** The page exists only when an app or login link is set. */
 export function getStaticPaths() {
-  return localeStaticPaths();
+  return siteConfig.apps.enabled ? localeStaticPaths() : [];
 }
 
 const { t, href } = pageContext(Astro.url);
