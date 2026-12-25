@@ -3,8 +3,8 @@
 /*
   MEANT4SKILL design tokens.
   Surfaces follow elevation logic: the canvas is the furthest surface and cards are the closest.
-  Navy carries the structure. Gold is reserved for impact figures, the emblem and the main call
-  to action on dark surfaces. Green marks verified status only.
+  Navy carries the structure. Gold is reserved for the emblem and the main
+  call to action on dark surfaces. Green marks success messages only.
 */
 @theme {
   --color-*: initial;
@@ -104,14 +104,13 @@
 @layer base {
   :root {
     --focus-ring: var(--color-navy-600);
-    --header-height: 4.5rem;
     color-scheme: light;
   }
 
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-padding-top: calc(var(--header-height) + 1rem);
+    scroll-padding-top: 5.5rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -168,13 +167,6 @@
     overflow: hidden;
   }
 
-  @media print {
-    [data-reveal] {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -214,16 +206,6 @@
   @media (min-width: 64rem) {
     .section {
       padding-block: 5.5rem;
-    }
-  }
-
-  .section-tight {
-    padding-block: 3rem;
-  }
-
-  @media (min-width: 64rem) {
-    .section-tight {
-      padding-block: 4rem;
     }
   }
 
@@ -296,46 +278,6 @@
 
   .measure {
     max-width: 68ch;
-  }
-
-  /* Metadata and labels: mono capitals, never body text. */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: var(--font-plex-mono);
-    font-size: var(--text-xs);
-    line-height: 1.4;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-ink-3);
-  }
-
-  .eyebrow-index {
-    color: var(--color-ink);
-  }
-
-  .meta {
-    font-family: var(--font-plex-mono);
-    font-size: var(--text-xs);
-    line-height: 1.45;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-ink-3);
-  }
-
-  /* Devanagari has no capitals, and letter spacing breaks the headline stroke. */
-  :lang(hi) .eyebrow,
-  :lang(hi) .meta,
-  :lang(hi).eyebrow,
-  :lang(hi).meta {
-    font-family: var(--font-devanagari), var(--font-lato);
-    font-size: var(--text-sm);
-    font-weight: 700;
-    letter-spacing: 0;
-    text-transform: none;
   }
 
   .link {
@@ -494,19 +436,6 @@
     border-radius: var(--radius-md);
   }
 
-  .icon-tile {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: var(--radius-sm);
-    background-color: var(--color-navy-50);
-    border: 1px solid var(--color-navy-100);
-    color: var(--color-navy-700);
-  }
-
   .badge {
     display: inline-flex;
     align-items: center;
@@ -524,26 +453,6 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
-  }
-
-  .badge-dot::before {
-    content: '';
-    width: 0.375rem;
-    height: 0.375rem;
-    border-radius: 999px;
-    background-color: currentColor;
-  }
-
-  .badge-verified {
-    background-color: var(--color-green-50);
-    border-color: color-mix(in srgb, var(--color-green-600) 25%, transparent);
-    color: var(--color-green-700);
-  }
-
-  .badge-pending {
-    background-color: var(--color-gold-50);
-    border-color: var(--color-gold-100);
-    color: var(--color-gold-700);
   }
 
   :lang(hi) .badge,
@@ -596,14 +505,6 @@
 
   .on-dark .lead {
     color: var(--color-on-dark-2);
-  }
-
-  .on-dark :where(.eyebrow, .meta) {
-    color: var(--color-on-dark-3);
-  }
-
-  .on-dark .eyebrow-index {
-    color: var(--color-on-dark);
   }
 
   .on-dark .link {
@@ -687,61 +588,8 @@
     font-weight: 700;
   }
 
-  /* Accordions built on details and summary. */
-  .accordion-item > summary {
-    list-style: none;
-    cursor: pointer;
-  }
-
-  .accordion-item > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .accordion-item .accordion-chevron {
-    transition: transform 160ms var(--ease-out-soft);
-  }
-
-  .accordion-item[open] .accordion-chevron {
-    transform: rotate(180deg);
-  }
-
-  /* Scroll-snap rails used by carousels. */
-  .rail {
-    display: grid;
-    grid-auto-flow: column;
-    gap: 1rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .rail::-webkit-scrollbar {
-    display: none;
-  }
-
-  .rail > * {
-    scroll-snap-align: start;
-  }
-
   .tabular {
     font-variant-numeric: tabular-nums lining-nums;
-  }
-
-  /* Gentle reveal for content groups below the fold. Runs once, only when motion is welcome. */
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal-ready [data-reveal] {
-      opacity: 0;
-      transform: translateY(8px);
-      transition:
-        opacity 240ms ease-out,
-        transform 240ms var(--ease-out-soft);
-    }
-
-    .reveal-ready [data-reveal].is-revealed {
-      opacity: 1;
-      transform: none;
-    }
   }
 
   .editorial-note {
@@ -755,12 +603,6 @@
     background-color: rgb(255 255 255 / 0.06);
     border-color: var(--color-line-dark-strong);
     color: var(--color-on-dark-2);
-  }
-
-  .btn-gold .badge {
-    background-color: rgb(11 27 46 / 0.08);
-    border-color: rgb(11 27 46 / 0.16);
-    color: var(--color-navy-950);
   }
 
   /* Square icon buttons for carousel and dialog controls. */
@@ -788,12 +630,6 @@
     background-color: var(--color-navy-100);
   }
 
-  .icon-btn[aria-disabled='true'] {
-    opacity: 0.4;
-    cursor: default;
-    pointer-events: none;
-  }
-
   .on-dark .icon-btn {
     border-color: var(--color-line-dark-strong);
     background-color: transparent;
@@ -803,24 +639,6 @@
 
   .on-dark .icon-btn:hover {
     background-color: rgb(255 255 255 / 0.06);
-  }
-
-  /* Header */
-  .site-header {
-    transition: box-shadow 160ms ease-out;
-  }
-
-  .site-header[data-scrolled] {
-    box-shadow: 0 1px 0 var(--color-line), 0 6px 18px rgb(16 33 56 / 0.06);
-  }
-
-  .site-header .header-row {
-    height: var(--header-height);
-    transition: height 160ms var(--ease-out-soft);
-  }
-
-  .site-header[data-scrolled] .header-row {
-    height: 4rem;
   }
 
   .nav-link {
@@ -842,14 +660,12 @@
     color: var(--color-ink);
   }
 
-  .nav-link[aria-current='page'],
-  .nav-link[data-section-current] {
+  .nav-link[aria-current='page'] {
     color: var(--color-ink);
     font-weight: 700;
   }
 
-  .nav-link[aria-current='page']::after,
-  .nav-link[data-section-current]::after {
+  .nav-link[aria-current='page']::after {
     content: '';
     position: absolute;
     left: 0.625rem;
@@ -858,20 +674,6 @@
     height: 2px;
     border-radius: 1px;
     background-color: var(--color-navy-800);
-  }
-
-  .menu-panel {
-    transform-origin: top center;
-    transition:
-      opacity 140ms ease-out,
-      transform 160ms var(--ease-out-soft);
-  }
-
-  @starting-style {
-    .menu-panel:not([hidden]) {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
   }
 
   /* Mobile navigation drawer, built on the native dialog element. */
@@ -964,23 +766,6 @@
     border: 0;
   }
 
-  .utility-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    height: 2rem;
-    padding-inline: 0.5rem;
-    border-radius: var(--radius-sm);
-    color: var(--color-on-dark-2);
-    white-space: nowrap;
-    transition: background-color 80ms ease-out, color 80ms ease-out;
-  }
-
-  .utility-link:hover {
-    background-color: rgb(255 255 255 / 0.06);
-    color: var(--color-on-dark);
-  }
-
   .footer-link {
     color: var(--color-on-dark-2);
     border-radius: var(--radius-xs);
@@ -991,11 +776,6 @@
     color: var(--color-on-dark);
     text-decoration: underline;
     text-underline-offset: 0.2em;
-  }
-
-  /* Before the script runs, show only the first announcement to avoid layout shift. */
-  [data-ticker]:not([data-ready]) [data-ticker-item]:not(:first-child) {
-    display: none;
   }
 
   /* Cards whose heading link covers the whole card. The focus ring is drawn on the card. */
@@ -1019,10 +799,6 @@
     outline-offset: 2px;
   }
 
-  [data-carousel][data-static] [data-controls] {
-    display: none;
-  }
-
   /* Second line of the logo. The name is in English on every page. */
   .logo-suffix {
     font-family: var(--font-plex-mono);
@@ -1031,17 +807,5 @@
     letter-spacing: 0.07em;
     text-transform: uppercase;
     white-space: nowrap;
-  }
-
-  .sr-only-focusable:not(:focus):not(:focus-within) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
   }
 }

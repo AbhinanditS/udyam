@@ -13,8 +13,7 @@ interface Props {
 
 const { member } = Astro.props;
 const { locale, t } = pageContext(Astro.url);
-const { name, photo, photoAlt, designation, bio, background, linkedin } = member.data;
-const copy = t.about.leadership;
+const { name, photo, photoAlt, designation, bio, linkedin } = member.data;
 ---
 
 <article class="card flex h-full flex-col p-6">
@@ -29,22 +28,14 @@ const copy = t.about.leadership;
     />
     <div class="min-w-0">
       <h4 class="h4" lang="en">{name}</h4>
-      <LangText value={designation} as="p" class="meta mt-1" />
+      <LangText value={designation} as="p" class="mt-0.5 text-sm text-ink-3" />
     </div>
   </header>
   {bio && <LangText value={bio} as="p" class="measure mt-5 text-ink-2" />}
   {
-    background && (
-      <div class="mt-5 border-t border-line pt-4">
-        <p class="meta">{copy.background}</p>
-        <LangText value={background} as="p" class="mt-1.5 text-ink-2" />
-      </div>
-    )
-  }
-  {
     linkedin && (
       <a href={linkedin} class="link-arrow mt-auto pt-5 text-sm" target="_blank" rel="noopener noreferrer">
-        {copy.profileOn}
+        {t.about.linkedin}
         <Icon name="arrow-up-right" size={16} />
         <span class="sr-only">{t.common.opensInNewTab}</span>
       </a>

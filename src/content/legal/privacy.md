@@ -8,7 +8,7 @@ This policy explains what information the MEANT4SKILL Development Foundation web
 
 ## Information we collect
 
-**Information you send us.** When you use a form on the website, such as the contact form, a collaboration enquiry, a research proposal, an expression of interest or the newsletter sign-up, you send us the information that you enter. This usually includes your name, your email address, your organisation and your message.
+**Information you send us.** When you use the contact form on the website, you send us the information that you enter. This usually includes your name, your email address and your message.
 
 **Website usage information.** We use Cloudflare Web Analytics to understand how the website is used. It counts page views and records information such as the page visited, the referring website, the type of browser and device, and the country. Cloudflare Web Analytics does not use cookies and does not follow you across other websites.
 
@@ -16,15 +16,14 @@ This policy explains what information the MEANT4SKILL Development Foundation web
 
 ## How we use information
 
-- To reply to your enquiry, proposal or application.
-- To send you updates, if you signed up for the newsletter. You can ask us to remove you from the list at any time.
+- To reply to your message.
 - To understand which pages are useful and to improve the website.
 
 We do not sell personal information. We do not use it for advertising.
 
-## Forms and other services
+## Contact form and other services
 
-Our forms are provided by Tally (tally.so). The information that you enter in a form goes to Tally, which stores it for us. Tally's own privacy policy applies to how Tally processes this information.
+Our contact form is provided by Tally (tally.so). The information that you enter in the form goes to Tally, which stores it for us. Tally's own privacy policy applies to how Tally processes this information.
 
 Some pages can show content from other services, such as videos from YouTube or a map from OpenStreetMap. These services can collect information when they load or when you use them, under their own privacy policies. Videos load only when you choose to play them.
 
@@ -34,7 +33,7 @@ The website does not set its own cookies. Services such as Tally forms and embed
 
 ## How long we keep information
 
-We keep enquiries, proposals and applications for as long as we need them to reply to you and to keep proper records. After that, we delete them.
+We keep messages for as long as we need them to reply to you and to keep proper records. After that, we delete them.
 
 ## Your choices and rights
 

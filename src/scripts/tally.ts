@@ -111,28 +111,3 @@ export function initTallyEmbeds() {
   );
   forms.forEach((form) => observer.observe(form));
 }
-
-/** Links that open a Tally form as a popup, for example the newsletter sign-up. */
-export function initTallyPopups() {
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-tally-popup]:not([data-ready])')) {
-    link.dataset.ready = '';
-    const formId = link.dataset.tallyPopup;
-    if (!formId) continue;
-    const status = link.dataset.statusTarget ? document.getElementById(link.dataset.statusTarget) : null;
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      loadTally()
-        .then((tally) =>
-          tally.openPopup(formId, {
-            layout: 'modal',
-            width: 520,
-            hiddenFields: { language: document.documentElement.lang, page: window.location.pathname },
-            onSubmit: () => {
-              if (status) status.textContent = link.dataset.thanks ?? '';
-            },
-          }),
-        )
-        .catch(() => window.open(link.href, '_blank', 'noopener'));
-    });
-  }
-}

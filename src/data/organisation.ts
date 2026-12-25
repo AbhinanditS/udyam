@@ -18,6 +18,6 @@ export const organisation = {
   abbreviation: 'MSDF',
   /** Year of establishment, used in structured data. */
   foundingYear: '2014',
-  /** Production address until SITE_URL is set. Keep it the same as the default in astro.config.mjs. */
-  defaultSiteUrl: 'https://meant4skill.pages.dev',
+  /** Address of the live website. Keep it the same as the default in astro.config.mjs. */
+  defaultSiteUrl: 'https://udyam.abhinanditsingh.workers.dev',
 } as const;

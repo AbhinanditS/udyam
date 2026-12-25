@@ -27,21 +27,3 @@ export function initFilters() {
     }
   }
 }
-
-/** Buttons elsewhere on the page that apply a filter and scroll to the filtered list. */
-export function initFilterLinks() {
-  for (const link of document.querySelectorAll<HTMLElement>('[data-filter-link]:not([data-ready])')) {
-    link.dataset.ready = '';
-    link.addEventListener('click', (event) => {
-      const [groupId, value] = (link.dataset.filterLink ?? '').split(':');
-      const group = document.querySelector<HTMLElement>(`[data-filter-group="${groupId}"]`);
-      const chip = group?.querySelector<HTMLButtonElement>(`[data-filter="${value}"]`);
-      if (!group || !chip) return;
-      event.preventDefault();
-      chip.click();
-      const target = document.getElementById(link.getAttribute('href')?.slice(1) ?? '');
-      target?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      chip.focus({ preventScroll: true });
-    });
-  }
-}

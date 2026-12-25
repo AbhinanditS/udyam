@@ -1,100 +1,44 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import AnnouncementStrip from '@/components/layout/AnnouncementStrip.astro';
-import Hero from '@/components/home/Hero.astro';
-import QuickAccess from '@/components/home/QuickAccess.astro';
-import StatsBand from '@/components/home/StatsBand.astro';
-import Overview from '@/components/home/Overview.astro';
-import CollaborationsPreview from '@/components/home/CollaborationsPreview.astro';
-import WorkAreaGrid from '@/components/sections/WorkAreaGrid.astro';
-import TestimonialCarousel from '@/components/sections/TestimonialCarousel.astro';
-import Button from '@/components/ui/Button.astro';
-import CtaBand from '@/components/ui/CtaBand.astro';
-import EditorialNote from '@/components/ui/EditorialNote.astro';
-import Icon from '@/components/ui/Icon.astro';
-import SectionHeading from '@/components/ui/SectionHeading.astro';
-import { siteConfig } from '@/data/site-config';
-import { headlineStats, isPublished } from '@/data/statistics';
+import Hero from '@/components/Hero.astro';
 import { localeStaticPaths } from '@/i18n';
-import { getApprovedTestimonials } from '@/utils/content';
 import { pageContext } from '@/utils/locale';
 
 export function getStaticPaths() {
   return localeStaticPaths();
 }
 
-const { t, href } = pageContext(Astro.url);
-const testimonials = await getApprovedTestimonials();
-const hasStats = headlineStats.some(isPublished);
+const { t } = pageContext(Astro.url);
+const { intro, work, quote, seoTitle } = t.home;
 ---
 
-<BaseLayout title={t.home.seoTitle} description={t.home.seoDescription} isHome>
-  <AnnouncementStrip />
+<BaseLayout title={seoTitle} isHome>
   <Hero />
-  {/* The statistics band adds the space below the cards. Without it, the cards need their own. */}
-  <QuickAccess class={hasStats ? undefined : 'pb-12 lg:pb-16'} />
-  <StatsBand />
-  <Overview />
 
-  <section class="section border-y border-line bg-band" aria-labelledby="work-areas-title">
-    <div class="container-site">
-      <SectionHeading
-        id="work-areas-title"
-        eyebrow={t.home.workAreas.eyebrow}
-        title={t.home.workAreas.title}
-        lead={t.home.workAreas.lead}
-      >
-        <a slot="action" href={href('whatWeDo')} class="link-arrow">
-          {t.home.workAreas.link}
-          <Icon name="arrow-right" size={18} />
-        </a>
-      </SectionHeading>
-      <div class="mt-10">
-        <WorkAreaGrid label={t.whatWeDo.gridLabel} />
-      </div>
-    </div>
-  </section>
-
-  {
-    testimonials.length > 0 ? (
-      <section class="section" aria-labelledby="stories-title">
-        <div class="container-site">
-          <SectionHeading
-            id="stories-title"
-            eyebrow={t.home.stories.eyebrow}
-            title={t.home.stories.title}
-            lead={t.home.stories.lead}
-          >
-            <a slot="action" href={href('testimonials')} class="link-arrow">
-              {t.home.stories.link}
-              <Icon name="arrow-right" size={18} />
-            </a>
-          </SectionHeading>
-          <div class="mt-10">
-            <TestimonialCarousel items={testimonials} id="home-stories" />
-          </div>
+  <div class="section bg-surface">
+    <div class="container-site grid gap-14 lg:grid-cols-2 lg:gap-16">
+      <section aria-labelledby="intro-title">
+        <h2 id="intro-title" class="h2">{intro.title}</h2>
+        <div class="measure mt-5 space-y-4 text-ink-2">
+          {intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         </div>
       </section>
-    ) : (
-      siteConfig.showEditorialNotes && (
-      <div class="container-site py-8">
-        <EditorialNote file="src/content/testimonials/">
-          The success stories section appears here once a testimonial has status: approved, consent: true and an
-          approved quotation.
-        </EditorialNote>
-      </div>
-      )
-    )
-  }
 
-  <CollaborationsPreview />
+      <section aria-labelledby="work-title">
+        <h2 id="work-title" class="h2">{work.title}</h2>
+        <ul class="mt-5 divide-y divide-line border-y border-line">
+          {work.items.map((item) => <li class="py-3.5 text-ink">{item}</li>)}
+        </ul>
+      </section>
+    </div>
+  </div>
 
-  <CtaBand title={t.home.finalCta.title} text={t.home.finalCta.text} id="final-cta-title">
-    <Button href={href('collaborations', 'partner-with-us')} variant="gold" icon="arrow-right">
-      {t.home.finalCta.partner}
-    </Button>
-    <Button href={href('contact')} variant="on-dark">
-      {t.home.finalCta.contact}
-    </Button>
-  </CtaBand>
+  <figure class="border-t border-line">
+    <div class="container-site py-16 lg:py-20">
+      <blockquote class="max-w-3xl text-xl leading-snug text-balance text-ink sm:text-2xl sm:leading-snug">
+        “{quote.text}”
+      </blockquote>
+      <figcaption class="mt-4 text-ink-3">{quote.author}</figcaption>
+    </div>
+  </figure>
 </BaseLayout>

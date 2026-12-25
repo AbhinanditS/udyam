@@ -7,7 +7,7 @@ import { pick, pickText, type Locale } from '@/i18n';
 import { pageContext } from '@/utils/locale';
 
 interface Props {
-  item: CollectionEntry<'testimonials'>;
+  item: CollectionEntry<'stories'>;
   class?: string;
 }
 
@@ -21,7 +21,7 @@ const quoteIsFallback = quoteLang !== locale;
 const meta = [data.location, data.sector].filter((value) => value !== undefined);
 ---
 
-<figure class:list={['card flex h-full flex-col p-6 lg:p-8', className]}>
+<figure class:list={['card flex h-full flex-col p-6', className]}>
   {
     data.youtubeId || data.videoFile ? (
       <VideoEmbed
@@ -53,8 +53,8 @@ const meta = [data.location, data.sector].filter((value) => value !== undefined)
     }
     <div>
       <p class="font-bold text-ink">{data.name}</p>
-      <p class="meta mt-1">
-        {t.testimonials.types[data.role]}
+      <p class="mt-0.5 text-sm text-ink-3">
+        {t.stories.types[data.role]}
         {
           meta.map((value) => (
             <>

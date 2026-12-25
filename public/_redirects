@@ -1,7 +1,22 @@
 # Cloudflare redirects. https://developers.cloudflare.com/workers/static-assets/redirects/
-/en /  301
-/en/* /:splat 301
-/home / 301
 /favicon.ico /favicon-32.png 301
-/testimonials/* /success-stories/ 301
-/hi/testimonials/* /hi/success-stories/ 301
+/home / 301
+/en / 301
+# Pages of the earlier, larger website.
+/impact/ / 301
+/sitemap/ / 301
+/hi/impact/ /hi/ 301
+/hi/sitemap/ /hi/ 301
+/careers/ /contact/ 301
+/collaborations/ /contact/ 301
+/hi/careers/ /hi/contact/ 301
+/hi/collaborations/ /hi/contact/ 301
+/research/ /news-publications/ 301
+/media-events/ /news-publications/ 301
+/media-events/gallery/ /gallery/ 301
+/hi/research/ /hi/news-publications/ 301
+/hi/media-events/ /hi/news-publications/ 301
+/hi/media-events/gallery/ /hi/gallery/ 301
+/en/* /:splat 301
+/what-we-do/* / 301
+/hi/what-we-do/* /hi/ 301

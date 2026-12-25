@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GalleryGrid from '@/components/media/GalleryGrid.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import { localeStaticPaths } from '@/i18n';
+import { getGallery } from '@/utils/content';
+import { pageContext } from '@/utils/locale';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const { t } = pageContext(Astro.url);
+const copy = t.gallery;
+const items = await getGallery();
+---
+
+<BaseLayout title={copy.title} description={copy.seoDescription}>
+  <PageHeader title={copy.title} />
+  <div class="section container-site">
+    {items.length > 0 ? <GalleryGrid items={items} /> : <p class="text-lg text-ink-2">{copy.empty}</p>}
+  </div>
+</BaseLayout>

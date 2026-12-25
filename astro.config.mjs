@@ -9,9 +9,8 @@ import { loadEnv } from 'vite';
 const fileEnv = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 const readEnv = (/** @type {string} */ name) => process.env[name] ?? fileEnv[name] ?? '';
 
-// The production address of the site. Set SITE_URL in the build variables of the Worker
-// once the address is known, for example https://udyam.<your-subdomain>.workers.dev
-const SITE_URL = (readEnv('SITE_URL') || 'https://meant4skill.pages.dev').replace(/\/+$/, '');
+// The address of the live website. If it gets its own domain, set SITE_URL in the build variables of the Worker.
+const SITE_URL = (readEnv('SITE_URL') || 'https://udyam.abhinanditsingh.workers.dev').replace(/\/+$/, '');
 
 // Cloudflare Pages sets CF_PAGES and CF_PAGES_BRANCH during every build.
 // Builds of other branches are preview deployments and are kept out of search engines.
@@ -123,16 +122,8 @@ export default defineConfig({
   ],
   env: {
     schema: {
-      // Tally form share links, for example https://tally.so/r/abc123
+      // Share link of the Tally contact form, for example https://tally.so/r/abc123
       PUBLIC_TALLY_CONTACT_URL: optionalPublicString(),
-      PUBLIC_TALLY_PARTNERSHIP_URL: optionalPublicString(),
-      PUBLIC_TALLY_RESEARCH_URL: optionalPublicString(),
-      PUBLIC_TALLY_CAREERS_URL: optionalPublicString(),
-      PUBLIC_TALLY_NEWSLETTER_URL: optionalPublicString(),
-      // Google Play Store listings and the web login of the Trainer and Trainee applications.
-      PUBLIC_TRAINER_APP_URL: optionalPublicString(),
-      PUBLIC_TRAINEE_APP_URL: optionalPublicString(),
-      PUBLIC_APP_LOGIN_URL: optionalPublicString(),
       // Only needed when Web Analytics is not enabled from the Cloudflare dashboard.
       PUBLIC_CF_WEB_ANALYTICS_TOKEN: optionalPublicString(),
       // Shows editorial notes about missing content. Use it for preview deployments only.

@@ -12,10 +12,8 @@ export function pageContext(url: URL) {
   return {
     locale,
     t: useTranslations(locale),
-    /** Localized link to a named route, with an optional #anchor. */
-    href: (route: RouteKey, hash?: string) => localizePath(hash ? `${routes[route]}#${hash}` : routes[route], locale),
-    /** Localized link to any internal path. */
-    path: (path: string) => localizePath(path, locale),
+    /** Localized link to a page. */
+    href: (route: RouteKey) => localizePath(routes[route], locale),
     /** The same page in the other language. */
     alternate: (target: Locale) => localizePath(stripLocale(url.pathname), target),
   };
