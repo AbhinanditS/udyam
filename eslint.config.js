@@ -18,7 +18,7 @@ export default defineConfig(
       globals: {
         ...globals.browser,
         ...globals.node,
-        __PREVIEW_BUILD__: 'readonly', __HAS_SITE_URL__: 'readonly',
+        __PREVIEW_BUILD__: 'readonly',
       },
     },
     rules: {

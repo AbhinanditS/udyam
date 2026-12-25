@@ -9,10 +9,8 @@ import { loadEnv } from 'vite';
 const fileEnv = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 const readEnv = (/** @type {string} */ name) => process.env[name] ?? fileEnv[name] ?? '';
 
-// The production address of the site. Set SITE_URL in the build variables of the Worker
-// once the address is known, for example https://udyam.<your-subdomain>.workers.dev
-const configuredUrl = readEnv('SITE_URL');
-const SITE_URL = (configuredUrl || 'https://meant4skill.pages.dev').replace(/\/+$/, '');
+// The address of the live website. If it gets its own domain, set SITE_URL in the build variables of the Worker.
+const SITE_URL = (readEnv('SITE_URL') || 'https://udyam.abhinanditsingh.workers.dev').replace(/\/+$/, '');
 
 // Cloudflare Pages sets CF_PAGES and CF_PAGES_BRANCH during every build.
 // Builds of other branches are preview deployments and are kept out of search engines.
@@ -146,7 +144,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
     define: {
       __PREVIEW_BUILD__: JSON.stringify(isPreviewBuild),
-      __HAS_SITE_URL__: JSON.stringify(configuredUrl !== ''),
     },
   },
 });

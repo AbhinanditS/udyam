@@ -1,7 +1,7 @@
 # MEANT4SKILL Development Foundation website
 
 The website of MEANT4SKILL Development Foundation (MSDF), in English and Hindi.
-It is a static site made with Astro and Tailwind CSS. Cloudflare Workers hosts it.
+It is a static site made with Astro and Tailwind CSS. Cloudflare Workers hosts it at https://udyam.abhinanditsingh.workers.dev.
 
 ## Pages
 
@@ -65,7 +65,7 @@ For local work, copy `.env.example` to `.env`. All are optional and none is secr
 
 | Variable | Purpose |
 | --- | --- |
-| `SITE_URL` | The real address of the website, for example `https://udyam.<your-subdomain>.workers.dev`. Search engines and social previews need it. |
+| `SITE_URL` | Only if the website gets its own domain, for example `https://www.example.org`. The default is `https://udyam.abhinanditsingh.workers.dev`. |
 | `PUBLIC_TALLY_CONTACT_URL` | Share link of a Tally form. The Contact page then shows a message form. |
 | `PUBLIC_CF_WEB_ANALYTICS_TOKEN` | Only if Web Analytics is not enabled in the Cloudflare dashboard. |
 | `PUBLIC_SHOW_EDITORIAL_NOTES` | `true` shows notes about missing content. They always show with `npm run dev`. |
