@@ -7,13 +7,12 @@ import { pageContext } from '@/utils/locale';
 
 interface Props {
   items: CollectionEntry<'gallery'>[];
-  id: string;
-  showFilters?: boolean;
 }
 
-const { items, id, showFilters = false } = Astro.props;
+const { items } = Astro.props;
+const id = 'gallery-grid';
 const { locale, t } = pageContext(Astro.url);
-const copy = t.media.gallery;
+const copy = t.gallery;
 const categories = [...new Set(items.map((item) => item.data.category))];
 const dialogId = `${id}-viewer`;
 const full = await Promise.all(
@@ -24,7 +23,7 @@ const full = await Promise.all(
 ---
 
 {
-  showFilters && categories.length > 1 && (
+  categories.length > 1 && (
     <div role="group" aria-label={copy.filterLabel} data-filter-group={id} hidden class="mb-6 flex flex-wrap gap-2">
       <button type="button" class="chip" aria-pressed="true" data-filter="all">
         {t.common.all}
@@ -79,7 +78,7 @@ const full = await Promise.all(
             <span class="sr-only">{fill(copy.openItem, { title })}</span>
           </button>
           <p class="mt-2.5 text-sm font-bold text-ink">{title}</p>
-          <p class="meta mt-1">
+          <p class="mt-0.5 text-sm text-ink-3">
             {copy.categories[item.data.category]}
             {item.data.date && <> · {formatDate(item.data.date, locale, { month: 'short', year: 'numeric' })}</>}
           </p>
@@ -88,12 +87,12 @@ const full = await Promise.all(
     })
   }
 </ul>
-<p data-filter-empty hidden class="mt-6 text-ink-2">{copy.emptyTitle}</p>
+<p data-filter-empty hidden class="mt-6 text-ink-2">{copy.noneInCategory}</p>
 
-<dialog id={dialogId} class="lightbox on-dark" aria-label={copy.lightboxLabel}>
+<dialog id={dialogId} class="lightbox on-dark" aria-label={copy.viewerLabel}>
   <div class="flex h-full flex-col">
     <div class="flex items-center justify-between gap-4 p-4">
-      <span data-status class="meta tabular" aria-live="polite"></span>
+      <span data-status class="tabular text-sm" aria-live="polite"></span>
       <button type="button" class="icon-btn" data-close>
         <Icon name="x" />
         <span class="sr-only">{t.common.close}</span>

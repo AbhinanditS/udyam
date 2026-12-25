@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import NewsList from '@/components/media/NewsList.astro';
+import PublicationCard from '@/components/media/PublicationCard.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import { localeStaticPaths } from '@/i18n';
+import { getNews, getPublications } from '@/utils/content';
+import { pageContext } from '@/utils/locale';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const { t } = pageContext(Astro.url);
+const copy = t.news;
+const news = await getNews();
+const publications = await getPublications();
+---
+
+<BaseLayout title={copy.title} description={copy.seoDescription}>
+  <PageHeader title={copy.title} />
+  <div class="section container-site space-y-14">
+    {
+      news.length > 0 && (
+        <section>
+          <h2 class="h2">{copy.newsTitle}</h2>
+          <NewsList items={news} />
+        </section>
+      )
+    }
+    {
+      publications.length > 0 && (
+        <section>
+          <h2 class="h2">{copy.publicationsTitle}</h2>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {publications.map((item) => (
+              <li>
+                <PublicationCard item={item} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {news.length + publications.length === 0 && <p class="text-lg text-ink-2">{copy.empty}</p>}
+  </div>
+</BaseLayout>

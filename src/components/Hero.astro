@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@/components/ui/Button.astro';
+import StepsDiagram from './StepsDiagram.astro';
+import { siteConfig } from '@/data/site-config';
+import { pickText } from '@/i18n';
+import { pageContext } from '@/utils/locale';
+import { heroPhoto } from '@/utils/photos';
+
+const { locale, t, href } = pageContext(Astro.url);
+const { hero } = t.home;
+---
+
+<section class="on-dark bg-navy-900" aria-labelledby="hero-title">
+  <div class="container-site grid gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-24">
+    <div>
+      <h1 id="hero-title" class="h-display">{hero.title}</h1>
+      <p class="lead mt-5">{hero.lead}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <Button href={href('contact')} variant="gold">{t.nav.contact}</Button>
+        <Button href={href('about')} variant="on-dark">{t.nav.about}</Button>
+      </div>
+    </div>
+    {
+      heroPhoto ? (
+        <Image
+          src={heroPhoto}
+          alt={pickText(siteConfig.heroPhotoAlt, locale)}
+          width={1120}
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[4/3] w-full rounded-md object-cover"
+        />
+      ) : (
+        <StepsDiagram />
+      )
+    }
+  </div>
+</section>

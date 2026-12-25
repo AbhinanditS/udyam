@@ -3,7 +3,7 @@
  * Link or button with the site's interaction states. External links open in a new tab
  * and announce it to screen readers.
  */
-import Icon, { type AnyIconName } from './Icon.astro';
+import Icon, { type IconName } from './Icon.astro';
 import { isExternal } from '@/utils/urls';
 import { pageContext } from '@/utils/locale';
 
@@ -11,10 +11,8 @@ interface Props {
   href?: string | undefined;
   variant?: 'primary' | 'secondary' | 'gold' | 'on-dark';
   size?: 'md' | 'sm';
-  icon?: AnyIconName | undefined;
+  icon?: IconName | undefined;
   iconPosition?: 'start' | 'end';
-  /** Short status label shown inside the button, for example "Coming soon". */
-  badge?: string | undefined;
   download?: boolean;
   type?: 'button' | 'submit';
   class?: string;
@@ -27,7 +25,6 @@ const {
   size = 'md',
   icon,
   iconPosition = 'end',
-  badge,
   download = false,
   type = 'button',
   class: className,
@@ -55,7 +52,6 @@ const classes = ['btn', `btn-${variant}`, size === 'sm' && 'btn-sm', className];
       <span>
         <slot />
       </span>
-      {badge && <span class="badge">{badge}</span>}
       {trailingIcon && <Icon name={trailingIcon} size={18} />}
       {newTab && <span class="sr-only">{t.common.opensInNewTab}</span>}
     </a>
@@ -65,7 +61,6 @@ const classes = ['btn', `btn-${variant}`, size === 'sm' && 'btn-sm', className];
       <span>
         <slot />
       </span>
-      {badge && <span class="badge">{badge}</span>}
       {trailingIcon && <Icon name={trailingIcon} size={18} />}
     </button>
   )

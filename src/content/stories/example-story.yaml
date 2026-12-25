@@ -1,0 +1,18 @@
+# Example entry. Copy, rename and fill in. For a real story: add the approved quotation, set illustrative: false,
+# record consent (consent: true) and set status: approved. An illustrative story can never be published.
+status: draft
+illustrative: true
+consent: false
+name: '[Replace with full name]'
+# trainer, trainee, entrepreneur or institution
+role: trainee
+quote:
+  en: '[Replace with the approved quotation.]'
+# location:
+#   en: District, State
+# sector:
+#   en: Trade or sector
+# photo: ./full-name.jpg
+# photoAlt:
+#   en: Describe the photograph
+# youtubeId: 11-character video ID

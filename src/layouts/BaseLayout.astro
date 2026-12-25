@@ -12,8 +12,6 @@ import { activeSocialLinks } from '@/data/social-links';
 import { localeMeta, localizePath, locales, stripLocale, useTranslations, type Locale } from '@/i18n';
 import { pageContext } from '@/utils/locale';
 
-export type BreadcrumbItem = { name: string; path: string };
-
 interface Props {
   /** Page title without the site name. */
   title: string;
@@ -25,7 +23,6 @@ interface Props {
   isHome?: boolean;
   /** Target of the language switch when it differs from the same path, for example on 404 pages. */
   alternatePaths?: Partial<Record<Locale, string>>;
-  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
@@ -35,7 +32,6 @@ const {
   noindex = false,
   isHome = false,
   alternatePaths,
-  breadcrumbs = [],
 } = Astro.props;
 
 const { locale, t } = pageContext(Astro.url);
@@ -83,21 +79,8 @@ const website = {
   inLanguage: locales.map((code) => localeMeta[code].hreflang),
   publisher: { '@id': organization['@id'] },
 };
-const breadcrumbList =
-  breadcrumbs.length > 0
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: breadcrumbs.map((item, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          name: item.name,
-          item: new URL(item.path, site).toString(),
-        })),
-      }
-    : null;
-const structuredData = [organization, ...(isHome ? [website] : []), ...(breadcrumbList ? [breadcrumbList] : [])];
-const analyticsToken = siteConfig.analytics.cloudflareToken;
+const structuredData = [organization, ...(isHome ? [website] : [])];
+const analyticsToken = siteConfig.analyticsToken;
 ---
 
 <!doctype html>
@@ -107,9 +90,10 @@ const analyticsToken = siteConfig.analytics.cloudflareToken;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
-    <link rel="canonical" href={canonical} />
-    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
-    <link rel="alternate" hreflang="x-default" href={alternates[0]?.href} />
+    {/* Until SITE_URL is set, the address is only a default, so do not tell search engines that it is the real one. */}
+    {__HAS_SITE_URL__ && <link rel="canonical" href={canonical} />}
+    {__HAS_SITE_URL__ && alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    {__HAS_SITE_URL__ && <link rel="alternate" hreflang="x-default" href={alternates[0]?.href} />}
     <meta name="robots" content={blockIndexing ? 'noindex, nofollow' : 'index, follow'} />
     <meta name="theme-color" content="#122842" />
     <meta name="generator" content={Astro.generator} />
@@ -128,7 +112,7 @@ const analyticsToken = siteConfig.analytics.cloudflareToken;
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${t.brand.fullName}. ${t.brand.tagline}`} />
+    <meta property="og:image:alt" content={`${t.brand.fullName}. ${t.brand.tagline}.`} />
     <meta property="og:locale" content={localeMeta[locale].ogLocale} />
     {otherLocales.map((code) => <meta property="og:locale:alternate" content={localeMeta[code].ogLocale} />)}
     <meta name="twitter:card" content="summary_large_image" />
@@ -142,30 +126,6 @@ const analyticsToken = siteConfig.analytics.cloudflareToken;
     />
     <Font cssVariable="--font-devanagari" preload={locale === 'hi'} />
     <Font cssVariable="--font-plex-mono" />
-
-    <script is:inline>
-      // Reveals content groups once as they scroll into view. Skipped when motion is reduced.
-      (function () {
-        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        document.documentElement.classList.add('reveal-ready');
-        document.addEventListener('DOMContentLoaded', function () {
-          const observer = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add('is-revealed');
-                  observer.unobserve(entry.target);
-                }
-              });
-            },
-            { rootMargin: '0px 0px -6% 0px', threshold: 0.04 },
-          );
-          document.querySelectorAll('[data-reveal]').forEach(function (el) {
-            observer.observe(el);
-          });
-        });
-      })();
-    </script>
 
     {structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>

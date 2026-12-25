@@ -1,33 +1,25 @@
 ---
 /**
- * Temporary typographic wordmark with the geometric emblem. It is not the registered brand identity.
- * Replace the emblem and wordmark here when the official logo is supplied.
+ * Temporary logo: the emblem and the name in type. Replace the emblem and the text here
+ * when the official logo is supplied.
  */
 import Emblem from './Emblem.astro';
 import { pageContext } from '@/utils/locale';
 
 interface Props {
   tone?: 'light' | 'dark';
-  class?: string;
-  /** Renders the lockup without a link, for example in the footer heading. */
-  asLink?: boolean;
 }
 
-const { tone = 'light', class: className, asLink = true } = Astro.props;
+const { tone = 'light' } = Astro.props;
 const { t, href } = pageContext(Astro.url);
-const nameColor = tone === 'dark' ? 'text-on-dark' : 'text-navy-900';
-const subColor = tone === 'dark' ? 'text-on-dark-3' : 'text-ink-3';
-const Tag = asLink ? 'a' : 'div';
 ---
 
-<Tag
-  href={asLink ? href('home') : undefined}
-  aria-label={asLink ? t.brand.homeLink : undefined}
-  class:list={['logo-lockup group inline-flex items-center gap-3 rounded-sm', className]}
->
+<a href={href('home')} aria-label={t.brand.homeLink} class="inline-flex items-center gap-3 rounded-sm">
   <Emblem size={38} tone={tone} class="shrink-0" />
   <span class="flex flex-col" lang="en">
-    <span class:list={['text-[1.1875rem] leading-none font-black tracking-[-0.005em]', nameColor]}>{t.brand.name}</span>
-    <span class:list={['logo-suffix mt-1.5 leading-none', subColor]}>{t.brand.suffix}</span>
+    <span class:list={['text-[1.1875rem] leading-none font-black tracking-[-0.005em]', tone === 'dark' ? 'text-on-dark' : 'text-navy-900']}>
+      {t.brand.name}
+    </span>
+    <span class:list={['logo-suffix mt-1.5 leading-none', tone === 'dark' ? 'text-on-dark-3' : 'text-ink-3']}>{t.brand.suffix}</span>
   </span>
-</Tag>
+</a>

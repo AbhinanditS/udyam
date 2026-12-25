@@ -25,7 +25,7 @@ const title = pickText(data.title, locale);
         {data.thumbnail ? (
           <Image
             src={data.thumbnail}
-            alt={fill(t.research.library.preview, { title })}
+            alt={fill(t.news.preview, { title })}
             width={640}
             class="h-full w-full object-cover object-top"
             loading="lazy"
@@ -37,8 +37,8 @@ const title = pickText(data.title, locale);
         )}
       </div>
       <div class="flex flex-1 flex-col p-5">
-        <p class="meta">
-          {t.research.categories.items[data.category].title} · {formatDate(data.date, locale, { month: 'short', year: 'numeric' })}
+        <p class="text-sm text-ink-3">
+          {formatDate(data.date, locale, { month: 'short', year: 'numeric' })}
         </p>
         <h3 class="h4 mt-2">
           <a href={doc.href} class="stretched-link" download>
@@ -49,7 +49,7 @@ const title = pickText(data.title, locale);
         <p class="mt-5 flex items-center gap-2 text-sm font-bold text-navy-700" aria-hidden="true">
           <Icon name="download" size={16} />
           {t.common.download}
-          <span class="meta">
+          <span class="font-normal text-ink-3">
             {doc.extension} · {formatFileSize(doc.bytes, { mb: t.common.sizeMb, kb: t.common.sizeKb })}
           </span>
         </p>

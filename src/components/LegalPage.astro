@@ -12,8 +12,7 @@ interface Props {
 }
 
 const { page } = Astro.props;
-const { locale, t, href } = pageContext(Astro.url);
-const copy = t.legal[page];
+const { locale, t } = pageContext(Astro.url);
 // A Hindi version can be added later as src/content/legal/hi/<page>.md
 const entry = (locale === 'hi' ? await getEntry('legal', `hi/${page}`) : undefined) ?? (await getEntry('legal', page));
 if (!entry) throw new Error(`Missing legal page: src/content/legal/${page}.md`);
@@ -21,19 +20,12 @@ const { Content } = await render(entry);
 const isFallback = entry.data.locale !== locale;
 ---
 
-<BaseLayout
-  title={copy.seoTitle}
-  description={copy.seoDescription}
-  breadcrumbs={[
-    { name: t.nav.home, path: href('home') },
-    { name: t.nav[page], path: href(page) },
-  ]}
->
-  <PageHeader eyebrow={t.footer.legal} title={copy.title} crumbs={[{ label: t.nav[page] }]}>
-    <p class="meta mt-6">{fill(t.legal.lastUpdated, { date: formatDate(entry.data.lastUpdated, locale) })}</p>
+<BaseLayout title={t.nav[page]} description={t.legal[page]}>
+  <PageHeader title={t.nav[page]}>
+    <p class="mt-3 text-ink-3">{fill(t.legal.lastUpdated, { date: formatDate(entry.data.lastUpdated, locale) })}</p>
   </PageHeader>
 
-  <section class="section" aria-label={copy.title}>
+  <section class="section" aria-label={t.nav[page]}>
     <div class="container-site">
       {
         isFallback && (

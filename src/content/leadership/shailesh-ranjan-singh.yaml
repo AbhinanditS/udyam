@@ -1,11 +1,11 @@
-# The supplied document lists this profile under both boards with the same text. It is published once, under the Board.
+# The supplied document lists this profile under both boards with the same text. It is shown once, with both roles.
 status: published
 tier: board
 order: 1
 name: Shri Shailesh Ranjan Singh
 designation:
-  en: Director
-  hi: निदेशक
+  en: Director and member of the Advisory Board
+  hi: निदेशक और सलाहकार मंडल के सदस्य
 bio:
   en: >-
     Shri Shailesh Ranjan Singh has a Bachelor of Law degree and an MBA. He struggled to find a proper job after his
