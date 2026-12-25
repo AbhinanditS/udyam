@@ -12,7 +12,7 @@ This policy explains what information the MEANT4SKILL Development Foundation web
 
 **Website usage information.** We use Cloudflare Web Analytics to understand how the website is used. It counts page views and records information such as the page visited, the referring website, the type of browser and device, and the country. Cloudflare Web Analytics does not use cookies and does not follow you across other websites.
 
-**Technical information.** The website is hosted on Cloudflare Pages. To deliver the website and protect it from attacks, Cloudflare processes technical information such as IP addresses.
+**Technical information.** The website is hosted on Cloudflare. To deliver the website and protect it from attacks, Cloudflare processes technical information such as IP addresses.
 
 ## How we use information
 

@@ -69,7 +69,7 @@ const loginUrl = siteConfig.apps.login;
                 ) : (
                   <>
                     <p class="font-bold text-ink-2">{copy.playStoreSoon}</p>
-                    <EditorialNote class="mt-3" file={`.env or Cloudflare Pages: ${app.env}`}>
+                    <EditorialNote class="mt-3" file={`.env or Cloudflare: ${app.env}`}>
                       Add the Google Play listing URL to show the download button.
                     </EditorialNote>
                   </>
@@ -96,7 +96,7 @@ const loginUrl = siteConfig.apps.login;
               {copy.login.button}
             </Button>
           ) : (
-            <EditorialNote file=".env or Cloudflare Pages: PUBLIC_APP_LOGIN_URL">
+            <EditorialNote file=".env or Cloudflare: PUBLIC_APP_LOGIN_URL">
               Add the web login address of the existing Trainer or Trainee application to activate Login.
             </EditorialNote>
           )

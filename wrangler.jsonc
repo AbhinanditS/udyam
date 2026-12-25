@@ -1,0 +1,13 @@
+// Cloudflare Workers configuration. The site is static, so the Worker has files only and no code.
+// https://developers.cloudflare.com/workers/static-assets/
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  // This must be the name of the Worker in the Cloudflare dashboard.
+  "name": "udyam",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    // Shows the nearest 404.html, so Hindi pages get the Hindi "page not found" page.
+    "not_found_handling": "404-page"
+  }
+}

@@ -98,7 +98,7 @@ export const siteConfig = {
   },
 
   analytics: {
-    /** Only needed when Web Analytics is not enabled from the Cloudflare Pages dashboard. */
+    /** Only needed when Web Analytics is not enabled from the Cloudflare dashboard. */
     cloudflareToken: (PUBLIC_CF_WEB_ANALYTICS_TOKEN ?? '').trim(),
   },
 
