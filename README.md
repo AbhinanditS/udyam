@@ -4,7 +4,7 @@ The website of MEANT4SKILL Development Foundation (MSDF), in English and Hindi. 
 for skill development, established in 2014.
 
 - Static site built with Astro 7, TypeScript and Tailwind CSS 4.
-- Hosted on Cloudflare Pages (free `pages.dev` address). No server, database, CMS or login system.
+- Hosted on Cloudflare Workers as static files (free `workers.dev` address). No server, database, CMS or login system.
 - Forms are handled by Tally. Analytics use Cloudflare Web Analytics.
 - All content lives in structured files in this repository.
 
@@ -19,7 +19,7 @@ build fails if unverified content is marked as public. See [Publication rules](#
 - [Editing content](#editing-content)
 - [Forms (Tally)](#forms-tally)
 - [Environment variables](#environment-variables)
-- [Deploy to Cloudflare Pages](#deploy-to-cloudflare-pages)
+- [Deploy to Cloudflare Workers](#deploy-to-cloudflare-workers)
 - [Brand, photography and design](#brand-photography-and-design)
 - [Content from the earlier brief](#content-from-the-earlier-brief)
 - [Content still needed](#content-still-needed)
@@ -351,13 +351,14 @@ no email, it gives the phone number. The website never pretends to send a messag
 
 ## Environment variables
 
-Copy `.env.example` to `.env` for local development. In production, set them in Cloudflare Pages:
-Workers & Pages > your project > Settings > Variables and Secrets. All variables are optional and
-none is secret, because they are built into public pages.
+Copy `.env.example` to `.env` for local development. In production, set them in Cloudflare:
+Workers & Pages > `udyam` > Settings > Build > Build variables and secrets. The other list, for runtime
+variables, has no effect on a static website. All variables are optional and none is secret, because they
+are built into public pages.
 
 | Variable | Purpose |
 | --- | --- |
-| `SITE_URL` | Production address, for example `https://meant4skill.pages.dev`. Used for canonical URLs, the sitemap and social previews. |
+| `SITE_URL` | Production address, for example `https://udyam.<your-subdomain>.workers.dev`. Set it before launch. Used for canonical URLs, the sitemap and social previews. |
 | `PUBLIC_TALLY_CONTACT_URL` | Contact form share link. |
 | `PUBLIC_TALLY_PARTNERSHIP_URL` | Collaboration enquiry form share link. |
 | `PUBLIC_TALLY_RESEARCH_URL` | Research proposal form share link. |
@@ -366,62 +367,71 @@ none is secret, because they are built into public pages.
 | `PUBLIC_TRAINER_APP_URL` | Trainer App on Google Play. |
 | `PUBLIC_TRAINEE_APP_URL` | Trainee App on Google Play. |
 | `PUBLIC_APP_LOGIN_URL` | Web login of the existing application. |
-| `PUBLIC_CF_WEB_ANALYTICS_TOKEN` | Only if Web Analytics is not enabled from the Pages dashboard. |
+| `PUBLIC_CF_WEB_ANALYTICS_TOKEN` | Only if Web Analytics is not enabled from the Cloudflare dashboard. |
 | `PUBLIC_SHOW_EDITORIAL_NOTES` | `true` shows editorial notes. Use it for preview deployments only. |
-| `PRODUCTION_BRANCH` | Branch deployed to production (default `main`). Other branches get `noindex`. |
+| `PRODUCTION_BRANCH` | Used only on Cloudflare Pages. Not needed on Workers. |
 
 Only `https://` links are accepted. Anything else is ignored and treated as not configured.
 Changes take effect at the next build.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare Workers
 
-No deployment or account has been set up yet. These are the manual steps.
+The GitHub repository `AbhinanditS/udyam` is connected to a Cloudflare Worker named `udyam` (Workers Builds).
+Cloudflare builds and deploys each push.
 
-### 1. Create or connect the GitHub repository
+`wrangler.jsonc` tells Cloudflare to publish the `dist` folder as static files. Do not delete it. Without it,
+Cloudflare tries to configure the project by itself: it adds the Astro adapter for Cloudflare, which this static
+website does not need, and the deployment fails.
 
-The code is in the GitHub repository `AbhinanditS/udyam`. Merge the work into the `main` branch,
-which is the production branch.
+### Build settings
 
-### 2. Connect the repository to Cloudflare Pages
-
-1. Sign in to the Cloudflare dashboard (a free account is enough).
-2. Go to Workers & Pages > Create > Pages > Connect to Git.
-3. Authorise GitHub and select the `udyam` repository.
-
-### 3. Configure the build
+Workers & Pages > `udyam` > Settings > Build:
 
 | Setting | Value |
 | --- | --- |
-| Project name | `meant4skill` (this becomes `meant4skill.pages.dev` if the name is free) |
-| Production branch | `main` |
-| Framework preset | Astro |
+| Production branch | The default branch of the repository |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
+| Preview command | `npx wrangler preview` |
 | Root directory | leave empty |
 
-Cloudflare reads the Node.js version from `.node-version`. Add `SITE_URL` with the final
-`https://<project>.pages.dev` address, plus any form and app variables.
+The `name` in `wrangler.jsonc` must be the name of the Worker. If you rename the Worker, change both.
+Cloudflare reads the Node.js version from `.node-version`.
 
-### 4. Deploy
+### Set the address of the website
 
-Select Save and Deploy. Every push to `main` deploys production. Every other branch and pull request
-gets its own preview address. Preview builds add `noindex` and a `robots.txt` that blocks crawling.
-To review missing content on previews, add `PUBLIC_SHOW_EDITORIAL_NOTES=true` to the Preview environment only.
+Add `SITE_URL` to the build variables with the real address, then start a new build. Until you do, the canonical
+links, the sitemap, the social previews and the Contact page use the default in `src/data/organisation.ts` and
+`astro.config.mjs`, which is not a real address of this website. If you add a custom domain, change `SITE_URL`.
 
-No custom domain is needed. If one is added later, update `SITE_URL`.
+### Previews
 
-### 5. Enable Cloudflare Web Analytics
+A push to the production branch deploys the live website. A push to another branch gets a preview address.
+Cloudflare adds a `noindex` header to previews on `workers.dev`, so search engines do not list them.
+To see which content is missing, use `npm run dev`, which shows the editorial notes.
 
-1. Open the Pages project > Metrics.
-2. Under Web Analytics, select Enable. Cloudflare adds its script automatically at the next deployment.
+### Check a deployment on your computer
 
-Use either this dashboard option or `PUBLIC_CF_WEB_ANALYTICS_TOKEN`, not both, to avoid double counting.
-Cloudflare Web Analytics does not use cookies. No other analytics or advertising tracker is included.
+```bash
+npm run build
+```
+
+```bash
+npx wrangler dev
+```
+
+The second command serves `dist` in the Cloudflare runtime, with the redirects, headers and "page not found" pages.
+
+### Cloudflare Web Analytics
+
+Enable Web Analytics for the website in the Cloudflare dashboard, or set `PUBLIC_CF_WEB_ANALYTICS_TOKEN`. Use one
+method, not both, to avoid double counting. Cloudflare Web Analytics does not use cookies. No other analytics or
+advertising tracker is included.
 
 ### Scheduled rebuilds
 
 Expired events, announcements and vacancies disappear at the next build. To rebuild daily without
-a code change, create a Deploy Hook (Pages project > Settings > Builds > Deploy hooks) and call it
+a code change, create a Deploy Hook (Workers & Pages > `udyam` > Settings > Builds > Deploy Hooks) and call it
 on a schedule, for example from a scheduled GitHub Action or a Cloudflare Worker cron trigger.
 
 ### Headers and redirects

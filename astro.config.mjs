@@ -5,12 +5,12 @@ import tailwindcss from '@tailwindcss/vite';
 import { copyFile, rm } from 'node:fs/promises';
 import { loadEnv } from 'vite';
 
-// Values from the shell (Cloudflare Pages build variables) take priority over a local .env file.
+// Values from the shell (Cloudflare build variables) take priority over a local .env file.
 const fileEnv = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 const readEnv = (/** @type {string} */ name) => process.env[name] ?? fileEnv[name] ?? '';
 
-// The production address of the site. Set SITE_URL in Cloudflare Pages once the project
-// name is known, for example https://meant4skill.pages.dev
+// The production address of the site. Set SITE_URL in the build variables of the Worker
+// once the address is known, for example https://udyam.<your-subdomain>.workers.dev
 const SITE_URL = (readEnv('SITE_URL') || 'https://meant4skill.pages.dev').replace(/\/+$/, '');
 
 // Cloudflare Pages sets CF_PAGES and CF_PAGES_BRANCH during every build.
@@ -42,7 +42,7 @@ const latoFile = (/** @type {number} */ weight, /** @type {'normal' | 'italic'} 
 });
 
 /**
- * Cloudflare Pages serves the nearest 404.html for a missing page. Astro builds the Hindi
+ * Cloudflare serves the nearest 404.html for a missing page. Astro builds the Hindi
  * "page not found" page as hi/404/index.html, so it is moved to hi/404.html after the build.
  */
 const localizedNotFound = {
@@ -133,7 +133,7 @@ export default defineConfig({
       PUBLIC_TRAINER_APP_URL: optionalPublicString(),
       PUBLIC_TRAINEE_APP_URL: optionalPublicString(),
       PUBLIC_APP_LOGIN_URL: optionalPublicString(),
-      // Only needed when Web Analytics is not enabled from the Cloudflare Pages dashboard.
+      // Only needed when Web Analytics is not enabled from the Cloudflare dashboard.
       PUBLIC_CF_WEB_ANALYTICS_TOKEN: optionalPublicString(),
       // Shows editorial notes about missing content. Use it for preview deployments only.
       PUBLIC_SHOW_EDITORIAL_NOTES: envField.boolean({ context: 'client', access: 'public', default: false }),

@@ -1,4 +1,4 @@
-# Cloudflare Pages redirects. https://developers.cloudflare.com/pages/configuration/redirects/
+# Cloudflare redirects. https://developers.cloudflare.com/workers/static-assets/redirects/
 /en /  301
 /en/* /:splat 301
 /home / 301
