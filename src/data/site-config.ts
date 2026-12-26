@@ -27,9 +27,6 @@ export const siteConfig = {
   /** Share link of a Tally form, for example https://tally.so/r/abc123. Without it, no form shows. */
   contactForm: httpsUrl(PUBLIC_TALLY_CONTACT_URL),
 
-  /** Alt text for the optional photograph in src/assets/images/hero/. */
-  heroPhotoAlt: { en: '', hi: '' } satisfies LocalizedText,
-
   /** Only needed when Web Analytics is not enabled from the Cloudflare dashboard. */
   analyticsToken: (PUBLIC_CF_WEB_ANALYTICS_TOKEN ?? '').trim(),
 

@@ -1,44 +1,61 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/Hero.astro';
-import { localeStaticPaths } from '@/i18n';
+import PhotoCredit from '@/components/ui/PhotoCredit.astro';
+import { homePhotos } from '@/data/photos';
+import { localeStaticPaths, pickText } from '@/i18n';
 import { pageContext } from '@/utils/locale';
 
 export function getStaticPaths() {
   return localeStaticPaths();
 }
 
-const { t } = pageContext(Astro.url);
+const { locale, t } = pageContext(Astro.url);
 const { intro, work, quote, seoTitle } = t.home;
 ---
 
 <BaseLayout title={seoTitle} isHome>
   <Hero />
 
-  <div class="section bg-surface">
-    <div class="container-site grid gap-14 lg:grid-cols-2 lg:gap-16">
-      <section aria-labelledby="intro-title">
-        <h2 id="intro-title" class="h2">{intro.title}</h2>
-        <div class="measure mt-5 space-y-4 text-ink-2">
-          {intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
-      </section>
+  <section class="section bg-surface" aria-labelledby="intro-title">
+    <div class="container-site grid gap-x-16 gap-y-4 lg:grid-cols-[1fr_2fr]">
+      <h2 id="intro-title" class="h2">{intro.title}</h2>
+      <div class="measure space-y-4 lg:text-lg">
+        {intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
 
-      <section aria-labelledby="work-title">
+  <section class="section border-y border-line" aria-labelledby="work-title">
+    <div class="container-site grid gap-x-16 gap-y-10 lg:grid-cols-2">
+      <div>
         <h2 id="work-title" class="h2">{work.title}</h2>
-        <ul class="mt-5 divide-y divide-line border-y border-line">
+        <ul class="mt-5 divide-y divide-line-strong border-y border-line-strong">
           {work.items.map((item) => <li class="py-3.5 text-ink">{item}</li>)}
         </ul>
-      </section>
+      </div>
+      <figure class="flex flex-col">
+        <Image
+          src={homePhotos.work.image}
+          alt={pickText(homePhotos.work.alt, locale)}
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 36rem, 100vw"
+          quality={72}
+          loading="lazy"
+          class="aspect-[3/2] w-full flex-1 rounded-sm object-cover lg:aspect-auto lg:min-h-0"
+        />
+        <PhotoCredit photo={homePhotos.work} class="mt-2" />
+      </figure>
     </div>
-  </div>
+  </section>
 
-  <figure class="border-t border-line">
-    <div class="container-site py-16 lg:py-20">
+  <figure class="section bg-surface">
+    <div class="container-site">
       <blockquote class="max-w-3xl text-xl leading-snug text-balance text-ink sm:text-2xl sm:leading-snug">
         “{quote.text}”
       </blockquote>
-      <figcaption class="mt-4 text-ink-3">{quote.author}</figcaption>
+      <figcaption class="mt-4 text-ink-2">{quote.author}</figcaption>
     </div>
   </figure>
 </BaseLayout>

@@ -1,0 +1,27 @@
+---
+/** Caption of a photograph, with the credit that its licence requires. */
+import type { Photo } from '@/data/photos';
+import { pickText } from '@/i18n';
+import { pageContext } from '@/utils/locale';
+
+interface Props {
+  photo: Photo;
+  class?: string;
+}
+
+const { photo, class: className } = Astro.props;
+const { locale, t } = pageContext(Astro.url);
+const { caption, credit } = photo;
+---
+
+<figcaption class:list={['photo-credit', className]}>
+  {pickText(caption, locale)}
+  {
+    credit && (
+      <>
+        <span aria-hidden="true">·</span> {t.common.photo}: <a href={credit.source} lang="en">{credit.author}</a>,{' '}
+        <a href={credit.licenceUrl}>{credit.licence}</a>, {t.common.cropped}
+      </>
+    )
+  }
+</figcaption>

@@ -28,6 +28,8 @@ export const en = {
     download: 'Download',
     previous: 'Previous',
     next: 'Next',
+    photo: 'Photo',
+    cropped: 'cropped',
     close: 'Close',
     englishOnly: 'Available in English only',
     englishOnlyNotice: 'This content has not been translated into Hindi yet, so it is shown in English.',
@@ -64,8 +66,6 @@ export const en = {
     hero: {
       title: 'Learning to Earning',
       lead: 'Translating skills to employable skills.',
-      diagramLabel: 'Diagram: five steps that rise from learning, through training, assessment and certification, to earning.',
-      diagramSteps: ['Learning', 'Training', 'Assessment', 'Certification', 'Earning'],
     },
     intro: {
       title: 'Who we are',
@@ -86,9 +86,8 @@ export const en = {
         'Research and advocacy activities',
       ],
     },
-    /** The published wording of this quotation has no "merely", so it differs from the supplied document. */
     quote: {
-      text: 'The function of Nayee Talim is not to teach an occupation, but through it to develop the whole man.',
+      text: 'The function of Nayee Talim is not merely to teach an occupation, but through it to develop the whole man.',
       author: 'Mahatma Gandhi',
     },
   },

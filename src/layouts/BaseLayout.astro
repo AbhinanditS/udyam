@@ -28,7 +28,7 @@ interface Props {
 const {
   title,
   description,
-  ogImage = '/og/meant4skill-og.png',
+  ogImage = '/og/msdf-og.png',
   noindex = false,
   isHome = false,
   alternatePaths,
@@ -62,7 +62,7 @@ const organization = {
   alternateName: [organisation.shortName, organisation.abbreviation],
   foundingDate: organisation.foundingYear,
   url: new URL('/', site).toString(),
-  logo: new URL('/brand/meant4skill-emblem-512.png', site).toString(),
+  logo: new URL('/brand/msdf-logo.png', site).toString(),
   slogan: en.brand.tagline,
   description: en.meta.defaultDescription,
   areaServed: { '@type': 'Country', name: 'India' },
@@ -94,7 +94,7 @@ const analyticsToken = siteConfig.analyticsToken;
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <link rel="alternate" hreflang="x-default" href={alternates[0]?.href} />
     <meta name="robots" content={blockIndexing ? 'noindex, nofollow' : 'index, follow'} />
-    <meta name="theme-color" content="#122842" />
+    <meta name="theme-color" content="#003f5c" />
     <meta name="generator" content={Astro.generator} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -119,12 +119,8 @@ const analyticsToken = siteConfig.analyticsToken;
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <Font
-      cssVariable="--font-lato"
-      preload={locale === 'hi' ? [{ weight: 700, style: 'normal' }] : [{ weight: 400, style: 'normal' }, { weight: 700, style: 'normal' }]}
-    />
+    <Font cssVariable="--font-noto-sans" preload />
     <Font cssVariable="--font-devanagari" preload={locale === 'hi'} />
-    <Font cssVariable="--font-plex-mono" />
 
     {structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
@@ -133,7 +129,7 @@ const analyticsToken = siteConfig.analyticsToken;
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
-    <Footer alternatePaths={alternatePaths} />
+    <Footer />
     {
       analyticsToken && (
         <script

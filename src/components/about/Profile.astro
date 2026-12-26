@@ -1,5 +1,5 @@
 ---
-/** A leader's card: small portrait with name and role, then the biography at a readable width. */
+/** One member of the team: portrait, name and role, then the biography at a readable width. */
 import type { CollectionEntry } from 'astro:content';
 import LangText from '@/components/ui/LangText.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -16,29 +16,29 @@ const { locale, t } = pageContext(Astro.url);
 const { name, photo, photoAlt, designation, bio, linkedin } = member.data;
 ---
 
-<article class="card flex h-full flex-col p-6">
-  <header class="flex items-center gap-4">
+<article class="grid gap-x-16 gap-y-4 lg:grid-cols-[1fr_2fr]">
+  <header class="flex items-start gap-4">
     <Portrait
       name={name}
       photo={photo}
       alt={pickText(photoAlt, locale)}
-      width={144}
+      width={176}
       initialsClass="text-xl"
-      class="h-18 w-18 shrink-0 rounded-md"
+      class="h-22 w-22 shrink-0 rounded-sm"
     />
-    <div class="min-w-0">
+    <div class="min-w-0 pt-1">
       <h4 class="h4" lang="en">{name}</h4>
       <LangText value={designation} as="p" class="mt-0.5 text-sm text-ink-3" />
+      {
+        linkedin && (
+          <a href={linkedin} class="link-arrow mt-2 text-sm" target="_blank" rel="noopener noreferrer">
+            {t.about.linkedin}
+            <Icon name="arrow-up-right" size={16} />
+            <span class="sr-only">{t.common.opensInNewTab}</span>
+          </a>
+        )
+      }
     </div>
   </header>
-  {bio && <LangText value={bio} as="p" class="measure mt-5 text-ink-2" />}
-  {
-    linkedin && (
-      <a href={linkedin} class="link-arrow mt-auto pt-5 text-sm" target="_blank" rel="noopener noreferrer">
-        {t.about.linkedin}
-        <Icon name="arrow-up-right" size={16} />
-        <span class="sr-only">{t.common.opensInNewTab}</span>
-      </a>
-    )
-  }
+  {bio && <LangText value={bio} as="p" class="measure text-ink" />}
 </article>

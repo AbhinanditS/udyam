@@ -18,25 +18,11 @@ const current = (route: RouteKey) => (routes[route] === currentPath ? 'page' : u
 
 <a href="#main" class="skip-link">{t.common.skipToContent}</a>
 
-<header class="sticky top-0 z-40 border-b border-line bg-surface">
-  <div class="container-site flex h-[4.5rem] items-center gap-4">
+<!-- On wide screens the logo row scrolls away and the menu row stays at the top. -->
+<header class="sticky top-0 z-40 border-b border-line bg-surface lg:-top-24">
+  <div class="container-site flex h-16 items-center gap-4 lg:h-24">
     <Logo />
-
-    <nav aria-label={t.nav.label} class="ml-auto hidden lg:block">
-      <ul class="flex items-center gap-1">
-        {
-          mainNav.map((route) => (
-            <li>
-              <a href={href(route)} class="nav-link" aria-current={current(route)}>
-                {t.nav[route]}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    <LanguageSwitch alternatePaths={alternatePaths} class="hidden border-l border-line pl-3 lg:flex" />
-
+    <LanguageSwitch alternatePaths={alternatePaths} class="ml-auto hidden lg:flex" />
     <button
       type="button"
       class="btn btn-secondary btn-sm ml-auto lg:hidden"
@@ -49,12 +35,26 @@ const current = (route: RouteKey) => (routes[route] === currentPath ? 'page' : u
       <span>{t.nav.menu}</span>
     </button>
   </div>
+
+  <nav aria-label={t.nav.label} class="hidden border-t border-line lg:block">
+    <ul class="container-site flex">
+      {
+        mainNav.map((route) => (
+          <li>
+            <a href={href(route)} class="nav-link" aria-current={current(route)}>
+              {t.nav[route]}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </header>
 
 <dialog id="mobile-nav" class="drawer" aria-label={t.nav.menu} data-drawer>
   <div class="flex h-full flex-col">
-    <div class="flex h-[4.5rem] items-center justify-between gap-4 border-b border-line px-4">
-      <Logo />
+    <div class="flex h-16 items-center justify-between gap-4 border-b border-line px-4">
+      <p class="font-bold text-ink">{t.nav.menu}</p>
       <button type="button" class="icon-btn" data-drawer-close>
         <Icon name="x" />
         <span class="sr-only">{t.nav.closeMenu}</span>
