@@ -68,6 +68,12 @@ export const hi: Dictionary = {
       title: 'सीखने से कमाने तक',
       lead: 'कौशल को रोज़गार योग्य कौशल में बदलना।',
     },
+    facts: [
+      { value: '2014', label: 'स्थापना का वर्ष' },
+      { value: 'धारा 8', label: 'कंपनी अधिनियम, 2013 के तहत कंपनी' },
+      { value: '7', label: 'कार्य क्षेत्र' },
+      { value: 'सभी क्षेत्र', label: 'पूरे देश में' },
+    ],
     intro: {
       title: 'हम कौन हैं',
       paragraphs: [
@@ -151,6 +157,7 @@ export const hi: Dictionary = {
 
   contact: {
     title: 'संपर्क करें',
+    call: 'फ़ोन करें',
     seoDescription: `${fullName} का पता और फ़ोन नंबर।`,
     address: 'पता',
     email: 'ईमेल',

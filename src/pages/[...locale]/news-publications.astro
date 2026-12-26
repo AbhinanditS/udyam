@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import NewsList from '@/components/media/NewsList.astro';
 import PublicationCard from '@/components/media/PublicationCard.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import { photos } from '@/data/photos';
 import { localeStaticPaths } from '@/i18n';
 import { getNews, getPublications } from '@/utils/content';
 import { pageContext } from '@/utils/locale';
@@ -18,7 +19,7 @@ const publications = await getPublications();
 ---
 
 <BaseLayout title={copy.title} description={copy.seoDescription}>
-  <PageHeader title={copy.title} />
+  <PageHeader title={copy.title} photo={photos.teacherTraining} />
   <div class="section container-site space-y-14">
     {
       news.length > 0 && (
@@ -42,6 +43,6 @@ const publications = await getPublications();
         </section>
       )
     }
-    {news.length + publications.length === 0 && <p class="text-lg text-ink-2">{copy.empty}</p>}
+    {news.length + publications.length === 0 && <p class="max-w-[24ch] text-2xl leading-snug font-bold text-ink lg:text-3xl">{copy.empty}</p>}
   </div>
 </BaseLayout>

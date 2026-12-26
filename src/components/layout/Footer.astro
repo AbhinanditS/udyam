@@ -11,23 +11,26 @@ const { locale, t, href } = pageContext(Astro.url);
 const { email, phone, address } = siteConfig.contact;
 ---
 
-<footer class="on-dark mt-auto bg-blue-950 text-sm">
-  <div class="container-site grid gap-10 py-10 md:grid-cols-[1fr_auto] lg:py-12">
+<footer class="on-dark mt-auto bg-blue-950">
+  <div class="container-site grid gap-x-16 gap-y-10 py-12 md:grid-cols-2 lg:grid-cols-[auto_1fr_auto] lg:py-16">
+    <div class="justify-self-start rounded-md bg-white px-6 py-5 md:col-span-2 lg:col-span-1 lg:self-start">
+      <img src="/brand/msdf-logo.svg" alt={`${t.brand.fullName}. ${t.brand.tagline}.`} width="996" height="335" class="h-auto w-52" loading="lazy" />
+    </div>
     <div>
-      <p class="text-base font-bold text-on-dark" lang="en">{t.brand.fullName}</p>
-      <ul class="mt-4 space-y-2">
-        <li class="flex gap-2.5">
-          <Icon name="map-pin" size={16} class="mt-0.5 shrink-0 text-on-dark-3" />
-          <span>{pickText(address, locale)}</span>
+      <p class="text-lg font-bold text-on-dark" lang="en">{t.brand.fullName}</p>
+      <ul class="mt-4 space-y-3">
+        <li class="flex gap-3">
+          <Icon name="map-pin" size={20} class="mt-0.5 shrink-0 text-orange-500" />
+          <span class="whitespace-pre-line">{pickText(address, locale)}</span>
         </li>
-        <li class="flex gap-2.5">
-          <Icon name="phone" size={16} class="mt-0.5 shrink-0 text-on-dark-3" />
+        <li class="flex gap-3">
+          <Icon name="phone" size={20} class="mt-0.5 shrink-0 text-orange-500" />
           <a href={telHref(phone)} class="link">{phone}</a>
         </li>
         {
           email && (
-            <li class="flex gap-2.5">
-              <Icon name="mail" size={16} class="mt-0.5 shrink-0 text-on-dark-3" />
+            <li class="flex gap-3">
+              <Icon name="mail" size={20} class="mt-0.5 shrink-0 text-orange-500" />
               <a href={`mailto:${email}`} class="link">
                 {email}
               </a>
@@ -38,7 +41,7 @@ const { email, phone, address } = siteConfig.contact;
       <SocialLinks tone="dark" class="mt-4 -ml-2.5" />
     </div>
     <nav aria-label={t.footer.links}>
-      <ul class="grid grid-cols-2 gap-x-12 gap-y-2.5">
+      <ul class="grid grid-cols-2 gap-x-10 gap-y-3">
         {
           mainNav.map((route) => (
             <li>
@@ -53,7 +56,7 @@ const { email, phone, address } = siteConfig.contact;
   </div>
 
   <div class="border-t border-line-dark">
-    <div class="container-site flex flex-wrap items-center gap-x-6 gap-y-3 py-5 text-on-dark-3">
+    <div class="container-site flex flex-wrap items-center gap-x-6 gap-y-3 py-5 text-sm text-on-dark-3">
       <p class="md:mr-auto">© {new Date().getFullYear()} <span lang="en">{t.brand.fullName}.</span> {t.footer.rights}</p>
       {
         legalNav.map((route) => (

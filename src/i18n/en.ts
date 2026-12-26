@@ -67,6 +67,12 @@ export const en = {
       title: 'Learning to Earning',
       lead: 'Translating skills to employable skills.',
     },
+    facts: [
+      { value: '2014', label: 'Year of establishment' },
+      { value: 'Section 8', label: 'Company under the Companies Act, 2013' },
+      { value: '7', label: 'Areas of work' },
+      { value: 'All sectors', label: 'Across the country' },
+    ],
     intro: {
       title: 'Who we are',
       paragraphs: [
@@ -150,6 +156,7 @@ export const en = {
 
   contact: {
     title: 'Contact us',
+    call: 'Call us',
     seoDescription: `Address and phone number of ${fullName}.`,
     address: 'Address',
     email: 'Email',

@@ -28,10 +28,10 @@ const initials = name
     <Image src={photo} alt={alt} width={width} class:list={['object-cover', className]} loading="lazy" />
   ) : (
     <div
-      class:list={['flex items-center justify-center bg-blue-100 text-blue-800', className]}
+      class:list={['flex items-center justify-center bg-blue-700 text-white', className]}
       aria-hidden="true"
     >
-      <span class:list={['font-bold tracking-tight', initialsClass]}>{initials}</span>
+      <span class:list={['font-extrabold', initialsClass]}>{initials}</span>
     </div>
   )
 }
