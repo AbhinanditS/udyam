@@ -28,16 +28,16 @@ const label = fill(t.common.videoOf, { title });
 {
   youtubeId ? (
     <div
-      class:list={['relative aspect-video overflow-hidden rounded-md bg-navy-950', className]}
+      class:list={['relative aspect-video overflow-hidden rounded-md bg-blue-950', className]}
       data-youtube={youtubeId}
       data-title={title}
     >
       {poster && <Image src={poster} alt="" width={1280} class="absolute inset-0 h-full w-full object-cover" loading="lazy" />}
       <button
         type="button"
-        class="group absolute inset-0 flex items-center justify-center bg-navy-950/30 transition-colors duration-[80ms] hover:bg-navy-950/40"
+        class="group absolute inset-0 flex items-center justify-center bg-blue-950/30 transition-colors duration-[80ms] hover:bg-blue-950/40"
       >
-        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white text-navy-900 shadow-md transition-transform duration-[90ms] group-active:scale-[0.97]">
+        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white text-blue-900 shadow-md transition-transform duration-[90ms] group-active:scale-[0.97]">
           <Icon name="play" size={26} class="translate-x-0.5" />
         </span>
         <span class="sr-only">
@@ -48,7 +48,7 @@ const label = fill(t.common.videoOf, { title });
   ) : videoFile ? (
     // eslint-disable-next-line astro/jsx-a11y/media-has-caption -- a captions track is added when captionsFile is supplied
     <video
-      class:list={['aspect-video w-full rounded-md bg-navy-950', className]}
+      class:list={['aspect-video w-full rounded-md bg-blue-950', className]}
       controls
       preload="none"
       poster={posterUrl}

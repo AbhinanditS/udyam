@@ -19,6 +19,7 @@ const isPreviewBuild = readEnv('CF_PAGES') === '1' && readEnv('CF_PAGES_BRANCH')
 
 const optionalPublicString = () => envField.string({ context: 'client', access: 'public', optional: true });
 
+// Noto Sans is the typeface that the Digital Brand Identity Manual sets for government websites in India.
 // Fonts are self-hosted from the Fontsource packages in node_modules, so builds need no font CDN.
 // The unicode ranges match the Fontsource subsets. Browsers download a file only when the page
 // uses a character from its range, so English pages never download the Devanagari font.
@@ -33,12 +34,6 @@ const DEVANAGARI_RANGE = [
   'U+0900-097F', 'U+1CD0-1CF9', 'U+200C-200D', 'U+20A8', 'U+20B9', 'U+20F0', 'U+25CC', 'U+A830-A839',
   'U+A8E0-A8FF', 'U+11B00-11B09',
 ];
-const latoFile = (/** @type {number} */ weight, /** @type {'normal' | 'italic'} */ style) => ({
-  weight,
-  style,
-  unicodeRange: LATIN_RANGE,
-  src: /** @type {[string]} */ ([`./node_modules/@fontsource/lato/files/lato-latin-${weight}-${style}.woff2`]),
-});
 
 /**
  * Cloudflare serves the nearest 404.html for a missing page. Astro builds the Hindi
@@ -76,18 +71,25 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Lato',
-      cssVariable: '--font-lato',
+      name: 'Noto Sans',
+      cssVariable: '--font-noto-sans',
       fallbacks: ['Arial', 'sans-serif'],
       options: {
-        variants: [latoFile(400, 'normal'), latoFile(400, 'italic'), latoFile(700, 'normal'), latoFile(900, 'normal')],
+        variants: [
+          {
+            weight: '100 900',
+            style: 'normal',
+            unicodeRange: LATIN_RANGE,
+            src: ['./node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2'],
+          },
+        ],
       },
     },
     {
       provider: fontProviders.local(),
       name: 'Noto Sans Devanagari',
       cssVariable: '--font-devanagari',
-      // No generic fallback here: the stack in global.css continues with Lato and its fallbacks.
+      // No generic fallback here: the stack in global.css continues with Noto Sans and its fallbacks.
       fallbacks: [],
       optimizedFallbacks: false,
       options: {
@@ -99,22 +101,6 @@ export default defineConfig({
             src: [
               './node_modules/@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2',
             ],
-          },
-        ],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'IBM Plex Mono',
-      cssVariable: '--font-plex-mono',
-      fallbacks: ['ui-monospace', 'monospace'],
-      options: {
-        variants: [
-          {
-            weight: 500,
-            style: 'normal',
-            unicodeRange: LATIN_RANGE,
-            src: ['./node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2'],
           },
         ],
       },

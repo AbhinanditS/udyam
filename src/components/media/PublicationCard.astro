@@ -21,7 +21,7 @@ const title = pickText(data.title, locale);
 {
   doc && (
     <article class="stretched-card card card-interactive group flex h-full flex-col overflow-hidden">
-      <div class="aspect-[4/3] border-b border-line bg-navy-50">
+      <div class="aspect-[4/3] border-b border-line bg-blue-50">
         {data.thumbnail ? (
           <Image
             src={data.thumbnail}
@@ -32,7 +32,7 @@ const title = pickText(data.title, locale);
           />
         ) : (
           <div class="flex h-full items-center justify-center" aria-hidden="true">
-            <Icon name="file-text" size={44} strokeWidth={1.25} class="text-navy-300" />
+            <Icon name="file-text" size={44} strokeWidth={1.25} class="text-blue-300" />
           </div>
         )}
       </div>
@@ -46,7 +46,7 @@ const title = pickText(data.title, locale);
           </a>
         </h3>
         <LangText value={data.description} as="p" class="mt-2 flex-1 text-sm text-ink-2" />
-        <p class="mt-5 flex items-center gap-2 text-sm font-bold text-navy-700" aria-hidden="true">
+        <p class="mt-5 flex items-center gap-2 text-sm font-bold text-blue-700" aria-hidden="true">
           <Icon name="download" size={16} />
           {t.common.download}
           <span class="font-normal text-ink-3">

@@ -1,25 +1,17 @@
 ---
 /**
- * Temporary logo: the emblem and the name in type. Replace the emblem and the text here
- * when the official logo is supplied.
+ * Official logo next to the registered name, linked to the home page. The artwork is in public/brand/.
+ * It is for white backgrounds only, so the blue footer shows the name in type instead.
  */
-import Emblem from './Emblem.astro';
 import { pageContext } from '@/utils/locale';
 
-interface Props {
-  tone?: 'light' | 'dark';
-}
-
-const { tone = 'light' } = Astro.props;
 const { t, href } = pageContext(Astro.url);
 ---
 
-<a href={href('home')} aria-label={t.brand.homeLink} class="inline-flex items-center gap-3 rounded-sm">
-  <Emblem size={38} tone={tone} class="shrink-0" />
-  <span class="flex flex-col" lang="en">
-    <span class:list={['text-[1.1875rem] leading-none font-black tracking-[-0.005em]', tone === 'dark' ? 'text-on-dark' : 'text-navy-900']}>
-      {t.brand.name}
-    </span>
-    <span class:list={['logo-suffix mt-1.5 leading-none', tone === 'dark' ? 'text-on-dark-3' : 'text-ink-3']}>{t.brand.suffix}</span>
+<a href={href('home')} aria-label={t.brand.homeLink} class="inline-flex items-center gap-4 rounded-sm lg:gap-5">
+  <img src="/brand/msdf-logo.svg" alt="" width="996" height="335" class="h-11 w-auto lg:h-[4.25rem]" />
+  <span class="hidden border-l border-line-strong pl-4 leading-tight sm:block lg:pl-5" lang="en">
+    <span class="block font-bold text-ink lg:text-lg lg:leading-tight">{t.brand.name}</span>
+    <span class="block text-sm text-ink-2 lg:text-base lg:leading-snug">{t.brand.suffix}</span>
   </span>
 </a>

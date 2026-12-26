@@ -16,7 +16,7 @@ Information about training, assessment and certification is for guidance only. M
 
 ## Intellectual property
 
-Unless we state otherwise, the text, design, graphics and logos on the website belong to MEANT4SKILL Development Foundation. You can view, download and print pages for personal and non-commercial use. Do not copy, change or republish the content for commercial purposes without our written permission.
+Unless we state otherwise, the text, design, graphics and logos on the website belong to MEANT4SKILL Development Foundation. A photograph with a credit belongs to its author, and you can use it under the licence in the credit. You can view, download and print pages for personal and non-commercial use. Do not copy, change or republish the content for commercial purposes without our written permission.
 
 ## Links to other websites
 

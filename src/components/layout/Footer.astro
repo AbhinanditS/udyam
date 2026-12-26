@@ -1,28 +1,21 @@
 ---
 import Icon from '@/components/ui/Icon.astro';
-import Logo from '@/components/ui/Logo.astro';
 import SocialLinks from '@/components/ui/SocialLinks.astro';
-import LanguageSwitch from './LanguageSwitch.astro';
 import { legalNav, mainNav } from '@/data/navigation';
 import { siteConfig } from '@/data/site-config';
-import { pickText, type Locale } from '@/i18n';
+import { pickText } from '@/i18n';
 import { pageContext } from '@/utils/locale';
 import { telHref } from '@/utils/urls';
 
-interface Props {
-  alternatePaths?: Partial<Record<Locale, string>> | undefined;
-}
-
-const { alternatePaths } = Astro.props;
 const { locale, t, href } = pageContext(Astro.url);
 const { email, phone, address } = siteConfig.contact;
 ---
 
-<footer class="on-dark mt-auto bg-navy-950 text-sm">
-  <div class="container-site grid gap-10 py-12 md:grid-cols-[1fr_auto] lg:py-14">
+<footer class="on-dark mt-auto bg-blue-950 text-sm">
+  <div class="container-site grid gap-10 py-10 md:grid-cols-[1fr_auto] lg:py-12">
     <div>
-      <Logo tone="dark" />
-      <ul class="mt-6 space-y-2">
+      <p class="text-base font-bold text-on-dark" lang="en">{t.brand.fullName}</p>
+      <ul class="mt-4 space-y-2">
         <li class="flex gap-2.5">
           <Icon name="map-pin" size={16} class="mt-0.5 shrink-0 text-on-dark-3" />
           <span>{pickText(address, locale)}</span>
@@ -69,7 +62,6 @@ const { email, phone, address } = siteConfig.contact;
           </a>
         ))
       }
-      <LanguageSwitch tone="dark" alternatePaths={alternatePaths} class="-ml-1.5" />
     </div>
   </div>
 </footer>

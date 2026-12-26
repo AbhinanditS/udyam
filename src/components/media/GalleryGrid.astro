@@ -46,7 +46,7 @@ const full = await Promise.all(
         <li data-category={item.data.category}>
           <button
             type="button"
-            class="group relative block aspect-[4/3] w-full overflow-hidden rounded-md border border-line bg-navy-50"
+            class="group relative block aspect-[4/3] w-full overflow-hidden rounded-md border border-line bg-blue-50"
             data-media
             data-type={item.data.type}
             data-src={image?.src}
@@ -67,10 +67,10 @@ const full = await Promise.all(
                 loading="lazy"
               />
             )}
-            <span class="absolute inset-0 bg-navy-950/0 transition-colors duration-[80ms] group-hover:bg-navy-950/15" />
+            <span class="absolute inset-0 bg-blue-950/0 transition-colors duration-[80ms] group-hover:bg-blue-950/15" />
             {item.data.type === 'video' && (
               <span class="absolute inset-0 flex items-center justify-center">
-                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-md">
+                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-blue-900 shadow-md">
                   <Icon name="play" size={20} class="translate-x-px" />
                 </span>
               </span>

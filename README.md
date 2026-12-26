@@ -54,9 +54,20 @@ Put photographs next to the file. The build stops with a clear message when a pu
 - Social media links: `src/data/social-links.ts`. A platform without a link does not show.
 - Name of the foundation: `src/data/organisation.ts`. The legal pages, one biography and
   `public/site.webmanifest` also have the name in their text.
-- Home page photograph: put one image in `src/assets/images/hero/`. It replaces the steps diagram.
-- Logo: `src/components/ui/Emblem.astro` and `Logo.astro`, the icons in `public/`, `public/brand/` and the social
-  image in `public/og/`. The current logo is temporary.
+- Home page photographs: `src/data/photos.ts` and `src/assets/images/home/`. The two current photographs are from
+  Wikimedia Commons, under a licence that requires the credit below each one.
+- Logo: `public/brand/msdf-logo.svg`, a vector copy of the supplied image. The icons in `public/` and the social image
+  in `public/og/` use the same artwork.
+
+## Design
+
+- The colours are at the top of `src/styles/global.css`. Blue `#0096d1`, orange `#f38221` and green `#a4ce3a` are from
+  the logo. Text and dark surfaces use deeper shades of the blue, because the logo blue is too light for text on white.
+- The typeface (Noto Sans), the header and the blue footer follow the
+  [Digital Brand Identity Manual](https://stqc.gov.in/sites/default/files/2025-06/DBIM%20Manual%20V%203.0.pdf) of the
+  Government of India.
+- Do not add the State Emblem of India, the Skill India logo or photographs of ministers. The foundation is not a
+  government body, and the law restricts the use of the emblem.
 
 ## Settings
 
@@ -86,7 +97,8 @@ The repository is connected to the Cloudflare Worker `udyam`. A push to the defa
 ## Still needed from the foundation
 
 - Email address
-- Official logo
+- Original vector file of the logo, if the designer has it
+- Photographs of the programmes, to replace the two photographs on the home page
 - Photographs of the directors and advisors. The one supplied photograph is only 234 x 175 pixels.
 - Success stories, gallery photographs, news and publications
 - Review of the Hindi text by a native editor
