@@ -10,7 +10,7 @@ import { pageContext } from '@/utils/locale';
 interface Props {
   href?: string | undefined;
   variant?: 'primary' | 'secondary' | 'accent';
-  size?: 'md' | 'sm';
+  size?: 'lg' | 'md' | 'sm';
   icon?: IconName | undefined;
   iconPosition?: 'start' | 'end';
   download?: boolean;
@@ -35,7 +35,7 @@ const { t } = pageContext(Astro.url);
 const newTab = Boolean(href && isExternal(href) && !download);
 const trailingIcon = iconPosition === 'end' ? (icon ?? (newTab ? 'arrow-up-right' : undefined)) : undefined;
 const leadingIcon = iconPosition === 'start' ? icon : undefined;
-const classes = ['btn', `btn-${variant}`, size === 'sm' && 'btn-sm', className];
+const classes = ['btn', `btn-${variant}`, size !== 'md' && `btn-${size}`, className];
 ---
 
 {

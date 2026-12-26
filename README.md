@@ -54,8 +54,8 @@ Put photographs next to the file. The build stops with a clear message when a pu
 - Social media links: `src/data/social-links.ts`. A platform without a link does not show.
 - Name of the foundation: `src/data/organisation.ts`. The legal pages, one biography and
   `public/site.webmanifest` also have the name in their text.
-- Home page photographs: `src/data/photos.ts` and `src/assets/images/home/`. The two current photographs are from
-  Wikimedia Commons, under a licence that requires the credit below each one.
+- Photographs of the page designs: `src/data/photos.ts` and `src/assets/images/photos/`. The five current photographs
+  are from Wikimedia Commons, under licences that require the credit on each one.
 - Logo: `public/brand/msdf-logo.svg`, a vector copy of the supplied image. The icons in `public/` and the social image
   in `public/og/` use the same artwork.
 
@@ -63,6 +63,8 @@ Put photographs next to the file. The build stops with a clear message when a pu
 
 - The colours are at the top of `src/styles/global.css`. Blue `#0096d1`, orange `#f38221` and green `#a4ce3a` are from
   the logo. Text and dark surfaces use deeper shades of the blue, because the logo blue is too light for text on white.
+- The facts below the home page photograph are in `src/i18n/`, section `home.facts`. The icons of the seven areas of
+  work are in `src/pages/[...locale]/index.astro`, in the same order as the list.
 - The typeface (Noto Sans), the header and the blue footer follow the
   [Digital Brand Identity Manual](https://stqc.gov.in/sites/default/files/2025-06/DBIM%20Manual%20V%203.0.pdf) of the
   Government of India.
@@ -98,7 +100,7 @@ The repository is connected to the Cloudflare Worker `udyam`. A push to the defa
 
 - Email address
 - Original vector file of the logo, if the designer has it
-- Photographs of the programmes, to replace the two photographs on the home page
+- Photographs of the programmes, to replace the five photographs of the page designs
 - Photographs of the directors and advisors. The one supplied photograph is only 234 x 175 pixels.
 - Success stories, gallery photographs, news and publications
 - Review of the Hindi text by a native editor

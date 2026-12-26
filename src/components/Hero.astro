@@ -1,70 +1,32 @@
 ---
-import { Image } from 'astro:assets';
 import Button from '@/components/ui/Button.astro';
-import PhotoCredit from '@/components/ui/PhotoCredit.astro';
-import { homePhotos } from '@/data/photos';
-import { pickText } from '@/i18n';
+import PhotoPanel from '@/components/ui/PhotoPanel.astro';
+import { photos } from '@/data/photos';
 import { pageContext } from '@/utils/locale';
 
-const { locale, t, href } = pageContext(Astro.url);
-const { hero } = t.home;
-const photo = homePhotos.hero;
+const { t, href } = pageContext(Astro.url);
+const { hero, facts } = t.home;
 ---
 
-<section class="hero on-dark bg-blue-800" aria-labelledby="hero-title">
-  <div class="hero-text">
-    <p class="mb-3 font-semibold text-on-dark-2 sm:hidden" lang="en">{t.brand.fullName}</p>
+<section class="split on-dark bg-blue-700" aria-labelledby="hero-title">
+  <div class="split-text py-12 lg:py-20">
+    <p class="mb-4 font-semibold text-on-dark sm:hidden" lang="en">{t.brand.fullName}</p>
     <h1 id="hero-title" class="h-display">{hero.title}</h1>
-    <p class="lead mt-4">{hero.lead}</p>
-    <Button href={href('contact')} variant="accent" class="mt-8">{t.nav.contact}</Button>
+    <p class="mt-6 text-xl font-medium text-on-dark lg:text-2xl">{hero.lead}</p>
+    <Button href={href('contact')} variant="accent" size="lg" class="mt-10">{t.nav.contact}</Button>
   </div>
-  <figure class="relative">
-    <Image
-      src={photo.image}
-      alt={pickText(photo.alt, locale)}
-      widths={[640, 960, 1280, 1720]}
-      sizes="(min-width: 1024px) 58vw, 100vw"
-      quality={72}
-      priority
-      class="hero-photo"
-    />
-    <PhotoCredit photo={photo} class="absolute right-0 bottom-0 bg-blue-950/85 px-3 py-1.5" />
-  </figure>
+  <PhotoPanel photo={photos.spinningWheel} sizes="(min-width: 1024px) 56vw, 100vw" priority class="aspect-[4/3] lg:aspect-auto lg:min-h-[40rem]" />
 </section>
 
-<style>
-  .hero-text {
-    padding: 2.5rem 1rem;
-  }
-
-  .hero-photo {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-  }
-
-  @media (min-width: 40rem) {
-    .hero-text {
-      padding-inline: 1.5rem;
+<div class="on-dark bg-blue-950">
+  <dl class="container-site grid grid-cols-2 gap-x-6 gap-y-8 py-9 lg:grid-cols-4 lg:py-11">
+    {
+      facts.map(({ value, label }) => (
+        <div class="flex flex-col-reverse justify-end border-l-4 border-orange-500 pl-4 lg:pl-5">
+          <dt class="mt-1.5 text-sm text-on-dark-2 lg:text-base">{label}</dt>
+          <dd class="text-2xl leading-tight font-extrabold text-on-dark lg:text-3xl">{value}</dd>
+        </div>
+      ))
     }
-  }
-
-  /* The photograph reaches the edge of the window. The text starts at the same line as the logo. */
-  @media (min-width: 64rem) {
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
-    }
-
-    .hero-text {
-      align-self: center;
-      padding: 3rem 2.5rem 3rem max(2rem, calc((100vw - 76rem) / 2 + 2rem));
-    }
-
-    .hero-photo {
-      height: clamp(24rem, 40vw, 33rem);
-      aspect-ratio: auto;
-    }
-  }
-</style>
+  </dl>
+</div>

@@ -9,9 +9,9 @@ const { t, href } = pageContext(Astro.url);
 ---
 
 <a href={href('home')} aria-label={t.brand.homeLink} class="inline-flex items-center gap-4 rounded-sm lg:gap-5">
-  <img src="/brand/msdf-logo.svg" alt="" width="996" height="335" class="h-11 w-auto lg:h-[4.25rem]" />
+  <img src="/brand/msdf-logo.svg" alt="" width="996" height="335" class="h-12 w-auto lg:h-20" />
   <span class="hidden border-l border-line-strong pl-4 leading-tight sm:block lg:pl-5" lang="en">
-    <span class="block font-bold text-ink lg:text-lg lg:leading-tight">{t.brand.name}</span>
-    <span class="block text-sm text-ink-2 lg:text-base lg:leading-snug">{t.brand.suffix}</span>
+    <span class="block text-lg leading-tight font-extrabold text-blue-900 lg:text-[1.625rem] lg:leading-tight">{t.brand.name}</span>
+    <span class="block text-sm font-medium text-ink-2 lg:text-lg lg:leading-snug">{t.brand.suffix}</span>
   </span>
 </a>
