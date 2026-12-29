@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactBand from '@/components/ContactBand.astro';
 import StoryCard from '@/components/media/StoryCard.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { photos } from '@/data/photos';
 import { localeStaticPaths } from '@/i18n';
@@ -29,8 +31,9 @@ const stories = await getStories();
           ))}
         </ul>
       ) : (
-        <p class="max-w-[24ch] text-2xl leading-snug font-bold text-ink lg:text-3xl">{copy.empty}</p>
+        <EmptyState icon="quote" text={copy.empty} />
       )
     }
   </div>
+  <ContactBand />
 </BaseLayout>

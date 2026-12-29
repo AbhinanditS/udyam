@@ -5,11 +5,6 @@ name: Dr Mahesh Pavan Sathavalli
 designation:
   en: Advisor
   hi: सलाहकार
-# The supplied photograph is small (234 x 175 pixels). Replace it with a larger one when it is available.
-photo: ./mahesh-pavan-sathavalli.png
-photoAlt:
-  en: Portrait of Dr Mahesh Pavan Sathavalli
-  hi: डॉ. महेश पवन सातवल्ली का चित्र
 bio:
   en: >-
     Dr Mahesh Pavan Sathavalli has over 18 years of experience. This includes 14 years in IT business operations,

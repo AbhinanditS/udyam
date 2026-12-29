@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactBand from '@/components/ContactBand.astro';
 import GalleryGrid from '@/components/media/GalleryGrid.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { photos } from '@/data/photos';
 import { localeStaticPaths } from '@/i18n';
@@ -19,6 +21,7 @@ const items = await getGallery();
 <BaseLayout title={copy.title} description={copy.seoDescription}>
   <PageHeader title={copy.title} photo={photos.handloomWeaver} />
   <div class="section container-site">
-    {items.length > 0 ? <GalleryGrid items={items} /> : <p class="max-w-[24ch] text-2xl leading-snug font-bold text-ink lg:text-3xl">{copy.empty}</p>}
+    {items.length > 0 ? <GalleryGrid items={items} /> : <EmptyState icon="images" text={copy.empty} />}
   </div>
+  <ContactBand />
 </BaseLayout>

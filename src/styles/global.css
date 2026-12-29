@@ -299,6 +299,20 @@
     }
   }
 
+  /* One sentence on its own, such as the mission or a quotation. */
+  .statement {
+    font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.75rem);
+    line-height: 1.24;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  :lang(hi) .statement {
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+
   .lead {
     font-size: var(--text-lg);
     line-height: 1.55;
@@ -388,6 +402,13 @@
     min-height: 3.5rem;
     padding: 0.875rem 1.75rem;
     font-size: 1.125rem;
+  }
+
+  .btn-xl {
+    min-height: 4.5rem;
+    padding: 1rem 2.25rem;
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+    gap: 0.875rem;
   }
 
   .btn-primary {
@@ -553,24 +574,21 @@
     color: var(--color-orange-400);
   }
 
-  .photo-credit {
-    color: var(--color-ink-3);
+  .photo-caption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    max-width: 100%;
+    padding: 0.5rem 0.875rem;
+    background-color: var(--color-blue-950);
+    color: var(--color-on-dark);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  .photo-caption-sm {
+    padding: 0.3125rem 0.625rem;
     font-size: var(--text-xs);
-    line-height: 1.45;
-  }
-
-  .photo-credit a {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  }
-
-  .photo-credit a:hover {
-    text-decoration-color: currentColor;
-  }
-
-  .on-dark .photo-credit {
-    color: var(--color-on-dark-2);
   }
 
   .skip-link {

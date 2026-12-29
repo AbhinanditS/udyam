@@ -29,8 +29,6 @@ export const hi: Dictionary = {
     download: 'डाउनलोड करें',
     previous: 'पिछला',
     next: 'अगला',
-    photo: 'फ़ोटो',
-    cropped: 'क्रॉप की गई',
     close: 'बंद करें',
     englishOnly: 'केवल अंग्रेज़ी में उपलब्ध',
     englishOnlyNotice: 'इस सामग्री का हिन्दी अनुवाद अभी उपलब्ध नहीं है, इसलिए इसे अंग्रेज़ी में दिखाया गया है।',
@@ -51,6 +49,7 @@ export const hi: Dictionary = {
     contact: 'संपर्क करें',
     terms: 'नियम और शर्तें',
     privacy: 'गोपनीयता नीति',
+    credits: 'फ़ोटो के श्रेय',
     language: 'भाषा चुनें',
     menu: 'मेनू',
     closeMenu: 'मेनू बंद करें',
@@ -67,6 +66,11 @@ export const hi: Dictionary = {
     hero: {
       title: 'सीखने से कमाने तक',
       lead: 'कौशल को रोज़गार योग्य कौशल में बदलना।',
+    },
+    carousel: {
+      label: 'भारत में काम करते कुशल लोगों की तस्वीरें',
+      pause: 'तस्वीरें रोकें',
+      play: 'तस्वीरें चलाएँ',
     },
     facts: [
       { value: '2014', label: 'स्थापना का वर्ष' },
@@ -181,6 +185,15 @@ export const hi: Dictionary = {
     lastUpdated: 'अंतिम अपडेट: {date}',
     terms: `${fullName} की वेबसाइट के उपयोग के नियम और शर्तें।`,
     privacy: `${fullName} की वेबसाइट जानकारी कैसे एकत्र करती है और उसका उपयोग कैसे करती है।`,
+  },
+
+  credits: {
+    title: 'फ़ोटो के श्रेय',
+    seoDescription: `${fullName} की वेबसाइट की तस्वीरों के फ़ोटोग्राफ़र और लाइसेंस।`,
+    text: `ये तस्वीरें भारत में काम करते कुशल लोगों को दिखाती हैं। ये ${fullName} के कार्यक्रमों की तस्वीरें नहीं हैं। ये Wikimedia Commons से ली गई हैं और पृष्ठों के अनुसार क्रॉप की गई हैं।`,
+    author: 'फ़ोटोग्राफ़र',
+    licence: 'लाइसेंस',
+    source: 'मूल तस्वीर',
   },
 
   notFound: {

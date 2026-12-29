@@ -5,8 +5,10 @@
  */
 import type { ImageMetadata } from 'astro';
 import type { LocalizedText } from '@/i18n';
+import basketWeaver from '@/assets/images/photos/basket-weaver.jpg';
 import embroideryMachines from '@/assets/images/photos/embroidery-machines.jpg';
 import handloomWeaver from '@/assets/images/photos/handloom-weaver.jpg';
+import jewelleryDesigner from '@/assets/images/photos/jewellery-designer.jpg';
 import sewingWorkshop from '@/assets/images/photos/sewing-workshop.jpg';
 import spinningWheel from '@/assets/images/photos/spinning-wheel.jpg';
 import teacherTraining from '@/assets/images/photos/teacher-training.jpg';
@@ -19,7 +21,7 @@ export interface Photo {
   caption: LocalizedText;
   /** The part that must stay visible when the photograph is cropped, as a CSS object-position. */
   focus?: string;
-  /** Leave the credit out for photographs that belong to the foundation. */
+  /** Shows on the Photo credits page. Leave it out for photographs that belong to the foundation. */
   credit?: { author: string; source: string; licence: string; licenceUrl: string };
 }
 
@@ -30,13 +32,27 @@ const licence = (code: 'by' | 'by-sa', version: string) => ({
 });
 
 export const photos = {
+  basketWeaver: {
+    image: basketWeaver,
+    alt: {
+      en: 'A smiling woman in an orange sari weaves a bamboo basket in a courtyard with three white geese.',
+      hi: 'नारंगी साड़ी पहने मुस्कुराती हुई एक महिला आँगन में बाँस की टोकरी बुन रही है और पास में तीन सफ़ेद हंस हैं।',
+    },
+    caption: { en: 'Basket weaver, India', hi: 'टोकरी बुनकर, भारत' },
+    focus: '66% 45%',
+    credit: {
+      author: 'Alokavinash11',
+      source: commons('B-Open_Category-Alok_Avinash-Basket_Weaver.jpg'),
+      ...licence('by-sa', '4.0'),
+    },
+  },
   spinningWheel: {
     image: spinningWheel,
     alt: {
       en: 'A woman in a blue sari turns a large wooden spinning wheel and guides the thread by hand.',
       hi: 'नीली साड़ी पहने एक महिला लकड़ी का बड़ा चरखा घुमाते हुए हाथ से धागा संभाल रही है।',
     },
-    caption: { en: 'Thread for handloom saris, Kasargod, Kerala', hi: 'हथकरघा साड़ियों के लिए धागा, कासरगोड, केरल' },
+    caption: { en: 'Handloom thread, Kasargod, Kerala', hi: 'हथकरघे का धागा, कासरगोड, केरल' },
     focus: '34% 50%',
     credit: { author: 'Ajeeshkumar4u', source: commons('Kasargod_saree_02.jpg'), ...licence('by-sa', '4.0') },
   },
@@ -70,9 +86,23 @@ export const photos = {
       en: 'A row of computerised embroidery machines stitches patterns on dark cloth while two men watch.',
       hi: 'कंप्यूटरीकृत कढ़ाई मशीनों की कतार गहरे रंग के कपड़े पर नमूने बना रही है और दो पुरुष देख रहे हैं।',
     },
-    caption: { en: 'Embroidery machines, Dharavi, Mumbai', hi: 'कढ़ाई मशीनें, धारावी, मुंबई' },
-    focus: '50% 40%',
+    caption: { en: 'Embroidery machines, Mumbai', hi: 'कढ़ाई मशीनें, मुंबई' },
+    focus: '78% 40%',
     credit: { author: 'M M (Padmanaba01)', source: commons('Dharavi_DSC2981_(5843523374).jpg'), ...licence('by-sa', '2.0') },
+  },
+  jewelleryDesigner: {
+    image: jewelleryDesigner,
+    alt: {
+      en: 'A woman bends over a low wooden table and shapes a small piece of jewellery by hand.',
+      hi: 'एक महिला लकड़ी की नीची मेज़ पर झुककर हाथ से एक छोटा आभूषण बना रही है।',
+    },
+    caption: { en: 'Jewellery designer, India', hi: 'आभूषण डिज़ाइनर, भारत' },
+    focus: '50% 50%',
+    credit: {
+      author: 'Ankur Tambde, retouched by Radomianin',
+      source: commons('Jewelry_designing_(edited).jpg'),
+      ...licence('by-sa', '4.0'),
+    },
   },
   teacherTraining: {
     image: teacherTraining,
@@ -89,3 +119,12 @@ export const photos = {
     },
   },
 } satisfies Record<string, Photo>;
+
+/** The carousel at the top of the home page, in order. */
+export const heroPhotos: Photo[] = [
+  photos.basketWeaver,
+  photos.embroideryMachines,
+  photos.spinningWheel,
+  photos.handloomWeaver,
+  photos.sewingWorkshop,
+];

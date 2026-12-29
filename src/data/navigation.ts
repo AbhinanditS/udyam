@@ -8,6 +8,7 @@ export const routes = {
   contact: '/contact/',
   terms: '/terms/',
   privacy: '/privacy/',
+  credits: '/photo-credits/',
 } as const;
 
 export type RouteKey = keyof typeof routes;
@@ -15,4 +16,4 @@ export type RouteKey = keyof typeof routes;
 /** The six tabs of the main menu, in order. The labels are in src/i18n under nav. */
 export const mainNav = ['home', 'about', 'stories', 'gallery', 'news', 'contact'] as const satisfies RouteKey[];
 
-export const legalNav = ['terms', 'privacy'] as const satisfies RouteKey[];
+export const legalNav = ['terms', 'privacy', 'credits'] as const satisfies RouteKey[];
