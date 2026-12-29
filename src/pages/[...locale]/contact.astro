@@ -2,8 +2,9 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ContactForm from '@/components/ContactForm.astro';
 import EditorialNote from '@/components/ui/EditorialNote.astro';
-import Icon from '@/components/ui/Icon.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import { photos } from '@/data/photos';
 import { siteConfig } from '@/data/site-config';
 import { localeStaticPaths, pickText } from '@/i18n';
 import { pageContext } from '@/utils/locale';
@@ -16,6 +17,11 @@ export function getStaticPaths() {
 const { locale, t } = pageContext(Astro.url);
 const copy = t.contact;
 const { address, email, phone, map } = siteConfig.contact;
+const details: { icon: IconName; label: string; value: string; link?: string }[] = [
+  { icon: 'map-pin', label: copy.address, value: pickText(address, locale) },
+  { icon: 'phone', label: copy.phone, value: phone, link: telHref(phone) },
+  ...(email ? [{ icon: 'mail' as const, label: copy.email, value: email, link: `mailto:${email}` }] : []),
+];
 const { latitude: lat, longitude: lon, zoom } = map;
 const delta = 0.006;
 const mapUrls =
@@ -28,76 +34,58 @@ const mapUrls =
 ---
 
 <BaseLayout title={copy.title} description={copy.seoDescription}>
-  <PageHeader title={copy.title} />
+  <PageHeader title={copy.title} photo={photos.spinningWheel} />
 
-  <div class="section container-site grid gap-12 lg:grid-cols-2 lg:gap-16">
-    <div>
-      <h2 class="h2" lang="en">{t.brand.fullName}</h2>
-      <dl class="contact-list mt-5 border-y border-line-strong">
-        <div>
-          <dt>{copy.address}</dt>
-          <dd class="whitespace-pre-line">{pickText(address, locale)}</dd>
-        </div>
-        <div>
-          <dt>{copy.phone}</dt>
-          <dd><a href={telHref(phone)} class="link">{phone}</a></dd>
-        </div>
-        {
-          email && (
-            <div>
-              <dt>{copy.email}</dt>
-              <dd>
-                <a href={`mailto:${email}`} class="link">
-                  {email}
-                </a>
-              </dd>
-            </div>
-          )
-        }
-      </dl>
-      <EditorialNote class="mt-8" file="src/data/site-config.ts">
-        The email address was blank in the supplied document. Add it here. A map shows when the latitude and longitude are
-        set. A message form shows when PUBLIC_TALLY_CONTACT_URL is set.
-      </EditorialNote>
+  <div class="section container-site">
+    <h2 class="h2 rule" lang="en">{t.brand.fullName}</h2>
+    <ul class="mt-8 grid gap-4 md:grid-cols-2">
       {
-        mapUrls && (
-          <div class="card mt-10 overflow-hidden">
-            <iframe
-              src={mapUrls.embed}
-              title={copy.mapTitle}
-              class="block aspect-[4/3] w-full border-0"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            />
-            <p class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line px-5 py-3 text-sm">
-              <span class="text-ink-3">© OpenStreetMap contributors</span>
-              <a href={mapUrls.page} class="link-arrow" target="_blank" rel="noopener noreferrer">
-                {copy.mapLink}
-                <Icon name="arrow-up-right" size={16} />
-                <span class="sr-only">{t.common.opensInNewTab}</span>
-              </a>
-            </p>
-          </div>
-        )
+        details.map(({ icon, label, value, link }) => (
+          <li class="card flex gap-5 p-6 lg:p-8">
+            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-blue-700 text-white">
+              <Icon name={icon} size={28} />
+            </span>
+            <div class="min-w-0">
+              <h3 class="text-ink-3">{label}</h3>
+              <p class="mt-1 text-lg leading-snug font-bold break-words sm:text-xl whitespace-pre-line text-ink lg:text-2xl lg:leading-snug">
+                {link ? <a href={link} class="link">{value}</a> : value}
+              </p>
+            </div>
+          </li>
+        ))
       }
-    </div>
-    <ContactForm />
+    </ul>
+    <EditorialNote class="mt-8" file="src/data/site-config.ts">
+      The email address was blank in the supplied document. Add it here. A map shows when the latitude and longitude are
+      set. A message form shows when PUBLIC_TALLY_CONTACT_URL is set.
+    </EditorialNote>
+    {
+      (mapUrls || siteConfig.contactForm) && (
+        <div class="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <ContactForm />
+          {
+      mapUrls && (
+        <div class="card overflow-hidden">
+          <iframe
+            src={mapUrls.embed}
+            title={copy.mapTitle}
+            class="block aspect-[4/3] w-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          />
+          <p class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line px-5 py-3 text-sm">
+            <span class="text-ink-3">© OpenStreetMap contributors</span>
+            <a href={mapUrls.page} class="link-arrow" target="_blank" rel="noopener noreferrer">
+              {copy.mapLink}
+              <Icon name="arrow-up-right" size={16} />
+              <span class="sr-only">{t.common.opensInNewTab}</span>
+            </a>
+          </p>
+        </div>
+      )
+    }
+        </div>
+      )
+    }
   </div>
 </BaseLayout>
-
-<style>
-  .contact-list > div {
-    display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: 1rem;
-    padding-block: 1rem;
-  }
-
-  .contact-list > div + div {
-    border-top: 1px solid var(--color-line-strong);
-  }
-
-  .contact-list dt {
-    color: var(--color-ink-3);
-  }
-</style>

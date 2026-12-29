@@ -1,61 +1,91 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/Hero.astro';
-import PhotoCredit from '@/components/ui/PhotoCredit.astro';
-import { homePhotos } from '@/data/photos';
+import Button from '@/components/ui/Button.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import PhotoPanel from '@/components/ui/PhotoPanel.astro';
+import { photos } from '@/data/photos';
+import { siteConfig } from '@/data/site-config';
 import { localeStaticPaths, pickText } from '@/i18n';
 import { pageContext } from '@/utils/locale';
+import { telHref } from '@/utils/urls';
 
 export function getStaticPaths() {
   return localeStaticPaths();
 }
 
-const { locale, t } = pageContext(Astro.url);
+const { locale, t, href } = pageContext(Astro.url);
 const { intro, work, quote, seoTitle } = t.home;
+const { mission } = t.about;
+const { phone, address } = siteConfig.contact;
+/** One icon for each area of work, in the order of the list in src/i18n. */
+const workIcons: IconName[] = ['landmark', 'badge-check', 'chart-column', 'book-open', 'handshake', 'presentation', 'megaphone'];
 ---
 
 <BaseLayout title={seoTitle} isHome>
   <Hero />
 
   <section class="section bg-surface" aria-labelledby="intro-title">
-    <div class="container-site grid gap-x-16 gap-y-4 lg:grid-cols-[1fr_2fr]">
-      <h2 id="intro-title" class="h2">{intro.title}</h2>
-      <div class="measure space-y-4 lg:text-lg">
-        {intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section border-y border-line" aria-labelledby="work-title">
-    <div class="container-site grid gap-x-16 gap-y-10 lg:grid-cols-2">
+    <div class="container-site grid items-center gap-x-16 gap-y-10 lg:grid-cols-2">
       <div>
-        <h2 id="work-title" class="h2">{work.title}</h2>
-        <ul class="mt-5 divide-y divide-line-strong border-y border-line-strong">
-          {work.items.map((item) => <li class="py-3.5 text-ink">{item}</li>)}
-        </ul>
+        <h2 id="intro-title" class="h2 rule">{intro.title}</h2>
+        <div class="measure mt-6 space-y-4 lg:text-lg">
+          {intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <Button href={href('about')} size="lg" class="mt-8">{t.nav.about}</Button>
       </div>
-      <figure class="flex flex-col">
-        <Image
-          src={homePhotos.work.image}
-          alt={pickText(homePhotos.work.alt, locale)}
-          widths={[640, 960, 1280]}
-          sizes="(min-width: 1024px) 36rem, 100vw"
-          quality={72}
-          loading="lazy"
-          class="aspect-[3/2] w-full flex-1 rounded-sm object-cover lg:aspect-auto lg:min-h-0"
-        />
-        <PhotoCredit photo={homePhotos.work} class="mt-2" />
-      </figure>
+      <PhotoPanel photo={photos.sewingWorkshop} sizes="(min-width: 1024px) 36rem, 100vw" class="aspect-[4/3] rounded-md" />
     </div>
   </section>
 
-  <figure class="section bg-surface">
-    <div class="container-site">
-      <blockquote class="max-w-3xl text-xl leading-snug text-balance text-ink sm:text-2xl sm:leading-snug">
-        “{quote.text}”
-      </blockquote>
-      <figcaption class="mt-4 text-ink-2">{quote.author}</figcaption>
+  <section class="on-dark bg-blue-700" aria-labelledby="mission-title">
+    <div class="container-site grid gap-x-16 gap-y-5 py-14 lg:grid-cols-[1fr_3fr] lg:py-20">
+      <h2 id="mission-title" class="h2 rule">{mission.title}</h2>
+      <p class="text-xl leading-snug font-bold text-balance text-on-dark sm:text-2xl lg:text-3xl lg:leading-snug">{mission.text}</p>
     </div>
-  </figure>
+  </section>
+
+  <section class="section" aria-labelledby="work-title">
+    <div class="container-site">
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <li class="on-dark flex rounded-md bg-blue-900 p-6 lg:min-h-60">
+          <h2 id="work-title" class="h2 rule">{work.title}</h2>
+        </li>
+        {
+          work.items.map((item, i) => (
+            <li class="card flex gap-4 p-5 sm:flex-col sm:justify-between sm:gap-8 sm:p-6 lg:min-h-60">
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-blue-700 text-white">
+                <Icon name={workIcons[i] ?? 'badge-check'} size={28} />
+              </span>
+              <span class="self-center font-semibold text-ink sm:self-auto lg:text-[1.0625rem] lg:leading-snug">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="split split-reverse on-dark bg-blue-900" aria-label={quote.author}>
+    <PhotoPanel photo={photos.handloomWeaver} sizes="(min-width: 1024px) 56vw, 100vw" class="aspect-[4/3] lg:aspect-auto lg:min-h-[32rem]" />
+    <figure class="split-text py-12 lg:py-16">
+      <Icon name="quote" size={44} class="text-orange-500" />
+      <blockquote class="mt-5 text-2xl leading-snug font-bold text-balance text-on-dark lg:text-3xl lg:leading-snug">
+        {quote.text}
+      </blockquote>
+      <figcaption class="mt-6 text-lg text-on-dark-2">{quote.author}</figcaption>
+    </figure>
+  </section>
+
+  <section class="bg-orange-500" aria-labelledby="contact-title">
+    <div class="container-site grid items-center gap-x-16 gap-y-6 py-12 lg:grid-cols-[1fr_auto] lg:py-14">
+      <div>
+        <h2 id="contact-title" class="h2">{t.contact.title}</h2>
+        <p class="mt-2 text-lg text-ink">{pickText(address, locale)}</p>
+      </div>
+      <a href={telHref(phone)} class="btn btn-ink btn-lg justify-self-start">
+        <Icon name="phone" size={22} />
+        <span>{phone}</span>
+      </a>
+    </div>
+  </section>
 </BaseLayout>

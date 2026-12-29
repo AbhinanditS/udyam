@@ -3,8 +3,10 @@ import Icon from '@/components/ui/Icon.astro';
 import Logo from '@/components/ui/Logo.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import { mainNav, routes, type RouteKey } from '@/data/navigation';
+import { siteConfig } from '@/data/site-config';
 import { stripLocale, type Locale } from '@/i18n';
 import { pageContext } from '@/utils/locale';
+import { telHref } from '@/utils/urls';
 
 interface Props {
   alternatePaths?: Partial<Record<Locale, string>> | undefined;
@@ -12,6 +14,7 @@ interface Props {
 
 const { alternatePaths } = Astro.props;
 const { t, href } = pageContext(Astro.url);
+const { phone } = siteConfig.contact;
 const currentPath = stripLocale(Astro.url.pathname);
 const current = (route: RouteKey) => (routes[route] === currentPath ? 'page' : undefined);
 ---
@@ -19,10 +22,21 @@ const current = (route: RouteKey) => (routes[route] === currentPath ? 'page' : u
 <a href="#main" class="skip-link">{t.common.skipToContent}</a>
 
 <!-- On wide screens the logo row scrolls away and the menu row stays at the top. -->
-<header class="sticky top-0 z-40 border-b border-line bg-surface lg:-top-24">
-  <div class="container-site flex h-16 items-center gap-4 lg:h-24">
+<header class="sticky top-0 z-40 border-b border-line bg-surface lg:-top-28 lg:border-b-0">
+  <div class="container-site flex h-18 items-center gap-4 lg:h-28">
     <Logo />
-    <LanguageSwitch alternatePaths={alternatePaths} class="ml-auto hidden lg:flex" />
+    <div class="ml-auto hidden items-center gap-8 lg:flex">
+      <a href={telHref(phone)} class="group flex items-center gap-3 rounded-sm">
+        <span class="flex h-11 w-11 items-center justify-center rounded-md bg-blue-100 text-blue-700">
+          <Icon name="phone" size={20} />
+        </span>
+        <span class="leading-tight">
+          <span class="block text-sm text-ink-3">{t.contact.call}</span>
+          <span class="block font-bold text-ink group-hover:underline group-hover:underline-offset-4">{phone}</span>
+        </span>
+      </a>
+      <LanguageSwitch alternatePaths={alternatePaths} class="border-l border-line-strong pl-8" />
+    </div>
     <button
       type="button"
       class="btn btn-secondary btn-sm ml-auto lg:hidden"
@@ -36,7 +50,7 @@ const current = (route: RouteKey) => (routes[route] === currentPath ? 'page' : u
     </button>
   </div>
 
-  <nav aria-label={t.nav.label} class="hidden border-t border-line lg:block">
+  <nav aria-label={t.nav.label} class="on-dark hidden bg-blue-900 lg:block">
     <ul class="container-site flex">
       {
         mainNav.map((route) => (
@@ -53,7 +67,7 @@ const current = (route: RouteKey) => (routes[route] === currentPath ? 'page' : u
 
 <dialog id="mobile-nav" class="drawer" aria-label={t.nav.menu} data-drawer>
   <div class="flex h-full flex-col">
-    <div class="flex h-16 items-center justify-between gap-4 border-b border-line px-4">
+    <div class="flex h-18 items-center justify-between gap-4 border-b border-line px-4">
       <p class="font-bold text-ink">{t.nav.menu}</p>
       <button type="button" class="icon-btn" data-drawer-close>
         <Icon name="x" />

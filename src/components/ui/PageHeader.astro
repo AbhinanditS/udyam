@@ -1,15 +1,20 @@
 ---
-/** Blue title band at the top of every page except the home page. */
+/** Blue title band at the top of every page except the home page. Wide screens also show a photograph. */
+import PhotoPanel from './PhotoPanel.astro';
+import type { Photo } from '@/data/photos';
+
 interface Props {
   title: string;
+  photo?: Photo | undefined;
 }
 
-const { title } = Astro.props;
+const { title, photo } = Astro.props;
 ---
 
-<header class="on-dark bg-blue-800">
-  <div class="container-site py-8 lg:py-11">
+<header class:list={['on-dark bg-blue-700', photo && 'split']}>
+  <div class:list={['py-10 lg:py-16', photo ? 'split-text' : 'container-site']}>
     <h1 class="h1">{title}</h1>
     <slot />
   </div>
+  {photo && <PhotoPanel photo={photo} sizes="(min-width: 1024px) 56vw, 1px" class="hidden lg:block lg:min-h-[20rem]" />}
 </header>

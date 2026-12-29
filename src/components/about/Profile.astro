@@ -16,29 +16,27 @@ const { locale, t } = pageContext(Astro.url);
 const { name, photo, photoAlt, designation, bio, linkedin } = member.data;
 ---
 
-<article class="grid gap-x-16 gap-y-4 lg:grid-cols-[1fr_2fr]">
-  <header class="flex items-start gap-4">
-    <Portrait
-      name={name}
-      photo={photo}
-      alt={pickText(photoAlt, locale)}
-      width={176}
-      initialsClass="text-xl"
-      class="h-22 w-22 shrink-0 rounded-sm"
-    />
-    <div class="min-w-0 pt-1">
-      <h4 class="h4" lang="en">{name}</h4>
-      <LangText value={designation} as="p" class="mt-0.5 text-sm text-ink-3" />
-      {
-        linkedin && (
-          <a href={linkedin} class="link-arrow mt-2 text-sm" target="_blank" rel="noopener noreferrer">
-            {t.about.linkedin}
-            <Icon name="arrow-up-right" size={16} />
-            <span class="sr-only">{t.common.opensInNewTab}</span>
-          </a>
-        )
-      }
-    </div>
-  </header>
-  {bio && <LangText value={bio} as="p" class="measure text-ink" />}
+<article class="card grid gap-x-8 gap-y-5 overflow-hidden p-5 sm:grid-cols-[9rem_1fr] sm:p-6 lg:grid-cols-[11rem_1fr] lg:gap-x-10">
+  <Portrait
+    name={name}
+    photo={photo}
+    alt={pickText(photoAlt, locale)}
+    width={352}
+    initialsClass="text-4xl"
+    class="aspect-square w-28 rounded-sm sm:w-full"
+  />
+  <div>
+    <h4 class="text-xl leading-tight font-extrabold text-ink lg:text-2xl lg:leading-tight" lang="en">{name}</h4>
+    <LangText value={designation} as="p" class="mt-1 font-semibold text-blue-700" />
+    {bio && <LangText value={bio} as="p" class="mt-4 max-w-[78ch] text-ink-2" />}
+    {
+      linkedin && (
+        <a href={linkedin} class="link-arrow mt-4 text-sm" target="_blank" rel="noopener noreferrer">
+          {t.about.linkedin}
+          <Icon name="arrow-up-right" size={16} />
+          <span class="sr-only">{t.common.opensInNewTab}</span>
+        </a>
+      )
+    }
+  </div>
 </article>

@@ -4,9 +4,9 @@
 
 /*
   Design tokens. The colours come from the logo: blue #0096d1, orange #f38221 and green #a4ce3a.
-  Blue is the one structural colour. The logo blue is too light for text on white, so links,
-  buttons and dark surfaces use deeper shades of the same hue. Orange marks the current page and the
-  main action. Green is only in the logo and in success messages.
+  Blue is the structural colour. The logo blue is too light for text on white, so links, buttons and
+  dark surfaces use deeper shades of the same hue. Orange marks the current page and the main action.
+  Green is the short rule under headings, like the green line in the logo, and the vision panel.
   Type and header follow the Digital Brand Identity Manual of the Government of India (version 3.0).
 */
 @theme {
@@ -53,6 +53,7 @@
   --color-orange-600: #d96d10;
   --color-orange-700: #9a4a05;
 
+  --color-green-400: #a4ce3a;
   --color-green-50: #f1f8e2;
   --color-green-600: #5f7d14;
   --color-green-700: #47600d;
@@ -192,34 +193,34 @@
   }
 
   .section {
-    padding-block: 3rem;
+    padding-block: 3.5rem;
   }
 
   @media (min-width: 64rem) {
     .section {
-      padding-block: 4.5rem;
+      padding-block: 6rem;
     }
   }
 
   /* Headings. Weight and colour carry the hierarchy together with size. */
   .h-display {
-    font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
-    line-height: 1.1;
-    font-weight: 700;
-    letter-spacing: -0.016em;
+    font-size: clamp(2.625rem, 1.5rem + 4.3vw, 5rem);
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.025em;
   }
 
   .h1 {
-    font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
-    line-height: 1.2;
-    font-weight: 700;
+    font-size: clamp(2.125rem, 1.5rem + 2.3vw, 3.5rem);
+    line-height: 1.08;
+    font-weight: 800;
     letter-spacing: -0.012em;
   }
 
   .h2 {
-    font-size: clamp(1.375rem, 1.25rem + 0.55vw, 1.75rem);
-    line-height: 1.25;
-    font-weight: 700;
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+    line-height: 1.15;
+    font-weight: 800;
     letter-spacing: -0.008em;
   }
 
@@ -235,12 +236,12 @@
     font-weight: 700;
   }
 
-  /* Devanagari at 700 reads heavier than Latin, so large Hindi headings use 600. */
+  /* Devanagari at 800 reads heavier than Latin, so large Hindi headings use 700. */
   :lang(hi) .h-display,
   :lang(hi).h-display {
     line-height: 1.28;
     letter-spacing: 0;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   :lang(hi) .h1,
@@ -249,12 +250,53 @@
   :lang(hi).h2 {
     line-height: 1.32;
     letter-spacing: 0;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   :lang(hi) .h3,
   :lang(hi) .h4 {
     line-height: 1.45;
+  }
+
+  /* Short green rule under a heading, from the line in the logo. */
+  .rule::after {
+    content: '';
+    display: block;
+    width: 4rem;
+    height: 5px;
+    margin-top: 1rem;
+    background-color: var(--color-green-400);
+  }
+
+  /* Text beside a photograph that reaches the edge of the window. The text lines up with the logo. */
+  .split-text {
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .split-text {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    }
+
+    .split-reverse {
+      grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    }
+
+    .split-text {
+      align-self: center;
+      padding-inline: max(2rem, calc((100vw - 76rem) / 2 + 2rem)) 3rem;
+    }
+
+    .split-reverse > .split-text {
+      padding-inline: 4rem max(2rem, calc((100vw - 76rem) / 2 + 2rem));
+    }
   }
 
   .lead {
@@ -342,6 +384,12 @@
     font-size: var(--text-sm);
   }
 
+  .btn-lg {
+    min-height: 3.5rem;
+    padding: 0.875rem 1.75rem;
+    font-size: 1.125rem;
+  }
+
   .btn-primary {
     background-color: var(--color-blue-800);
     color: var(--color-white);
@@ -383,6 +431,16 @@
     background-color: var(--color-orange-600);
   }
 
+
+  /* Dark button for the orange band. */
+  .btn-ink {
+    background-color: var(--color-blue-950);
+    color: var(--color-white);
+  }
+
+  .btn-ink:hover {
+    background-color: var(--color-blue-900);
+  }
 
   .btn[aria-disabled='true'] {
     opacity: 0.4;
@@ -638,41 +696,33 @@
   }
 
   .nav-link {
-    position: relative;
     display: flex;
     align-items: center;
-    height: 3rem;
-    padding-inline: 1rem;
-    color: var(--color-ink);
-    font-size: 0.9375rem;
+    height: 3.5rem;
+    padding-inline: 1.25rem;
+    color: var(--color-on-dark);
     font-weight: 600;
     white-space: nowrap;
-    transition: background-color 80ms ease-out, color 80ms ease-out;
+    transition: background-color 80ms ease-out;
   }
 
   /* The first label lines up with the logo above it. */
   li:first-child > .nav-link {
-    margin-left: -1rem;
+    margin-left: -1.25rem;
   }
 
   .nav-link:hover {
-    background-color: var(--color-blue-50);
+    background-color: var(--color-blue-700);
   }
 
   .nav-link:focus-visible {
-    outline-offset: -2px;
+    outline-offset: -4px;
   }
 
   .nav-link[aria-current='page'] {
-    color: var(--color-blue-700);
-  }
-
-  .nav-link[aria-current='page']::after {
-    content: '';
-    position: absolute;
-    inset: auto 1rem 0;
-    height: 3px;
     background-color: var(--color-orange-500);
+    color: var(--color-ink);
+    --focus-ring: var(--color-ink);
   }
 
   .language-link {

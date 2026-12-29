@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import StoryCard from '@/components/media/StoryCard.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import { photos } from '@/data/photos';
 import { localeStaticPaths } from '@/i18n';
 import { getStories } from '@/utils/content';
 import { pageContext } from '@/utils/locale';
@@ -16,7 +17,7 @@ const stories = await getStories();
 ---
 
 <BaseLayout title={copy.title} description={copy.seoDescription}>
-  <PageHeader title={copy.title} />
+  <PageHeader title={copy.title} photo={photos.sewingWorkshop} />
   <div class="section container-site">
     {
       stories.length > 0 ? (
@@ -28,7 +29,7 @@ const stories = await getStories();
           ))}
         </ul>
       ) : (
-        <p class="text-lg text-ink-2">{copy.empty}</p>
+        <p class="max-w-[24ch] text-2xl leading-snug font-bold text-ink lg:text-3xl">{copy.empty}</p>
       )
     }
   </div>

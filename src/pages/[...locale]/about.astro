@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Profile from '@/components/about/Profile.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
+import { photos } from '@/data/photos';
 import { localeStaticPaths } from '@/i18n';
 import { getLeaders } from '@/utils/content';
 import { pageContext } from '@/utils/locale';
@@ -19,31 +20,32 @@ const groups = [
 ---
 
 <BaseLayout title={copy.title} description={copy.seoDescription}>
-  <PageHeader title={copy.title} />
+  <PageHeader title={copy.title} photo={photos.embroideryMachines} />
 
-  <div class="section border-b border-line bg-surface">
-    <dl class="container-site space-y-8">
-      {
-        [copy.mission, copy.vision].map((item) => (
-          <div class="grid gap-x-16 gap-y-2 lg:grid-cols-[1fr_2fr]">
-            <dt class="h2">{item.title}</dt>
-            <dd class="measure lg:text-lg">{item.text}</dd>
-          </div>
-        ))
-      }
-    </dl>
+  <div class="grid lg:grid-cols-2">
+    {
+      [
+        { ...copy.mission, tone: 'on-dark bg-blue-900' },
+        { ...copy.vision, tone: 'bg-green-400' },
+      ].map(({ title, text, tone }) => (
+        <section class:list={['panel', tone]}>
+          <h2 class="h3">{title}</h2>
+          <p class="mt-4 max-w-[30ch] text-xl leading-snug font-bold sm:text-2xl lg:text-[1.75rem] lg:leading-snug">{text}</p>
+        </section>
+      ))
+    }
   </div>
 
   <section class="section" aria-labelledby="team-title">
     <div class="container-site">
-      <h2 id="team-title" class="h2">{copy.team}</h2>
+      <h2 id="team-title" class="h2 rule">{copy.team}</h2>
       {
         groups.map(({ title, members }) => (
-          <section class="mt-8 lg:mt-10">
-            <h3 class="h3 text-blue-800">{title}</h3>
-            <ul class="mt-3 divide-y divide-line-strong border-y border-line-strong">
+          <section class="mt-10 lg:mt-12">
+            <h3 class="text-xl font-bold text-blue-700">{title}</h3>
+            <ul class="mt-5 space-y-4">
               {members.map((member) => (
-                <li class="py-7">
+                <li>
                   <Profile member={member} />
                 </li>
               ))}
@@ -54,3 +56,25 @@ const groups = [
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .panel {
+    padding: 3rem max(1rem, calc((100vw - 76rem) / 2 + 2rem));
+  }
+
+  .panel.on-dark p {
+    color: var(--color-on-dark);
+  }
+
+  /* On wide screens the outer edges line up with the logo and the inner edges have equal space. */
+  @media (min-width: 64rem) {
+    .panel {
+      padding-block: 4.5rem;
+      padding-inline: max(2rem, calc((100vw - 76rem) / 2 + 2rem)) 3rem;
+    }
+
+    .panel + .panel {
+      padding-inline: 3rem max(2rem, calc((100vw - 76rem) / 2 + 2rem));
+    }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+/** A photograph that fills its frame, with the credit in the bottom corner. The parent sets the size. */
+import { Image } from 'astro:assets';
+import PhotoCredit from './PhotoCredit.astro';
+import type { Photo } from '@/data/photos';
+import { pickText } from '@/i18n';
+import { pageContext } from '@/utils/locale';
+
+interface Props {
+  photo: Photo;
+  /** Width of the photograph on the page, for the sizes attribute. */
+  sizes: string;
+  /** For the first photograph of the page. */
+  priority?: boolean;
+  class?: string;
+}
+
+const { photo, sizes, priority = false, class: className } = Astro.props;
+const { locale } = pageContext(Astro.url);
+const { image, alt, focus = '50% 50%' } = photo;
+const widths = [640, 960, 1280, 1600, 1920].filter((width) => width <= image.width);
+---
+
+<figure class:list={['on-dark relative overflow-hidden', className]}>
+  <Image
+    src={image}
+    alt={pickText(alt, locale)}
+    widths={widths}
+    sizes={sizes}
+    quality={74}
+    priority={priority}
+    class="absolute inset-0 h-full w-full object-cover"
+    style={`object-position: ${focus}`}
+  />
+  <PhotoCredit photo={photo} class="absolute right-0 bottom-0 bg-blue-950/85 px-3 py-1.5" />
+</figure>
