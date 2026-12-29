@@ -5,7 +5,7 @@ It is a static site made with Astro and Tailwind CSS. Cloudflare Workers hosts i
 
 ## Pages
 
-The site has the six tabs from the content document of the foundation, plus the two legal pages.
+The site has the six tabs from the content document of the foundation, plus the two legal pages and the photo credits.
 
 | Page | Address | Where to edit it |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ The site has the six tabs from the content document of the foundation, plus the 
 | News and Publications | `/news-publications/` | `src/content/news/` and `src/content/publications/` |
 | Contact Us | `/contact/` | `src/data/site-config.ts` |
 | Terms, Privacy | `/terms/`, `/privacy/` | `src/content/legal/` |
+| Photo Credits | `/photo-credits/` | `src/data/photos.ts` |
 
 Hindi pages have the same address with `/hi` in front. If a Hindi text is missing, the page shows the English text.
 
@@ -54,8 +55,11 @@ Put photographs next to the file. The build stops with a clear message when a pu
 - Social media links: `src/data/social-links.ts`. A platform without a link does not show.
 - Name of the foundation: `src/data/organisation.ts`. The legal pages, one biography and
   `public/site.webmanifest` also have the name in their text.
-- Photographs of the page designs: `src/data/photos.ts` and `src/assets/images/photos/`. The five current photographs
-  are from Wikimedia Commons, under licences that require the credit on each one.
+- Photographs of the page designs: `src/data/photos.ts` and `src/assets/images/photos/`. The current photographs
+  are from Wikimedia Commons. The captions show only the subject and the place. The licences require a credit to each
+  photographer, so the Photo Credits page shows these. The page reads `photos.ts`. Do not remove it or its link.
+- Carousel of the home page: `heroPhotos`, at the end of `src/data/photos.ts`. A blue panel covers the lower left of each
+  photograph on wide screens, so use photographs with the subject on the right, 2400 pixels wide if possible.
 - Logo: `public/brand/msdf-logo.svg`, a vector copy of the supplied image. The icons in `public/` and the social image
   in `public/og/` use the same artwork.
 
@@ -100,8 +104,8 @@ The repository is connected to the Cloudflare Worker `udyam`. A push to the defa
 
 - Email address
 - Original vector file of the logo, if the designer has it
-- Photographs of the programmes, to replace the five photographs of the page designs
-- Photographs of the directors and advisors. The one supplied photograph is only 234 x 175 pixels.
+- Photographs of the programmes, to replace the photographs of the page designs
+- Photographs of the directors and advisors, 480 x 480 pixels or larger. The cards show initials until then.
 - Success stories, gallery photographs, news and publications
 - Review of the Hindi text by a native editor
 - Legal review of the terms and the privacy policy

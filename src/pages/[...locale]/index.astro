@@ -1,23 +1,21 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactBand from '@/components/ContactBand.astro';
 import Hero from '@/components/Hero.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import PhotoPanel from '@/components/ui/PhotoPanel.astro';
 import { photos } from '@/data/photos';
-import { siteConfig } from '@/data/site-config';
-import { localeStaticPaths, pickText } from '@/i18n';
+import { localeStaticPaths } from '@/i18n';
 import { pageContext } from '@/utils/locale';
-import { telHref } from '@/utils/urls';
 
 export function getStaticPaths() {
   return localeStaticPaths();
 }
 
-const { locale, t, href } = pageContext(Astro.url);
+const { t, href } = pageContext(Astro.url);
 const { intro, work, quote, seoTitle } = t.home;
 const { mission } = t.about;
-const { phone, address } = siteConfig.contact;
 /** One icon for each area of work, in the order of the list in src/i18n. */
 const workIcons: IconName[] = ['landmark', 'badge-check', 'chart-column', 'book-open', 'handshake', 'presentation', 'megaphone'];
 ---
@@ -26,7 +24,7 @@ const workIcons: IconName[] = ['landmark', 'badge-check', 'chart-column', 'book-
   <Hero />
 
   <section class="section bg-surface" aria-labelledby="intro-title">
-    <div class="container-site grid items-center gap-x-16 gap-y-10 lg:grid-cols-2">
+    <div class="container-site grid items-center gap-x-16 gap-y-10 lg:grid-cols-[5fr_6fr]">
       <div>
         <h2 id="intro-title" class="h2 rule">{intro.title}</h2>
         <div class="measure mt-6 space-y-4 lg:text-lg">
@@ -34,30 +32,34 @@ const workIcons: IconName[] = ['landmark', 'badge-check', 'chart-column', 'book-
         </div>
         <Button href={href('about')} size="lg" class="mt-8">{t.nav.about}</Button>
       </div>
-      <PhotoPanel photo={photos.sewingWorkshop} sizes="(min-width: 1024px) 36rem, 100vw" class="aspect-[4/3] rounded-md" />
+      <div class="grid grid-cols-2 gap-3 lg:gap-4">
+        <PhotoPanel photo={photos.sewingWorkshop} sizes="(min-width: 1024px) 40rem, 100vw" class="col-span-2 aspect-[16/10] rounded-md" />
+        <PhotoPanel photo={photos.teacherTraining} sizes="(min-width: 1024px) 20rem, 50vw" small class="aspect-square rounded-md sm:aspect-[4/3]" />
+        <PhotoPanel photo={photos.jewelleryDesigner} sizes="(min-width: 1024px) 20rem, 50vw" small class="aspect-square rounded-md sm:aspect-[4/3]" />
+      </div>
     </div>
   </section>
 
   <section class="on-dark bg-blue-700" aria-labelledby="mission-title">
-    <div class="container-site grid gap-x-16 gap-y-5 py-14 lg:grid-cols-[1fr_3fr] lg:py-20">
+    <div class="container-site grid gap-x-16 gap-y-6 py-16 lg:grid-cols-[1fr_3fr] lg:py-28">
       <h2 id="mission-title" class="h2 rule">{mission.title}</h2>
-      <p class="text-xl leading-snug font-bold text-balance text-on-dark sm:text-2xl lg:text-3xl lg:leading-snug">{mission.text}</p>
+      <p class="statement text-on-dark">{mission.text}</p>
     </div>
   </section>
 
   <section class="section" aria-labelledby="work-title">
     <div class="container-site">
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <li class="on-dark flex rounded-md bg-blue-900 p-6 lg:min-h-60">
-          <h2 id="work-title" class="h2 rule">{work.title}</h2>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        <li class="on-dark flex rounded-md bg-blue-900 p-6 lg:min-h-72 lg:p-7">
+          <h2 id="work-title" class="h1 rule">{work.title}</h2>
         </li>
         {
           work.items.map((item, i) => (
-            <li class="card flex gap-4 p-5 sm:flex-col sm:justify-between sm:gap-8 sm:p-6 lg:min-h-60">
-              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-blue-700 text-white">
-                <Icon name={workIcons[i] ?? 'badge-check'} size={28} />
+            <li class="card flex gap-5 p-5 sm:flex-col sm:justify-between sm:gap-8 sm:p-6 lg:min-h-72 lg:p-7">
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-blue-700 text-white lg:h-18 lg:w-18">
+                <Icon name={workIcons[i] ?? 'badge-check'} size={34} strokeWidth={1.6} />
               </span>
-              <span class="self-center font-semibold text-ink sm:self-auto lg:text-[1.0625rem] lg:leading-snug">{item}</span>
+              <span class="self-center text-lg leading-snug font-bold text-ink sm:self-auto lg:text-xl lg:leading-snug">{item}</span>
             </li>
           ))
         }
@@ -66,26 +68,13 @@ const workIcons: IconName[] = ['landmark', 'badge-check', 'chart-column', 'book-
   </section>
 
   <section class="split split-reverse on-dark bg-blue-900" aria-label={quote.author}>
-    <PhotoPanel photo={photos.handloomWeaver} sizes="(min-width: 1024px) 56vw, 100vw" class="aspect-[4/3] lg:aspect-auto lg:min-h-[32rem]" />
-    <figure class="split-text py-12 lg:py-16">
-      <Icon name="quote" size={44} class="text-orange-500" />
-      <blockquote class="mt-5 text-2xl leading-snug font-bold text-balance text-on-dark lg:text-3xl lg:leading-snug">
-        {quote.text}
-      </blockquote>
-      <figcaption class="mt-6 text-lg text-on-dark-2">{quote.author}</figcaption>
+    <PhotoPanel photo={photos.handloomWeaver} sizes="(min-width: 1024px) 56vw, 100vw" class="aspect-[4/3] lg:aspect-auto lg:min-h-[42rem]" />
+    <figure class="split-text py-14 lg:py-20">
+      <Icon name="quote" size={56} class="text-orange-500" />
+      <blockquote class="statement mt-6 text-on-dark">{quote.text}</blockquote>
+      <figcaption class="mt-7 text-lg text-on-dark-2 lg:text-xl">{quote.author}</figcaption>
     </figure>
   </section>
 
-  <section class="bg-orange-500" aria-labelledby="contact-title">
-    <div class="container-site grid items-center gap-x-16 gap-y-6 py-12 lg:grid-cols-[1fr_auto] lg:py-14">
-      <div>
-        <h2 id="contact-title" class="h2">{t.contact.title}</h2>
-        <p class="mt-2 text-lg text-ink">{pickText(address, locale)}</p>
-      </div>
-      <a href={telHref(phone)} class="btn btn-ink btn-lg justify-self-start">
-        <Icon name="phone" size={22} />
-        <span>{phone}</span>
-      </a>
-    </div>
-  </section>
+  <ContactBand />
 </BaseLayout>

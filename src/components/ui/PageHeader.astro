@@ -1,5 +1,5 @@
 ---
-/** Blue title band at the top of every page except the home page. Wide screens also show a photograph. */
+/** Blue title band at the top of every page except the home page, with a photograph on the main pages. */
 import PhotoPanel from './PhotoPanel.astro';
 import type { Photo } from '@/data/photos';
 
@@ -16,5 +16,5 @@ const { title, photo } = Astro.props;
     <h1 class="h1">{title}</h1>
     <slot />
   </div>
-  {photo && <PhotoPanel photo={photo} sizes="(min-width: 1024px) 56vw, 1px" class="hidden lg:block lg:min-h-[20rem]" />}
+  {photo && <PhotoPanel photo={photo} sizes="(min-width: 1024px) 56vw, 100vw" priority class="aspect-[16/9] lg:aspect-auto lg:min-h-[26rem]" />}
 </header>

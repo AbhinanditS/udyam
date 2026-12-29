@@ -1,7 +1,7 @@
 ---
 title: Terms and Conditions
 locale: en
-lastUpdated: 2026-12-26
+lastUpdated: 2026-12-29
 ---
 
 These terms apply to your use of the MEANT4SKILL Development Foundation website ("the website"). When you use the website, you accept these terms.
@@ -16,7 +16,7 @@ Information about training, assessment and certification is for guidance only. M
 
 ## Intellectual property
 
-Unless we state otherwise, the text, design, graphics and logos on the website belong to MEANT4SKILL Development Foundation. A photograph with a credit belongs to its author, and you can use it under the licence in the credit. You can view, download and print pages for personal and non-commercial use. Do not copy, change or republish the content for commercial purposes without our written permission.
+Unless we state otherwise, the text, design, graphics and logos on the website belong to MEANT4SKILL Development Foundation. The photographs on the [Photo credits page](/photo-credits/) belong to their authors, and you can use them under the licences on that page. You can view, download and print pages for personal and non-commercial use. Do not copy, change or republish the content for commercial purposes without our written permission.
 
 ## Links to other websites
 

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactBand from '@/components/ContactBand.astro';
 import Profile from '@/components/about/Profile.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { photos } from '@/data/photos';
@@ -29,8 +30,8 @@ const groups = [
         { ...copy.vision, tone: 'bg-green-400' },
       ].map(({ title, text, tone }) => (
         <section class:list={['panel', tone]}>
-          <h2 class="h3">{title}</h2>
-          <p class="mt-4 max-w-[30ch] text-xl leading-snug font-bold sm:text-2xl lg:text-[1.75rem] lg:leading-snug">{text}</p>
+          <h2 class="h2">{title}</h2>
+          <p class="mt-5 max-w-[30ch] text-xl leading-snug font-semibold sm:text-2xl lg:text-[1.875rem] lg:leading-snug">{text}</p>
         </section>
       ))
     }
@@ -42,7 +43,7 @@ const groups = [
       {
         groups.map(({ title, members }) => (
           <section class="mt-10 lg:mt-12">
-            <h3 class="text-xl font-bold text-blue-700">{title}</h3>
+            <h3 class="text-2xl font-bold text-blue-700">{title}</h3>
             <ul class="mt-5 space-y-4">
               {members.map((member) => (
                 <li>
@@ -55,6 +56,8 @@ const groups = [
       }
     </div>
   </section>
+
+  <ContactBand />
 </BaseLayout>
 
 <style>

@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactBand from '@/components/ContactBand.astro';
 import NewsList from '@/components/media/NewsList.astro';
 import PublicationCard from '@/components/media/PublicationCard.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { photos } from '@/data/photos';
 import { localeStaticPaths } from '@/i18n';
@@ -43,6 +45,7 @@ const publications = await getPublications();
         </section>
       )
     }
-    {news.length + publications.length === 0 && <p class="max-w-[24ch] text-2xl leading-snug font-bold text-ink lg:text-3xl">{copy.empty}</p>}
+    {news.length + publications.length === 0 && <EmptyState icon="newspaper" text={copy.empty} />}
   </div>
+  <ContactBand />
 </BaseLayout>

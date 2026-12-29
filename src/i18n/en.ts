@@ -28,8 +28,6 @@ export const en = {
     download: 'Download',
     previous: 'Previous',
     next: 'Next',
-    photo: 'Photo',
-    cropped: 'cropped',
     close: 'Close',
     englishOnly: 'Available in English only',
     englishOnlyNotice: 'This content has not been translated into Hindi yet, so it is shown in English.',
@@ -50,6 +48,7 @@ export const en = {
     contact: 'Contact Us',
     terms: 'Terms and Conditions',
     privacy: 'Privacy Policy',
+    credits: 'Photo Credits',
     language: 'Choose language',
     menu: 'Menu',
     closeMenu: 'Close menu',
@@ -66,6 +65,11 @@ export const en = {
     hero: {
       title: 'Learning to Earning',
       lead: 'Translating skills to employable skills.',
+    },
+    carousel: {
+      label: 'Photographs of skills at work in India',
+      pause: 'Pause the photographs',
+      play: 'Start the photographs',
     },
     facts: [
       { value: '2014', label: 'Year of establishment' },
@@ -180,6 +184,15 @@ export const en = {
     lastUpdated: 'Last updated {date}',
     terms: `Terms and conditions for using the ${fullName} website.`,
     privacy: `How the ${fullName} website collects and uses information.`,
+  },
+
+  credits: {
+    title: 'Photo credits',
+    seoDescription: `Photographers and licences of the photographs on the ${fullName} website.`,
+    text: `These photographs show skills at work in India. They do not show the programmes of ${fullName}. They come from Wikimedia Commons, and we cropped them to fit the pages.`,
+    author: 'Photographer',
+    licence: 'Licence',
+    source: 'Original photograph',
   },
 
   notFound: {
